@@ -1,0 +1,65 @@
+{
+  "id": "sprout",
+  "name": "Broto saltador",
+  "tier": "basic",
+  "role": "pressão de curta distância: obriga a mover",
+  "movement": "ground",
+  "hp": 2,
+  "collider_px": [
+    32,
+    28
+  ],
+  "contact_damage": 0,
+  "knock_resist": 0.0,
+  "speeds_px_s": {
+    "patrol": 0,
+    "chase": 0
+  },
+  "perception": {
+    "aggro_tiles": 5,
+    "leash_tiles": 8,
+    "requires_los": false
+  },
+  "aggression_cost": 1,
+  "fsm": [
+    "idle",
+    "alert",
+    "telegraph",
+    "attack",
+    "recover"
+  ],
+  "attacks": [
+    {
+      "id": "hop",
+      "shape": "circle",
+      "telegraph_frames": 33,
+      "active_frames": 6,
+      "recover_frames": 30,
+      "cooldown_frames": 70,
+      "damage": 1,
+      "reach_px": 128,
+      "radius_px": 40,
+      "speed_px_s": 384,
+      "avoid": [
+        "sidestep",
+        "dodge",
+        "dodge_through"
+      ]
+    }
+  ],
+  "rootable": true,
+  "defeat": "dissipa",
+  "cues": {
+    "silhouette": "bulbo com duas folhas",
+    "telegraph_visual": "agacha e marca o ponto de pouso com sombra",
+    "telegraph_audio": "estalo seco de caule"
+  },
+  "used_in": [
+    "T03"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Salta 2 tiles na direção do herói a cada 70 q; parado entre saltos.",
+    "Telegrafia 24→33 q: com 15 q de reação, 24 q não deixa sair do raio de pouso só andando e 30 q deixa folga de 1 px (lint); 33 q dá ~17 px."
+  ]
+}

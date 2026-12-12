@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "enemy_spec",
+  "description": "Ficha de inimigo da VS01 (G3: valores-hipótese; medir e ajustar no G4 com combat_lab na engine). Unidades: px lógicos, quadros a 60 Hz.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "enum": [
+        "basic",
+        "elite",
+        "miniboss",
+        "boss"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "movement": {
+      "enum": [
+        "ground",
+        "flyer",
+        "stationary"
+      ]
+    },
+    "hp": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "collider_px": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 8
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "contact_damage": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "knock_resist": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "speeds_px_s": {
+      "type": "object",
+      "properties": {
+        "patrol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "chase": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "patrol",
+        "chase"
+      ],
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "perception": {
+      "type": "object",
+      "properties": {
+        "aggro_tiles": {
+          "type": "number",
+          "minimum": 0
+        },
+        "leash_tiles": {
+          "type": "number",
+          "minimum": 0
+        },
+        "requires_los": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "aggro_tiles",
+        "leash_tiles",
+        "requires_los"
+      ]
+    },
+    "aggression_cost": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fsm": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 3
+    },
+    "attacks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/attack"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    },
+    "armor": {
+      "type": "object"
+    },
+    "rootable": {
+      "type": "boolean"
+    },
+    "defeat": {
+      "enum": [
+        "dissipa",
+        "liberate"
+      ]
+    },
+    "cues": {
+      "type": "object",
+      "properties": {
+        "silhouette": {
+          "type": "string"
+        },
+        "telegraph_visual": {
+          "type": "string"
+        },
+        "telegraph_audio": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "silhouette",
+        "telegraph_visual",
+        "telegraph_audio"
+      ]
+    },
+    "used_in": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "HIPOTESE",
+        "MEDIDO",
+        "APROVADO"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "tier",
+    "role",
+    "movement",
+    "hp",
+    "collider_px",
+    "contact_damage",
+    "knock_resist",
+    "speeds_px_s",
+    "perception",
+    "aggression_cost",
+    "fsm",
+    "attacks",
+    "rootable",
+    "defeat",
+    "cues",
+    "used_in",
+    "status"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "attack": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shape": {
+          "enum": [
+            "line",
+            "circle",
+            "projectile",
+            "lines"
+          ]
+        },
+        "telegraph_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recover_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldown_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "damage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reach_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radius_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "speed_px_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "safe_gap_tiles": {
+          "type": "number",
+          "minimum": 0
+        },
+        "vulnerable_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "sidestep",
+              "dodge",
+              "retreat",
+              "dodge_through",
+              "safe_lane"
+            ]
+          },
+          "minItems": 1
+        },
+        "phase_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chain_telegraph_frames": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "shape",
+        "telegraph_frames",
+        "active_frames",
+        "recover_frames",
+        "damage",
+        "avoid"
+      ],
+      "additionalProperties": false
+    },
+    "phase": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hp_from": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "pause_frames": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "transition_frames": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "index",
+        "hp_from",
+        "attacks",
+        "pause_frames"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

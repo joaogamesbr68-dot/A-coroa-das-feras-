@@ -1,0 +1,66 @@
+{
+  "id": "moth",
+  "name": "Mariposa de esporos",
+  "tier": "basic",
+  "role": "zoneadora à distância: nega área, não persegue",
+  "movement": "flyer",
+  "hp": 2,
+  "collider_px": [
+    40,
+    32
+  ],
+  "contact_damage": 0,
+  "knock_resist": 0.2,
+  "speeds_px_s": {
+    "patrol": 70,
+    "chase": 70,
+    "keep_distance_tiles_min": 4,
+    "keep_distance_tiles_max": 6
+  },
+  "perception": {
+    "aggro_tiles": 7,
+    "leash_tiles": 11,
+    "requires_los": true
+  },
+  "aggression_cost": 1,
+  "fsm": [
+    "drift",
+    "alert",
+    "telegraph",
+    "attack",
+    "recover"
+  ],
+  "attacks": [
+    {
+      "id": "spore",
+      "shape": "projectile",
+      "telegraph_frames": 36,
+      "active_frames": 140,
+      "recover_frames": 24,
+      "cooldown_frames": 150,
+      "damage": 1,
+      "reach_px": 512,
+      "radius_px": 12,
+      "speed_px_s": 220,
+      "avoid": [
+        "sidestep",
+        "dodge"
+      ]
+    }
+  ],
+  "rootable": true,
+  "defeat": "dissipa",
+  "cues": {
+    "silhouette": "asas largas e antenas",
+    "telegraph_visual": "asas brilham e encolhem; esporo cresce antes de sair",
+    "telegraph_audio": "zumbido sobe de tom"
+  },
+  "used_in": [
+    "T07"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Voadora: atravessa água, espinhos e raízes baixas; paredes a bloqueiam.",
+    "Esporo some ao tocar parede ou após 8 tiles. Telegrafia 40 q da hipótese inicial reduzida a 36 q pela regra de inimigo básico (0,3–0,6 s)."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "encounter_rules",
+  "type": "object",
+  "properties": {
+    "aggression_tokens": {"type": "integer", "minimum": 1},
+    "token_gap_frames": {"type": "integer", "minimum": 0},
+    "max_simultaneous_telegraphs": {"type": "integer", "minimum": 1},
+    "min_spawn_distance_tiles": {"type": "integer", "minimum": 0},
+    "reaction_frames": {"type": "integer", "minimum": 0},
+    "telegraph_frames": {
+      "type": "object",
+      "properties": {
+        "basic": {"$ref": "#/$defs/range"}, "elite": {"$ref": "#/$defs/range"},
+        "miniboss": {"$ref": "#/$defs/range"}, "boss": {"$ref": "#/$defs/range"}
+      },
+      "required": ["basic", "elite", "miniboss", "boss"]
+    },
+    "basic_max_combos_to_defeat": {"type": "integer", "minimum": 1},
+    "contact_damage_policy": {"type": "string"},
+    "status": {"enum": ["HIPOTESE", "MEDIDO", "APROVADO"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["aggression_tokens", "max_simultaneous_telegraphs", "min_spawn_distance_tiles", "reaction_frames", "telegraph_frames", "basic_max_combos_to_defeat", "status"],
+  "additionalProperties": false,
+  "$defs": {"range": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2}}
+}

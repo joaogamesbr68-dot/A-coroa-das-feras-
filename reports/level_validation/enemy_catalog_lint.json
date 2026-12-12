@@ -1,0 +1,216 @@
+{
+  "tool": "enemy_catalog",
+  "command": "lint",
+  "result": "PASS",
+  "errors": [],
+  "warnings": [
+    "boar_core: used_in declara M01, sala ainda não construída"
+  ],
+  "enemies": {
+    "boar": {
+      "tier": "basic",
+      "attacks": {
+        "charge": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 48.7,
+            "detail": "anda 91px em 21q >= 42px"
+          },
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 208.7,
+            "detail": "anda+esquiva 251px >= 42px"
+          }
+        ]
+      }
+    },
+    "boar_core": {
+      "tier": "miniboss",
+      "attacks": {
+        "triple_charge": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 12.7,
+            "detail": "anda 59px em 15q >= 46px"
+          },
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 172.7,
+            "detail": "anda+esquiva 219px >= 46px"
+          }
+        ],
+        "rock_shower": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 99.3,
+            "detail": "anda 165px em 35q >= 66px"
+          },
+          {
+            "option": "retreat",
+            "ok": true,
+            "margin_px": 99.3,
+            "detail": "anda 165px em 35q >= 66px"
+          }
+        ]
+      }
+    },
+    "cerva": {
+      "tier": "boss",
+      "attacks": {
+        "charge": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 80.7,
+            "detail": "anda 139px em 30q >= 58px"
+          },
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 240.7,
+            "detail": "anda+esquiva 299px >= 58px"
+          }
+        ],
+        "stomp": [
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 62.0,
+            "detail": "anda+esquiva 272px >= 210px"
+          },
+          {
+            "option": "dodge_through",
+            "ok": true,
+            "margin_px": null,
+            "detail": "ativo 6q <= i-frames 12q"
+          }
+        ],
+        "root_lines": [
+          {
+            "option": "safe_lane",
+            "ok": true,
+            "margin_px": 115.3,
+            "detail": "anda 165px em 35q >= 50px; faixa segura 128px >= 44px"
+          },
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 115.3,
+            "detail": "anda 165px em 35q >= 50px"
+          }
+        ]
+      }
+    },
+    "moth": {
+      "tier": "basic",
+      "attacks": {
+        "spore": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 60.7,
+            "detail": "anda 91px em 21q >= 30px"
+          },
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 220.7,
+            "detail": "anda+esquiva 251px >= 30px"
+          }
+        ]
+      }
+    },
+    "sprout": {
+      "tier": "basic",
+      "attacks": {
+        "hop": [
+          {
+            "option": "sidestep",
+            "ok": true,
+            "margin_px": 16.7,
+            "detail": "anda 75px em 18q >= 58px"
+          },
+          {
+            "option": "dodge",
+            "ok": true,
+            "margin_px": 176.7,
+            "detail": "anda+esquiva 235px >= 58px"
+          },
+          {
+            "option": "dodge_through",
+            "ok": true,
+            "margin_px": null,
+            "detail": "ativo 6q <= i-frames 12q"
+          }
+        ]
+      }
+    },
+    "stone_guardian": {
+      "tier": "elite",
+      "attacks": {
+        "slam": [
+          {
+            "option": "retreat",
+            "ok": true,
+            "margin_px": 24.7,
+            "detail": "anda 139px em 30q >= 114px"
+          },
+          {
+            "option": "dodge_through",
+            "ok": true,
+            "margin_px": null,
+            "detail": "ativo 8q <= i-frames 12q"
+          }
+        ]
+      }
+    }
+  },
+  "levels": {
+    "T03": [
+      {
+        "id": "boar_a",
+        "kind": "boar",
+        "cost": 1
+      },
+      {
+        "id": "boar_b",
+        "kind": "boar",
+        "cost": 1
+      },
+      {
+        "id": "sprout_a",
+        "kind": "sprout",
+        "cost": 1
+      }
+    ],
+    "T06": [
+      {
+        "id": "cerva",
+        "kind": "cerva",
+        "cost": 2
+      }
+    ],
+    "T07": [
+      {
+        "id": "moth_a",
+        "kind": "moth",
+        "cost": 1
+      },
+      {
+        "id": "moth_b",
+        "kind": "moth",
+        "cost": 1
+      },
+      {
+        "id": "guardian_a",
+        "kind": "stone_guardian",
+        "cost": 2
+      }
+    ]
+  }
+}

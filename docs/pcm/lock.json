@@ -15,8 +15,8 @@
     "game"
   ],
   "claimed_at": "2026-12-12T22:20:56Z",
-  "heartbeat_at": "2026-12-12T22:21:56Z",
-  "expires_at": "2026-12-13T06:21:56Z",
+  "heartbeat_at": "2026-12-12T22:27:09Z",
+  "expires_at": "2026-12-13T06:27:09Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -77,9 +77,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "retomada: contratos QA-G1b/QA-G2 reativados no commit 2729776 (revisores novos)"
+    },
+    {
+      "at": "2026-12-12T22:27:09Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "G3: catálogo de inimigos (6 fichas-hipótese + regras de encontro) e enemy_catalog lint com fuga medida contra o herói; 12 testes"
     }
   ],
-  "last_checkpoint": "retomada: contratos QA-G1b/QA-G2 reativados no commit 2729776 (revisores novos)",
+  "last_checkpoint": "G3: catálogo de inimigos (6 fichas-hipótese + regras de encontro) e enemy_catalog lint com fuga medida contra o herói; 12 testes",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

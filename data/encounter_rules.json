@@ -1,0 +1,34 @@
+{
+  "aggression_tokens": 2,
+  "token_gap_frames": 20,
+  "max_simultaneous_telegraphs": 2,
+  "min_spawn_distance_tiles": 5,
+  "reaction_frames": 15,
+  "telegraph_frames": {
+    "basic": [
+      18,
+      36
+    ],
+    "elite": [
+      18,
+      60
+    ],
+    "miniboss": [
+      18,
+      60
+    ],
+    "boss": [
+      18,
+      60
+    ]
+  },
+  "basic_max_combos_to_defeat": 2,
+  "contact_damage_policy": "dano apenas nos quadros ativos do ataque",
+  "status": "HIPOTESE",
+  "notes": [
+    "Tokens: no máximo 2 inimigos em telegrafia/ataque ao mesmo tempo; custo por ficha em data/enemies/*.json (aggression_cost).",
+    "Telegrafia inicial 0,3–0,6 s (skill enemy-ai-behaviors); elites e chefes podem ir até 1 s.",
+    "Valores de herói (velocidade, esquiva, i-frames, colisor) vêm de data/controller_params.json, nunca duplicados aqui.",
+    "reaction_frames 15 (~250 ms): tempo de reação visual assumido antes de qualquer fuga; hipótese a validar no playtest (G4/G7)."
+  ]
+}

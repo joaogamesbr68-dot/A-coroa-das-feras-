@@ -24,6 +24,7 @@ def infer(p):
     if p.name.endswith('.lvl.json'): return 'level'
     if 'challenges' in p.parts:return 'challenge_spec'
     if 'tasks' in p.parts:return 'task_contract'
+    if 'enemies' in p.parts and p.parent.name=='enemies':return 'enemy_spec'
     if 'specs' in p.parts and p.name.endswith('.spec.json'):return 'sprite_spec'
     if (ROOT/'schemas'/f'{p.stem}.schema.json').exists(): return p.stem
     return None

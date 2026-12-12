@@ -1,0 +1,111 @@
+{
+  "id": "boar_core",
+  "name": "Javali-Cerne",
+  "tier": "miniboss",
+  "role": "mini-chefe do bosque: prova de leitura de investida antes do templo",
+  "movement": "ground",
+  "hp": 14,
+  "collider_px": [
+    80,
+    56
+  ],
+  "contact_damage": 0,
+  "knock_resist": 1.0,
+  "speeds_px_s": {
+    "patrol": 0,
+    "chase": 80
+  },
+  "perception": {
+    "aggro_tiles": 99,
+    "leash_tiles": 99,
+    "requires_los": false
+  },
+  "aggression_cost": 2,
+  "fsm": [
+    "intro",
+    "telegraph",
+    "attack",
+    "stunned",
+    "recover",
+    "phase_shift",
+    "defeated"
+  ],
+  "attacks": [
+    {
+      "id": "triple_charge",
+      "shape": "line",
+      "telegraph_frames": 40,
+      "active_frames": 60,
+      "recover_frames": 30,
+      "cooldown_frames": 120,
+      "damage": 1,
+      "reach_px": 1152,
+      "width_px": 56,
+      "speed_px_s": 600,
+      "count": 3,
+      "vulnerable_frames": 90,
+      "avoid": [
+        "sidestep",
+        "dodge"
+      ],
+      "chain_telegraph_frames": 30
+    },
+    {
+      "id": "rock_shower",
+      "shape": "circle",
+      "telegraph_frames": 50,
+      "active_frames": 10,
+      "recover_frames": 40,
+      "cooldown_frames": 200,
+      "damage": 1,
+      "radius_px": 48,
+      "count": 3,
+      "avoid": [
+        "sidestep",
+        "retreat"
+      ],
+      "phase_min": 2
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "hp_from": 14,
+      "attacks": [
+        "triple_charge"
+      ],
+      "pause_frames": [
+        60,
+        80
+      ]
+    },
+    {
+      "index": 2,
+      "hp_from": 7,
+      "attacks": [
+        "triple_charge",
+        "rock_shower"
+      ],
+      "pause_frames": [
+        45,
+        60
+      ],
+      "transition_frames": 60
+    }
+  ],
+  "rootable": false,
+  "defeat": "dissipa",
+  "cues": {
+    "silhouette": "javali grande com núcleo brilhante no lombo",
+    "telegraph_visual": "núcleo pulsa; linha de investida; pedras marcam sombras no chão",
+    "telegraph_audio": "rugido e batida grave por investida"
+  },
+  "used_in": [
+    "M01"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Investidas encadeadas: entre a 1ª, 2ª e 3ª há 30 q de nova mira (chain_telegraph_frames; 24 q da hipótese inicial não deixam desviar andando).",
+    "Atordoado 90 q ao bater na parede depois da 3ª investida. Fase 2 a 50% (7 HP). Sala M01 ainda não construída (G4)."
+  ]
+}
