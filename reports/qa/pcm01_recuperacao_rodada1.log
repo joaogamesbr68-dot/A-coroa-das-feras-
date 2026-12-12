@@ -1,0 +1,95 @@
+$ diff <(git -C <scratch>/recovery/acf ls-files -s | sort) <(git -C /home/user/acf ls-tree -r origin/desenvolvimento --format='%(objectmode) %(objectname) 0	%(path)' | sort) && echo 'árvore idêntica ao origin/desenvolvimento local'
+árvore idêntica ao origin/desenvolvimento local
+[exit=0 0s]
+$ tools/setup_env.sh
+OK     Python 3.13.18
+OK     bibliotecas Python (pillow 13.0.0, numpy 2.5.5, cairosvg 2.9.1)
+OK     libcairo2 (carregada por cairocffi)
+OK     xvfb-run
+OK     fontes DejaVu
+OK     git
+OK     curl
+OK     unzip
+OK     Godot 4.4.1.stable.official.49a5bc7b6 (/usr/local/bin/godot, SHA-256 confere)
+OK     export templates 4.4.1.stable em /root/.local/share/godot/export_templates/4.4.1.stable
+
+PASS ambiente ACF
+[exit=0 7s]
+$ tools/setup_env.sh --check
+OK     Python 3.13.18
+OK     bibliotecas Python (pillow 13.0.0, numpy 2.5.5, cairosvg 2.9.1)
+OK     libcairo2 (carregada por cairocffi)
+OK     xvfb-run
+OK     fontes DejaVu
+OK     git
+OK     curl
+OK     unzip
+OK     Godot 4.4.1.stable.official.49a5bc7b6 (/usr/local/bin/godot, SHA-256 confere)
+OK     export templates 4.4.1.stable em /root/.local/share/godot/export_templates/4.4.1.stable
+
+PASS ambiente ACF
+[exit=0 1s]
+$ .venv/bin/python tools/pcm.py verify
+FAIL pcm verify:
+  - e-mail pessoal em tests/tools/test_pcm_g3.py: x.y…
+  - caminho absoluto de máquina em tests/tools/test_pcm_g3.py
+[exit=1 19s]
+$ .venv/bin/python tools/pcm.py status --offline
+branch atual: desenvolvimento  HEAD 865c0ba  (branch de desenvolvimento: desenvolvimento)
+árvore: limpa
+posse: EM USO por instancia-A até 2026-12-13T05:55:00Z — tarefa: PCM01: migração e teste de recuperação
+       caminhos: *
+gates: G0=NEEDS_HUMAN_REVIEW  G1=FAIL  G2=NOT_RUN  G3=NOT_RUN  G4=NOT_RUN  G5=NOT_RUN  G6=NOT_RUN  G7=NOT_RUN
+checkpoint: PCM01-migracao (2026-12-12)
+próximo passo: Retomar: ambiente, posse, linha de base; relançar QA-G1b e QA-G2 (independentes) e seguir G3 em paralelo
+   $ tools/setup_env.sh
+   $ .venv/bin/python tools/pcm.py verify
+   $ .venv/bin/python tools/pcm.py status
+   $ .venv/bin/python tools/pcm.py claim --instance instancia-B --task "QA-G1b/QA-G2 + G3 catálogo" --paths reports/qa/independent data/enemies data/challenges schemas docs levels tools tests
+   $ tools/godot_test.sh
+   $ .venv/bin/python -m unittest discover -s tests/tools -q
+[exit=0 0s]
+$ .venv/bin/python tools/kit.py challenges lint && .venv/bin/python tools/kit.py task check
+PASS: 8 challenges, no missing prerequisites or cycles
+PASS: 2 active tasks, no path collisions
+[exit=0 0s]
+$ tools/godot_test.sh
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+[exit=0 7s]
+$ .venv/bin/python tools/level_lab.py check levels/temple/T0*.lvl.json
+PASS T01 (levels/temple/T01.lvl.json)
+PASS T02 (levels/temple/T02.lvl.json)
+PASS T03 (levels/temple/T03.lvl.json)
+PASS T04 (levels/temple/T04.lvl.json)
+PASS T05 (levels/temple/T05.lvl.json)
+PASS T06 (levels/temple/T06.lvl.json)
+PASS T07 (levels/temple/T07.lvl.json)
+PASS T08 (levels/temple/T08.lvl.json)
+[exit=0 0s]
+$ .venv/bin/python tools/world_validator.py data/world_graph.json
+usage: world_validator [-h] {check} ...
+world_validator: error: argument cmd: invalid choice: 'data/world_graph.json' (choose from 'check')
+[exit=2 0s]
+$ .venv/bin/python tools/asset_sync.py verify
+FAIL verify: 26 arquivos, 8 problemas
+  - divergente: game/levels/temple/T01.lvl.json
+  - divergente: game/levels/temple/T02.lvl.json
+  - divergente: game/levels/temple/T03.lvl.json
+  - divergente: game/levels/temple/T04.lvl.json
+  - divergente: game/levels/temple/T05.lvl.json
+  - divergente: game/levels/temple/T06.lvl.json
+  - divergente: game/levels/temple/T07.lvl.json
+  - divergente: game/levels/temple/T08.lvl.json
+[exit=1 0s]

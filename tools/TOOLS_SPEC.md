@@ -29,5 +29,9 @@ Solver usa estado (posição, flags, chaves, blocos) e colisor conservador. Sepa
 | movement_lab.py scenarios/trace/compare/measure (+g2_movement_run.sh) | IMPLEMENTADO G2 | reports/mechanics/g2_movement.log (paridade 11/11) |
 | combat_lab.py scenarios/run (engine) | IMPLEMENTADO G2 | reports/mechanics/g2_combat.log (14/14) |
 | contact_sheet.py + main.gd --capture-seq (g2_captures.sh) | IMPLEMENTADO G2 | reports/mechanics/captures/ |
+| dungeon_forge.py validate (salas) + level_lab.solve_level (sockets) | IMPLEMENTADO G3 parcial: pares socket→socket+retorno, socket→portal, objetivo+retorno; `--templates DIR` para negativos | reports/level_validation/dungeon_200_rooms.log (200/200); tests/fixtures/temple_neg (4 reprovam) |
+| temple_sheet.py [--flip] | IMPLEMENTADO G3 (prancha dos templates com rota do solver) | reports/level_validation/temple/ |
+| setup_env.sh [--check] [--with-templates] | IMPLEMENTADO PCM01 (venv + Godot 4.4.1 com SHA-512/SHA-256) | docs/pcm/transfer_report.md §4–5 |
+| pcm.py status/claim/checkpoint/release/verify | IMPLEMENTADO PCM01 (posse otimista sem force push; varredura de segredos/caminhos) | reports/qa/pcm01_simulacao_posse.log (11/11) |
 | animation_lab.py, visual_qa.py | G5 | — |
 | sfxforge.py | G6 | — |

@@ -28,7 +28,7 @@
   "in_progress": [
     {
       "id": "QA-G1b",
-      "state": "interrompida (HTTP 429), parcial em reports/qa/independent/G1b, sem review.md",
+      "state": "interrompida (HTTP 429), parcial em reports/qa/independent/G1b, sem review.md; 9 divergências D1–D9 em docs/pcm/achados_G1b_parciais.md",
       "contract": "data/tasks/QA-G1b.json"
     },
     {
@@ -42,6 +42,7 @@
     }
   ],
   "pending": [
+    "G1c: remediar D1–D9 confirmados (room_clear solver×engine, PASS vazio com 1 socket, porta que fecha sobre o jogador, porta de chave 2 células na engine, voador emparedado, espelho vertical na guarda) + nova revisão independente",
     "G1c remediação (se QA-G1b confirmar achados parciais)",
     "G2 relatório + NEEDS_HUMAN_REVIEW",
     "G4 greybox V01/B01/B02/M01/P01 + inimigos + autopiloto de combate + replay completo",
@@ -81,5 +82,7 @@
       ]
     }
   ],
-  "rebuild_env": "docs/pcm/AMBIENTE.md"
+  "rebuild_env": "docs/pcm/AMBIENTE.md",
+  "checkpoint_tag": "pcm01-checkpoint-1",
+  "transfer_report": "docs/pcm/transfer_report.md"
 }

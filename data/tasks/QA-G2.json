@@ -40,9 +40,10 @@
   "reports/qa/independent/G2/review.md"
  ],
  "depends_on": [],
- "status": "in_progress",
+ "status": "blocked",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
- ]
+ ],
+ "blocked_reason": "INTERROMPIDA em 2026-12-12 por limite de uso da API (HTTP 429) após reproduzir a base; evidência parcial em reports/qa/independent/G2. Relançar com revisor novo."
 }

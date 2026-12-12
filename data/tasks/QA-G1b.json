@@ -41,9 +41,10 @@
   "reports/qa/independent/G1b/review.md"
  ],
  "depends_on": [],
- "status": "in_progress",
+ "status": "blocked",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
- ]
+ ],
+ "blocked_reason": "INTERROMPIDA em 2026-12-12 por limite de uso da API (HTTP 429) antes do parecer; evidência parcial em reports/qa/independent/G1b; triagem do orquestrador em docs/pcm/achados_G1b_parciais.md. Relançar com revisor novo."
 }

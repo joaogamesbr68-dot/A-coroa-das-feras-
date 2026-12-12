@@ -1,0 +1,168 @@
+$ git clone -q https://github.com/joaogamesbr68-dot/a-coroa-das-feras- acf && cd acf && git checkout -q desenvolvimento && git log -1 --format='%H %s'
+30e9c56d55e798f9b84dc761951d1793005bef30 PCM01: correções do teste de recuperação — templates sincronizados na engine, teste sem literais sensíveis
+[exit=0 1s]
+$ git rev-parse HEAD; git ls-files | wc -l; ls .claude/agents | wc -l; ls -d .claude/skills/*/ | wc -l; du -sh .git
+30e9c56d55e798f9b84dc761951d1793005bef30
+624
+15
+40
+20M	.git
+[exit=0 0s]
+$ tools/setup_env.sh
+OK     Python 3.13.18
+OK     bibliotecas Python (pillow 13.0.0, numpy 2.5.5, cairosvg 2.9.1)
+OK     libcairo2 (carregada por cairocffi)
+OK     xvfb-run
+OK     fontes DejaVu
+OK     git
+OK     curl
+OK     unzip
+OK     Godot 4.4.1.stable.official.49a5bc7b6 (/usr/local/bin/godot, SHA-256 confere)
+OK     export templates 4.4.1.stable em /root/.local/share/godot/export_templates/4.4.1.stable
+
+PASS ambiente ACF
+[exit=0 5s]
+$ .venv/bin/python tools/pcm.py verify
+PASS pcm verify: 624 arquivos versionados, agentes/skills/documentos PCM presentes, sem segredos/e-mails/caminhos absolutos, JSON válidos
+[exit=0 20s]
+$ .venv/bin/python tools/pcm.py status --offline
+branch atual: desenvolvimento  HEAD 30e9c56  (branch de desenvolvimento: desenvolvimento)
+árvore: limpa
+posse: EM USO por instancia-A até 2026-12-13T05:55:00Z — tarefa: PCM01: migração e teste de recuperação
+       caminhos: *
+gates: G0=NEEDS_HUMAN_REVIEW  G1=FAIL  G2=NOT_RUN  G3=NOT_RUN  G4=NOT_RUN  G5=NOT_RUN  G6=NOT_RUN  G7=NOT_RUN
+checkpoint: PCM01-migracao (2026-12-12)
+próximo passo: Retomar: ambiente, posse, linha de base; relançar QA-G1b e QA-G2 (independentes) e seguir G3 em paralelo
+   $ tools/setup_env.sh
+   $ .venv/bin/python tools/pcm.py verify
+   $ .venv/bin/python tools/pcm.py status
+   $ .venv/bin/python tools/pcm.py claim --instance instancia-B --task "QA-G1b/QA-G2 + G3 catálogo" --paths reports/qa/independent data/enemies data/challenges schemas docs levels tools tests
+   $ tools/godot_test.sh
+   $ .venv/bin/python -m unittest discover -s tests/tools -q
+[exit=0 0s]
+$ .venv/bin/python tools/kit.py validate && .venv/bin/python tools/kit.py challenges lint && .venv/bin/python tools/kit.py task check
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 28 JSON contracts validated
+PASS: 8 challenges, no missing prerequisites or cycles
+PASS: 2 active tasks, no path collisions
+[exit=0 0s]
+$ .venv/bin/python tools/asset_sync.py verify
+PASS verify: 26 arquivos, 0 problemas
+[exit=0 0s]
+$ .venv/bin/python tools/world_validator.py check data/world_graph.json
+PASS data/world_graph.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+[exit=0 1s]
+$ tools/godot_test.sh
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+[exit=0 7s]
+$ .venv/bin/python tools/level_lab.py check levels/temple/T0*.lvl.json
+PASS T01 (levels/temple/T01.lvl.json)
+PASS T02 (levels/temple/T02.lvl.json)
+PASS T03 (levels/temple/T03.lvl.json)
+PASS T04 (levels/temple/T04.lvl.json)
+PASS T05 (levels/temple/T05.lvl.json)
+PASS T06 (levels/temple/T06.lvl.json)
+PASS T07 (levels/temple/T07.lvl.json)
+PASS T08 (levels/temple/T08.lvl.json)
+[exit=0 0s]
+$ .venv/bin/python tools/level_lab.py replay-all
+NOT_RUN: 0 rotas *.route.json em tests/routes (nada verificado)
+[exit=1 0s]
+$ .venv/bin/python tools/route_engine.py examples/FIX01.lvl.json tests/fixtures/levels/POS_EXIT_REQUIRES.lvl.json tests/fixtures/levels/POS_PLATE_BLOCK.lvl.json tests/fixtures/levels/POS_BLOCK_RESET.lvl.json tests/fixtures/levels/POS_POCKET_2BLOCKS.lvl.json --out /tmp/acf_recovery_engine_routes.json
+PASS FIX01: AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0
+PASS POS_EXIT_REQUIRES: AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0
+PASS POS_PLATE_BLOCK: AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações | REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0
+PASS POS_BLOCK_RESET: AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações | REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0
+PASS POS_POCKET_2BLOCKS: AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações | REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0
+PASS route_engine 5/5 -> /tmp/acf_recovery_engine_routes.json
+[exit=0 79s]
+$ tools/g2_movement_run.sh
+PASS 11 cenários em tests/routes/lab
+PASS sync: 26 arquivos, 0 alterados
+PASS godot_check
+engine  attack_combo: REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
+parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_dodge_cancel: REPLAY PASS ticks=72 area=LAB01 hp=5 deaths=0 
+parity  attack_dodge_cancel: PASS compare ticks=72 (a=72 b=72) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_single: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  attack_single: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  corner_slide: REPLAY PASS ticks=352 area=LAB01 hp=5 deaths=0 
+parity  corner_slide: PASS compare ticks=352 (a=352 b=352) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  corridor: REPLAY PASS ticks=155 area=LAB01 hp=5 deaths=0 
+parity  corridor: PASS compare ticks=155 (a=155 b=155) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_cooldown: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  dodge_cooldown: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_open: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_open: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_wall: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_wall: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_diag: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  walk_diag: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_half: REPLAY PASS ticks=92 area=LAB01 hp=5 deaths=0 
+parity  walk_half: PASS compare ticks=92 (a=92 b=92) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_right: REPLAY PASS ticks=132 area=LAB01 hp=5 deaths=0 
+parity  walk_right: PASS compare ticks=132 (a=132 b=132) max_diff=0.000000 tol=0.0001 first_bad=None
+  speed: 320.0 px/s
+  accel_time: 8 frames
+  stop_distance: 15.667 px
+  stop_time: 7 frames
+  diagonal_speed: 320.0 px/s
+  diagonal_normalized: True bool
+  analog_half_speed: 160.0 px/s
+  dodge_distance: 160.0 px
+  dodge_frames: 24 frames
+  dodge_state_ticks: 23 frames
+  dodge_input_latency: 0 frames
+  dodge_wall_limited: 82.0 px
+  dodge_starts: [11, 51] ticks
+  combo_total_frames: 38 frames
+  slash1_total_frames: 22 frames
+  slash1_lunge: 12.844 px
+  corner_slide_overlap: 6.333 px
+  corner_slide_passed: True bool
+  corridor_overlap: 9.511 px
+  corridor_1tile_passed: True bool
+PASS measure -> data/mechanics_profile.json
+G2 movement fails=0
+[exit=0 39s]
+$ .venv/bin/python tools/combat_lab.py run
+PASS combo_edge: {"start_x": 1047.6667, "hits": 2, "hit_ticks": [61, 75]} [REPLAY PASS ticks=123 area=LAB01 hp=5 deaths=0 ]
+PASS combo_hits: {"hits": 2, "hit_ticks": [16, 33], "w1": [16, 20], "w2_nominal": [30, 34]} [REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 ]
+PASS death_respawn: {"down_tick": 34, "respawn_tick": 128, "reenter_tick": 129, "death_to_control_frames": 95, "death_to_control_s": 1.58, "final_hp": 1} [REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 ]
+PASS hold_no_repeat: {"hits": 1, "swings": 1} [REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 ]
+PASS out_of_reach: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS power_cooldown: {"power_ticks": [11, 373]} [REPLAY PASS ticks=412 area=LAB01 hp=5 deaths=0 ]
+PASS power_locked: {"power": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_boss: {"power": [{"ev": "power", "ids": [], "rooted": 0, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_minor: {"power": [{"ev": "power", "ids": ["dummy_a", "dummy_b"], "rooted": 2, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS single_hit: {"hits": 1, "hit_ticks": [16], "active_window": [16, 20], "hitstop_frames": 3} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_iframes: {"hurts": 0, "dodge_start_x": 382.3333, "crossed": true} [REPLAY PASS ticks=131 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_late: {"hurts": 1} [REPLAY PASS ticks=123 area=LAB01 hp=4 deaths=0 ]
+PASS spikes_walk: {"hurts": 2, "srcs": ["hazard"]} [REPLAY PASS ticks=102 area=LAB01 hp=3 deaths=0 ]
+PASS whiff_back: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS combat_lab 14/14 -> reports/mechanics/combat/combat_lab.json
+[exit=0 41s]
+$ .venv/bin/python tools/dungeon_forge.py validate --count 200 --out /tmp/acf_recovery_dungeon200.json
+PASS [estrutural+salas]: 200/200 seeds aprovadas (0 reprovadas); layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=checked
+[exit=0 105s]
+$ git status --porcelain | head -20
+[exit=0 0s]

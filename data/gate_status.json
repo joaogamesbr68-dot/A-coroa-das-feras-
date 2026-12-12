@@ -24,11 +24,15 @@
         "reports/qa/g1b_cli.log",
         "reports/qa/g1b_unittests.log",
         "reports/qa/g1b_engine_tests.log",
-        "reports/level_validation/engine_routes.log"
+        "reports/level_validation/engine_routes.log",
+        "reports/qa/independent/G1b/logs/04_novos_negativos_solver.log",
+        "reports/qa/independent/G1b/logs/06_engine_autopilot_novos.log",
+        "reports/qa/independent/G1b/logs/08_R5_referencias.log",
+        "docs/pcm/achados_G1b_parciais.md"
       ],
       "approved_by": null,
       "date": "2026-12-12",
-      "notes": "Revisão independente QA-G1 (2026-12-12): FAIL. level_lab solve aprova salas impossíveis (exit.requires, door.cells, plate latch:false); assume_defeat_enemies sem guarda; godot --test trava em clone limpo; PASS vazio com 0 itens; world_validator aceita Insígnia na vila; verify não detecta re-encode de CA. Correção em andamento (remediação G1b), seguida de nova revisão independente. | 2026-12-12: remediação G1b concluída (commit 47e002a; 41 testes, 35 comandos CLI sem divergência). Re-revisão QA-G1b INTERROMPIDA por limite de uso da API antes do parecer; logs parciais em reports/qa/independent/G1b indicam novos possíveis falsos PASS (ver docs/pcm/CHECKPOINT.md §5). Status permanece FAIL até parecer independente."
+      "notes": "Revisão independente QA-G1 (2026-12-12): FAIL. level_lab solve aprova salas impossíveis (exit.requires, door.cells, plate latch:false); assume_defeat_enemies sem guarda; godot --test trava em clone limpo; PASS vazio com 0 itens; world_validator aceita Insígnia na vila; verify não detecta re-encode de CA. Correção em andamento (remediação G1b), seguida de nova revisão independente. | 2026-12-12: remediação G1b concluída (commit 47e002a; 41 testes, 35 comandos CLI sem divergência). Re-revisão QA-G1b INTERROMPIDA por limite de uso da API antes do parecer; logs parciais em reports/qa/independent/G1b indicam novos possíveis falsos PASS (9 divergências D1–D9, triagem em docs/pcm/achados_G1b_parciais.md). Status permanece FAIL até parecer independente."
     },
     "G2": {
       "status": "NOT_RUN",

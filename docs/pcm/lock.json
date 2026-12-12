@@ -8,8 +8,8 @@
     "*"
   ],
   "claimed_at": "2026-12-12T21:55:00Z",
-  "heartbeat_at": "2026-12-12T22:05:47Z",
-  "expires_at": "2026-12-13T06:05:47Z",
+  "heartbeat_at": "2026-12-12T22:12:04Z",
+  "expires_at": "2026-12-13T06:12:04Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -22,7 +22,13 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "PCM01: README raiz, simulação do protocolo de posse (11 casos), nota de engine no CHECKPOINT"
+    },
+    {
+      "at": "2026-12-12T22:12:04Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "PCM01: relatório de integridade, triagem dos achados G1b (D1–D9), logs de recuperação e de posse, prompt definitivo, TOOLS_SPEC"
     }
   ],
-  "last_checkpoint": "PCM01: README raiz, simulação do protocolo de posse (11 casos), nota de engine no CHECKPOINT"
+  "last_checkpoint": "PCM01: relatório de integridade, triagem dos achados G1b (D1–D9), logs de recuperação e de posse, prompt definitivo, TOOLS_SPEC"
 }

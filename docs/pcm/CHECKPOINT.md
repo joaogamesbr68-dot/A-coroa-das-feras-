@@ -1,7 +1,7 @@
 # CHECKPOINT OPERACIONAL — A Coroa das Feras (PCM01)
 
 Checkpoint: **PCM01-migracao** · 2026-12-12 · branch `desenvolvimento` · autor: instancia-A
-O hash do commit deste checkpoint está em `docs/pcm/transfer_report.md` e em `git log -1 origin/desenvolvimento`.
+Checkpoint publicado: tag git **`pcm01-checkpoint-1`**, o commit "PCM01: libera posse — instancia-A" (posse livre). O relatório de integridade está em `docs/pcm/transfer_report.md`.
 O desenvolvimento foi **pausado em ponto seguro** para a migração. Nenhum trabalho foi descartado.
 
 > Retomada: leia este arquivo inteiro e depois `docs/pcm/PCM01.md`. Em seguida rode `tools/setup_env.sh` e
@@ -56,23 +56,19 @@ As cópias limpas dos revisores (`tmp/clean*`, `tmp/r5`) **não** foram versiona
 5. **G5** arte SVG autoral (auditoria ≥ 24/30, humano). **G6** áudio, VFX, HUD e acessibilidade. **G7** testes, save/reload, export Linux/Windows aberto, README e relatório.
 
 ## 5. Problemas identificados (abertos)
-**Achados parciais da QA-G1b, não confirmados pelo revisor (logs em `reports/qa/independent/G1b/logs/`):**
-| Fixture (reports/qa/independent/G1b/fixtures) | Solver | Engine (autopiloto) | Leitura provável |
-|---|---|---|---|
-| NEG_QB_PLATE_ADJ_DOOR | PASS | FAIL (preso em (3,2)) | porta de placa `latch:false` adjacente à placa: o solver não modela a porta fechando sobre o jogador (já é regra de design em FORMAT.md, mas o solver deveria reprovar) |
-| NEG_QB_EXIT_ROOMCLEAR_FLAG | PASS | FAIL (saída não dispara) | `exit.requires: room_clear` com `clear.type=flag`: semântica divergente entre solver e engine |
-| NEG_QB_BRIDGE_ROOMCLEAR_NONE | PASS | FAIL | ponte que requer `room_clear` com `clear.type=none`: divergência |
-| NEG_QB_PORTAL_FLAG_NOLATCH | PASS | FAIL | portal + clear por flag de placa sem trava: divergência de latch de `room_clear` |
-| NEG_QB_FLYER_WALLED | PASS (combate suposto) | NOT_RUN (sem autopiloto de combate) | voador emparedado tratado como sempre alcançável |
-| NEG_QB_KEY_2CELL_DOOR | FAIL | PASS | **falso FAIL**: porta de chave com `cells` de 2 células — o solver é mais restrito que a engine |
-| NEG_QB_BLOCK_WATER | FAIL | — | bloco empurrado para a água: verificar semântica da engine |
-| R5 (`08_R5_referencias.log`) | — | — | a guarda perceptual pega RGBA/JPEG/cinza/brilho, mas **não** pega espelho vertical nem recortes de 90/75/50% da CA |
-| R13 (`05_asset_sync_engine_prep.log`) | — | — | órfãos detectados corretamente (comportamento esperado, não é defeito) |
+**Achados parciais da QA-G1b**: a lista completa e exata, com logs e hipóteses, está em **`docs/pcm/achados_G1b_parciais.md`**. São 9 divergências registradas pelo revisor e ainda não confirmadas por parecer:
+- D1: porta de placa sem trava fecha sobre o jogador.
+- D2–D4: semântica de `room_clear` diverge entre solver e engine. A engine só seta a flag para enemies/boss e não trava o clear do tipo flag.
+- D5: voador emparedado é tratado como alcançável.
+- D6: **PASS vazio** do `solve_level` em sala com 1 socket.
+- D7: porta de chave de 2 células deixa passar na engine (provável bug da engine).
+- D8: a guarda de referências não pega espelho vertical.
+- D9: recorte, rotação e atlas sem sidecar ficam fora da cobertura (risco aceito para o G5).
 
 Impacto nos templates do templo:
-- T06 usa portal com `clear.type=boss`.
-- T01, T02 e T04 usam `clear.type=flag` com alavanca, placa travante e selo; os sockets trancados abrem por `room.is_clear()`.
-- Revalidar todos na engine depois de alinhar a semântica.
+- D2–D4 não os afetam: nenhum usa `requires: room_clear`, os sockets usam `is_clear()` e os clears por flag vêm de alavanca, placa ou selo permanentes.
+- D6 afetaria um template com menos de 2 sockets (nenhum hoje).
+- Revalidar todos na engine depois da G1c.
 
 **Outros problemas:**
 - Salas do templo: sincronizadas em `game/levels/temple/` (faltavam; o teste de recuperação detectou) e carregam na engine (fumaça de 60 ticks, 8/8 REPLAY PASS). Os pares socket→socket ainda não foram percorridos na engine; isso fica para o G4.
@@ -123,9 +119,9 @@ tools/setup_env.sh && .venv/bin/python tools/pcm.py verify
 tools/godot_test.sh && .venv/bin/python -m unittest discover -s tests/tools -q   # linha de base
 ```
 Depois:
-- (a) Lançar **duas revisões independentes**, no máximo 3 subagentes: QA-G1b e QA-G2, com os contratos existentes, em cópia limpa via `git archive HEAD` **fora** de `reports/` ou em `tmp/` ignorado. Instruir cada revisor a gravar evidência parcial a cada etapa.
+- (a) Lançar **duas revisões independentes**, no máximo 3 subagentes: QA-G1b e QA-G2, com os contratos existentes (hoje `blocked`; voltar para `in_progress`), em cópia limpa via `git archive HEAD` **fora** de `reports/` ou em `tmp/` ignorado. Instruir cada revisor a gravar evidência parcial a cada etapa.
 - (b) Enquanto revisam, fazer o G3: catálogo de inimigos e desafios e o level_plan.
-- (c) Confirmar os achados da seção 5 e abrir a remediação G1c (alinhar solver e engine em latch/room_clear/cells; adicionar à guarda perceptual a invariância a espelho vertical e a recorte, se confirmadas).
+- (c) Confirmar os achados D1–D9 (`docs/pcm/achados_G1b_parciais.md`) e abrir a remediação G1c (alinhar solver e engine em latch/room_clear/cells; adicionar à guarda perceptual a invariância a espelho vertical e a recorte, se confirmadas).
 - (d) `tools/pcm.py checkpoint` a cada etapa.
 
 ## 10. Conhecimento de sessão preservado
