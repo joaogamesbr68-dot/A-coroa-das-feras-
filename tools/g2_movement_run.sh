@@ -12,7 +12,7 @@ $P tools/asset_sync.py sync || exit 1
 tools/godot_check.sh || exit 1
 for f in tests/routes/lab/*.replay.json; do
   n=$(basename "$f" .replay.json)
-  out=$(cd game && timeout 90 godot --headless --path . -- --replay "../$f" --trace "../$TR/$n.engine.csv" 2>&1 | grep -E "REPLAY (PASS|FAIL)")
+  out=$(cd game && timeout 90 "${GODOT:-godot}" --headless --path . -- --replay "../$f" --trace "../$TR/$n.engine.csv" 2>&1 | grep -E "REPLAY (PASS|FAIL)")
   echo "engine  $n: $out"
   [[ "$out" == REPLAY\ PASS* ]] || fails=$((fails+1))
   $P tools/movement_lab.py trace --inputs "$f" --level levels/lab/LAB01.lvl.json --out "$TR/$n.python.csv" >/dev/null || fails=$((fails+1))

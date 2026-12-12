@@ -1,2 +1,7 @@
-jsonschema>=4,<5
-PyYAML>=6,<7
+# Dependências Python diretas do estúdio ACF (versões verificadas no ambiente de desenvolvimento, Python 3.13).
+# Instalação reprodutível exata: pip install -r requirements.lock.txt  (ver tools/setup_env.sh e docs/pcm/AMBIENTE.md)
+jsonschema==4.26.0
+PyYAML==6.0.4
+CairoSVG==2.9.1
+pillow==13.0.0
+numpy==2.5.5

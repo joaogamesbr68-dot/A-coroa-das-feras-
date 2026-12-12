@@ -81,7 +81,8 @@ def scenarios(level_rel: str) -> dict[str, dict]:
 
 # ------------------------------------------------------------------ execução
 def _godot() -> str | None:
-    return shutil.which("godot")
+    from acf_common import godot_bin
+    return godot_bin()
 
 
 def run_engine(replay: Path, outdir: Path) -> tuple[int, str, list, list]:
@@ -228,7 +229,7 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "run":
         if not _godot():
-            print("NOT_RUN: godot ausente no PATH")
+            print("NOT_RUN: godot ausente (PATH ou $GODOT)")
             return 2
         P = read_json(ROOT / "data/controller_params.json")
         outdir = ROOT / a.out

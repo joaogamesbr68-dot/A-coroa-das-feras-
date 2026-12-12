@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 fails=0
 seq() {  # nome replay from to step crop título
   local n=$1 r=$2 a=$3 b=$4 s=$5 crop=$6 title=$7
-  ( cd game && timeout 180 xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --rendering-driver opengl3 --audio-driver Dummy \
+  ( cd game && timeout 180 xvfb-run -a -s "-screen 0 1920x1080x24" "${GODOT:-godot}" --path . --rendering-driver opengl3 --audio-driver Dummy \
       --resolution 1920x1080 --fixed-fps 60 -- --replay "../$r" --capture-seq "$TMP/$n" --capture-from "$a" --capture-to "$b" \
       --capture-step "$s" 2>&1 | grep -E "REPLAY" ) || fails=$((fails+1))
   $P tools/contact_sheet.py --frames "$TMP/$n" --out "$OUT/g2_${n}_sheet.png" --cols 4 --crop "$crop" --width 420 --title "$title" || fails=$((fails+1))

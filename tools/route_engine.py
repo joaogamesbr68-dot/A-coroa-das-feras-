@@ -19,12 +19,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from acf_common import ROOT, Level, env_info, rel, write_json  # noqa: E402
+from acf_common import godot_bin, ROOT, Level, env_info, rel, write_json  # noqa: E402
 import level_lab  # noqa: E402
 
 
 def godot(args: list[str], timeout: int = 180) -> tuple[int, str]:
-    cmd = ["godot", "--headless", "--path", str(ROOT / "game"), "--audio-driver", "Dummy", "--"] + args
+    cmd = [godot_bin() or "godot", "--headless", "--path", str(ROOT / "game"), "--audio-driver", "Dummy", "--"] + args
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -82,8 +82,8 @@ def main(argv=None) -> int:
         a = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
-    if not shutil.which("godot"):
-        print("NOT_RUN: godot ausente no PATH")
+    if not godot_bin():
+        print("NOT_RUN: godot ausente (PATH ou $GODOT)")
         return 2
     work = ROOT / a.keep
     work.mkdir(parents=True, exist_ok=True)

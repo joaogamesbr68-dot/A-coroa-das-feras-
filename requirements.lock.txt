@@ -1,0 +1,17 @@
+# Congelamento completo (pip freeze) do .venv validado — Python 3.13.18, Linux x86_64. Gerado em 2026-12-12.
+attrs==26.1.0
+cairocffi==1.7.1
+CairoSVG==2.9.1
+cffi==2.1.1
+cssselect2==0.10.1
+defusedxml==0.7.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+numpy==2.5.5
+pillow==13.0.0
+pycparser==3.12
+PyYAML==6.0.4
+referencing==0.37.0
+rpds-py==2026.9.1
+tinycss2==1.5.1
+webencodings==0.6.1

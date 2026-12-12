@@ -176,3 +176,13 @@ def reference_match(img) -> tuple[str, int] | None:
         if dist <= DHASH_MAX_DIST and (best is None or dist < best[1]):
             best = (name, dist)
     return best
+
+
+def godot_bin() -> str | None:
+    """Executável Godot: $GODOT (caminho ou nome) ou `godot` no PATH. Ver docs/pcm/AMBIENTE.md."""
+    import os
+    import shutil
+    g = os.environ.get("GODOT", "").strip()
+    if g:
+        return shutil.which(g) or (g if Path(g).is_file() else None)
+    return shutil.which("godot")
