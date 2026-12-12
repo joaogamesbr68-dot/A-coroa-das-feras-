@@ -22,4 +22,7 @@ func take_hit(dmg: int, from: Vector2, src: String) -> bool:
 	return ok
 
 func knock_resist() -> float:
-	return 0.0
+	return float(params.get("knock_resist", 0.0))
+
+func is_boss() -> bool:
+	return bool(params.get("boss", false))

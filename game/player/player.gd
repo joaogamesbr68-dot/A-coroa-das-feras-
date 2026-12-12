@@ -72,7 +72,7 @@ func attack_spec() -> Dictionary:
 func is_invulnerable() -> bool:
 	if invuln > 0:
 		return true
-	if state == S.DODGE and st_t < int(P.get("dodge_iframes", 12)):
+	if state == S.DODGE and st_t <= int(P.get("dodge_iframes", 12)):
 		return true
 	return state == S.DEAD or state == S.FROZEN
 
@@ -165,29 +165,37 @@ func _move(corner_assist: bool = false) -> void:
 	var res: Array = room.move_box(px, py, hx, hy, vx * DT, vy * DT)
 	var nx: float = res[0]
 	var ny: float = res[1]
+	var nudged := false
 	if corner_assist:
 		if res[2] and absf(vy) < 1.0 and vx != 0.0:
-			ny += _corner_nudge(nx, ny, signf(vx), true)
+			var n_y := _corner_nudge(nx, ny, signf(vx), true)
+			ny += n_y
+			nudged = n_y != 0.0
 		elif res[3] and absf(vx) < 1.0 and vy != 0.0:
-			nx += _corner_nudge(nx, ny, signf(vy), false)
-	if res[2]: vx = 0.0
-	if res[3]: vy = 0.0
+			var n_x := _corner_nudge(nx, ny, signf(vy), false)
+			nx += n_x
+			nudged = n_x != 0.0
+	## na quina assistida o impulso é preservado (sem "engasgo" ao contornar)
+	if res[2] and not nudged: vx = 0.0
+	if res[3] and not nudged: vy = 0.0
 	if px != nx or py != ny:
 		step_count += 1
 	px = nx
 	py = ny
 
-## desliza em quinas: se deslocar até 18 px no eixo perpendicular libera o caminho, empurra 2 px.
+## desliza em quinas: se deslocar até 18 px no eixo perpendicular libera o caminho,
+## empurra até 4 px/tick nessa direção (sem ultrapassar o necessário).
 func _corner_nudge(nx: float, ny: float, s: float, horizontal: bool) -> float:
 	for k in range(2, 20, 2):
 		for sign_: float in [-1.0, 1.0]:
 			var ox := nx + (s * 2.0 if horizontal else sign_ * k)
 			var oy := ny + (sign_ * k if horizontal else s * 2.0)
 			if room.box_free(ox, oy, hx, hy):
-				var test_x := nx + (0.0 if horizontal else sign_ * 2.0)
-				var test_y := ny + (sign_ * 2.0 if horizontal else 0.0)
+				var step := minf(4.0, float(k))
+				var test_x := nx + (0.0 if horizontal else sign_ * step)
+				var test_y := ny + (sign_ * step if horizontal else 0.0)
 				if room.box_free(test_x, test_y, hx, hy):
-					return sign_ * 2.0
+					return sign_ * step
 				return 0.0
 	return 0.0
 
@@ -214,6 +222,9 @@ func _start_attack(i: int, dx: float, dy: float) -> void:
 		facing8 = dir8_index(Vector2(dx, dy))
 	_set_state(S.ATTACK)
 	world.on_player_swing(self, i)
+	## o primeiro quadro da ação roda no mesmo tick do aperto (sem latência extra)
+	st_t = 1
+	_tick_attack(world.input, dx, dy)
 
 func _tick_attack(inp: InputSource, dx: float, dy: float) -> void:
 	var a := attack_spec()
@@ -264,6 +275,8 @@ func _start_dodge(dx: float, dy: float) -> void:
 	dodge_cd = int(P.get("dodge_cooldown_frames", 36))
 	_set_state(S.DODGE)
 	world.on_player_dodge(self)
+	st_t = 1
+	_tick_dodge()
 
 func _tick_dodge() -> void:
 	var frames := int(P.get("dodge_frames", 24))

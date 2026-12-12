@@ -1,0 +1,61 @@
+## 2026-12-12T17:28:30Z
+$ .venv/bin/python tools/dungeon_parity.py dump --count 200 --out reports/qa/independent/dungeon_python_layouts.json
+PASS dump 200 layouts -> reports/qa/independent/dungeon_python_layouts.json
+exit=0
+
+$ cmp reports/qa/independent/dungeon_python_layouts.json reports/level_validation/dungeon_python_layouts.json && echo IDENTICO; sha256sum reports/qa/independent/dungeon_python_layouts.json reports/level_validation/dungeon_python_layouts.json
+IDENTICO
+c63f064b250c15472b561444d9337074ddc781e450195367d92f2fede132e51a  reports/qa/independent/dungeon_python_layouts.json
+c63f064b250c15472b561444d9337074ddc781e450195367d92f2fede132e51a  reports/level_validation/dungeon_python_layouts.json
+exit=0
+
+$ cd game && timeout 300 godot --headless --path . -- --test
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+exit=0
+
+$ cd game && timeout 300 godot --headless --path . -- --test --only nao_existe_xyz 2>&1 | tail -3
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+TESTS PASS: 0/0
+exit=0
+
+$ # copia de game/ em tmp/engcopy (sem tests/routes e sem reports/level_validation ao lado) -> testes de paridade devem FALHAR e exit deve ser 1
+timeout 300 godot --headless --path reports/qa/independent/tmp/engcopy/game -- --test 2>&1 | grep -E 'PASS|FAIL|TESTS'; exit ${PIPESTATUS[0]}
+
+exit=124
+
+$ # (anterior: sem cache .godot a cópia travou -> exit=124 por timeout; executado 'godot --headless --path <copia> --import' exit=0 antes desta execução)
+timeout 120 godot --headless --path reports/qa/independent/tmp/engcopy/game -- --test 2>&1 | grep -E 'PASS|FAIL|TESTS'; exit ${PIPESTATUS[0]}
+PASS collision_no_tunnel: x=82.00 y=242.00
+FAIL dungeon_parity_200: rode tools/dungeon_parity.py dump antes
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+FAIL prng_parity: referência ausente
+PASS save_roundtrip_and_backup: err= err2=
+TESTS FAIL: 4/6
+exit=1
+
+$ # INFORMATIVO: reexecução na árvore de trabalho atual (contém WIP G2 concorrente em game/), 2026-12-12T17:42:59Z
+cd game && timeout 300 godot --headless --path . -- --test 2>&1 | grep -E '^(PASS|FAIL|TESTS)'; exit ${PIPESTATUS[0]}
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+exit=0
+
+# limpeza 2026-12-12T17:43:11Z: removido reports/qa/independent/tmp (fixtures temporárias, cópia limpa 2e9c5ed, cópias do projeto Godot) e dungeon_python_layouts.json (sha256 c63f064b... idêntico ao oficial, registrado acima)

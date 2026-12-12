@@ -1,44 +1,47 @@
 {
-  "tick_rate": 60,
-  "tile_px": 64,
-  "speed": 320,
-  "accel": 2400,
-  "friction": 2800,
-  "collider": [
-    36,
-    28
-  ],
-  "sprite_size": [
-    128,
-    128
-  ],
-  "dodge_distance": 160,
-  "dodge_frames": 24,
-  "dodge_iframes": 12,
-  "dodge_cooldown_frames": 36,
-  "attack_reach": 100,
-  "attacks": [
-    {
-      "id": "slash1",
-      "startup": 5,
-      "active": 5,
-      "recovery": 12,
-      "damage": 1,
-      "knockback_px": 36,
-      "reach_px": 100
-    },
-    {
-      "id": "slash2",
-      "startup": 6,
-      "active": 5,
-      "recovery": 14,
-      "damage": 2,
-      "knockback_px": 48,
-      "reach_px": 112
-    }
-  ],
-  "hp": 5,
-  "root_power_frames": 90,
-  "root_cooldown_frames": 360,
-  "source": "estimate"
+ "tick_rate": 60,
+ "tile_px": 64,
+ "speed": 320,
+ "accel": 2400,
+ "friction": 2800,
+ "collider": [
+  36,
+  28
+ ],
+ "sprite_size": [
+  128,
+  128
+ ],
+ "dodge_distance": 160,
+ "dodge_frames": 24,
+ "dodge_iframes": 12,
+ "dodge_cooldown_frames": 36,
+ "attack_reach": 100,
+ "attacks": [
+  {
+   "id": "slash1",
+   "startup": 5,
+   "active": 5,
+   "recovery": 12,
+   "damage": 1,
+   "knockback_px": 20,
+   "reach_px": 100
+  },
+  {
+   "id": "slash2",
+   "startup": 6,
+   "active": 5,
+   "recovery": 14,
+   "damage": 2,
+   "knockback_px": 48,
+   "reach_px": 112
+  }
+ ],
+ "hp": 5,
+ "root_power_frames": 90,
+ "root_cooldown_frames": 360,
+ "source": "estimate",
+ "tuning_notes": [
+  "G2: slash1.knockback_px 36->20. Medido na engine (combat_lab combo_edge): com 36 px o golpe 2 não conecta quando o golpe 1 acerta no alcance máximo; limite geométrico ~29 px (reach2 + avanço2 - reach1 - avanço1). 20 px deixa ~8 px de margem. slash2 (finalizador) mantém 48 px."
+ ]
 }

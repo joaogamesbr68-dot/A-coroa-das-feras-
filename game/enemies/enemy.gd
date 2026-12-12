@@ -126,8 +126,11 @@ func take_hit(dmg: int, from: Vector2, src: String) -> bool:
 	engaged = true
 	var away := Vector2(px, py) - from
 	away = away.normalized() if away.length() > 0.01 else Vector2.DOWN
-	kb_x = away.x * 420.0 * knock_resist()
-	kb_y = away.y * 420.0 * knock_resist()
+	## velocidade inicial tal que o deslocamento total (decaimento 0.8/tick) = knockback em px do golpe
+	## soma geométrica dos 12 ticks de HURT: v/60 * (1-0.8^12)/(1-0.8)
+	var kb_speed := world.hit_kb_px * 60.0 / ((1.0 - pow(0.8, 12)) / 0.2) * knock_resist()
+	kb_x = away.x * kb_speed
+	kb_y = away.y * kb_speed
 	if hp <= 0:
 		release_token()
 		est = E.DYING

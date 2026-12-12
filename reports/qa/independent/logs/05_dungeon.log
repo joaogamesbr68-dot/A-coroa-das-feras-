@@ -1,0 +1,48 @@
+## 2026-12-12T17:39:48Z
+$ .venv/bin/python tools/dungeon_forge.py --help > /dev/null; echo help_exit=$?
+help_exit=0
+exit=0
+
+$ .venv/bin/python tools/dungeon_forge.py validate --count 200 --start-seed 0 --out reports/qa/independent/dungeon_200_qa.json
+PASS: 200/200 seeds; layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=NOT_RUN (templates ausentes em levels/temple)
+exit=0
+
+$ .venv/bin/python tools/dungeon_forge.py validate --count 200 --start-seed 0 --blueprint tests/fixtures/dungeon/BAD_shuffle_T05.json --no-rooms
+FAIL: 57/200 seeds; layouts distintos=200; ordens=48; alternativas={'T07': 95, 'T03': 105}; salas=NOT_RUN (templates ausentes em levels/temple)
+  seed 0: ['T05 não está imediatamente antes de T06']
+  seed 1: ['T05 não está imediatamente antes de T06']
+  seed 2: ['T05 não está imediatamente antes de T06']
+  seed 3: ['T05 não está imediatamente antes de T06']
+  seed 5: ['T05 não está imediatamente antes de T06']
+exit=1
+
+$ .venv/bin/python tools/dungeon_forge.py generate --seed 1234 --out reports/qa/independent/gen_1234_a.json; .venv/bin/python tools/dungeon_forge.py generate --seed 1234 --out reports/qa/independent/gen_1234_b.json; cmp reports/qa/independent/gen_1234_a.json reports/qa/independent/gen_1234_b.json && echo BYTE_IDENTICOS; sha256sum reports/qa/independent/gen_1234_*.json
+BYTE_IDENTICOS
+6fd8f8f739a0a6c9facfc13fbb27d5e30de9b104f77d9eef447429ec0ae74eca  reports/qa/independent/gen_1234_a.json
+6fd8f8f739a0a6c9facfc13fbb27d5e30de9b104f77d9eef447429ec0ae74eca  reports/qa/independent/gen_1234_b.json
+exit=0
+
+$ .venv/bin/python tools/dungeon_forge.py generate --seed 1235 --out reports/qa/independent/gen_1235.json; python3 -c "import json;a=json.load(open('reports/qa/independent/gen_1234_a.json'));b=json.load(open('reports/qa/independent/gen_1235.json'));print('1234',a['order'],a['hash'][:12]);print('1235',b['order'],b['hash'][:12])"
+1234 ['T01', 'T04', 'T02', 'T07', 'T05', 'T06'] 1dfa10d56710
+1235 ['T01', 'T03', 'T04', 'T02', 'T05', 'T06'] a7a0a5d6fb32
+exit=0
+
+$ .venv/bin/python tools/dungeon_forge.py validate --count 0 --no-rooms
+PASS: 0/0 seeds; layouts distintos=0; ordens=0; alternativas={}; salas=NOT_RUN (templates ausentes em levels/temple)
+exit=0
+
+$ .venv/bin/python tools/dungeon_forge.py generate --seed abc
+usage: dungeon_forge generate [-h] --seed SEED [--blueprint BLUEPRINT]
+                              [--out OUT]
+dungeon_forge generate: error: argument --seed: invalid int value: 'abc'
+exit=2
+
+$ .venv/bin/python tools/dungeon_forge.py validate --blueprint nao_existe.json
+ERROR: [Errno 2] No such file or directory: '/home/user/acf/nao_existe.json'
+exit=2
+
+$ .venv/bin/python tools/dungeon_forge.py bogus
+usage: dungeon_forge [-h] {generate,validate} ...
+dungeon_forge: error: argument cmd: invalid choice: 'bogus' (choose from 'generate', 'validate')
+exit=2
+

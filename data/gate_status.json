@@ -16,11 +16,15 @@
       "notes": "Técnico G0 PASS: preflight, kit validate/lint/task/route exit 0, 5 testes bootstrap OK, CA01–06 abertas e analisadas, prancha paleta/escala gerada e aberta. Pendente humano: aprovar paleta v1.1 e escala/câmera propostas. Comparação direta Ditto NOT_RUN (rede bloqueia imagens BRV01). Trabalho seguinte reversível."
     },
     "G1": {
-      "status": "NOT_RUN",
-      "evidence": [],
+      "status": "FAIL",
+      "evidence": [
+        "reports/qa/independent/G1_review.md",
+        "reports/qa/independent/logs/04_level_lab.log",
+        "reports/qa/independent/logs/09_negativos_qa.log"
+      ],
       "approved_by": null,
-      "date": null,
-      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+      "date": "2026-12-12",
+      "notes": "Revisão independente QA-G1 (2026-12-12): FAIL. level_lab solve aprova salas impossíveis (exit.requires, door.cells, plate latch:false); assume_defeat_enemies sem guarda; godot --test trava em clone limpo; PASS vazio com 0 itens; world_validator aceita Insígnia na vila; verify não detecta re-encode de CA. Correção em andamento (remediação G1b), seguida de nova revisão independente."
     },
     "G2": {
       "status": "NOT_RUN",

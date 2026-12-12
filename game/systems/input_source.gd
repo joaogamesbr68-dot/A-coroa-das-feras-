@@ -26,6 +26,9 @@ var mx: float = 0.0
 var my: float = 0.0
 var bits: int = 0
 var prev_bits: int = 0
+## bordas de botão retidas enquanto a simulação de gameplay está congelada (hitstop):
+## um aperto durante o congelamento não pode se perder.
+var latched: int = 0
 ## modo SCRIPTED (autopiloto): o script escreve scripted_mx/my/bits antes do tick
 var scripted_mx: float = 0.0
 var scripted_my: float = 0.0
@@ -87,7 +90,15 @@ func held(mask: int) -> bool:
 	return (bits & mask) != 0
 
 func pressed(mask: int) -> bool:
-	return (bits & mask) != 0 and (prev_bits & mask) == 0
+	return ((bits & mask) != 0 and (prev_bits & mask) == 0) or (latched & mask) != 0
+
+## chamar nos ticks em que o gameplay não roda (hitstop): guarda as bordas do tick
+func latch_edges() -> void:
+	latched |= bits & ~prev_bits
+
+## chamar depois de um tick de gameplay: as bordas retidas já foram oferecidas
+func consume_latch() -> void:
+	latched = 0
 
 func move_vec() -> Vector2:
 	return Vector2(mx, my)

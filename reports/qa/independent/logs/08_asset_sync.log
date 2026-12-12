@@ -1,0 +1,47 @@
+## 2026-12-12T17:40:56Z
+$ .venv/bin/python tools/asset_sync.py --help >/dev/null; echo help_exit=$?
+help_exit=0
+exit=0
+
+$ .venv/bin/python tools/asset_sync.py verify
+PASS verify: 6 arquivos, 0 problemas
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+PASS verify: 5 arquivos, 0 problemas
+exit=0
+
+$ .venv/bin/python tools/asset_sync.py bogus
+usage: asset_sync [-h] {sync,verify} ...
+asset_sync: error: argument cmd: invalid choice: 'bogus' (choose from 'sync', 'verify')
+exit=2
+
+### SONDAGENS na cópia limpa (tmp/clean) — nunca no game/ real
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # game/levels/lab/FIX01 divergente da fonte
+FAIL verify: 5 arquivos, 1 problemas
+  - divergente: game/levels/lab/FIX01.lvl.json
+exit=1
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # cópia exata de CA02 em game/assets
+FAIL verify: 5 arquivos, 1 problemas
+  - referência em runtime: game/assets/qa/ca02_copia.png
+exit=1
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # CA02 re-encodada RGBA em game/assets
+PASS verify: 5 arquivos, 0 problemas
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # nível órfão em game/levels sem fonte em levels/
+PASS verify: 5 arquivos, 0 problemas
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # restaurado
+PASS verify: 5 arquivos, 0 problemas
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python tools/asset_sync.py sync && /home/user/acf/.venv/bin/python tools/asset_sync.py sync && /home/user/acf/.venv/bin/python tools/asset_sync.py verify  # (cópia limpa; game/data/world_graph.json removido antes: 1ª sync deve recriar, 2ª 0 alterados)
+PASS sync: 5 arquivos, 1 alterados
+PASS sync: 5 arquivos, 0 alterados
+PASS verify: 5 arquivos, 0 problemas
+exit=0
+

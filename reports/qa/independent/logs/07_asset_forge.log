@@ -1,0 +1,74 @@
+## 2026-12-12T17:40:22Z
+$ .venv/bin/python tools/asset_forge.py --help > /dev/null; echo help_exit=$?
+help_exit=0
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py render tests/fixtures/art/blob.svg --out reports/qa/independent/blob.png
+PASS render reports/qa/independent/blob.png sha256=8122bb376455
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py render tests/fixtures/art/blob.svg --out reports/qa/independent/tmp/blob2.png && cmp reports/qa/independent/blob.png reports/qa/independent/tmp/blob2.png && echo RENDER_REPETIVEL_BYTE_IDENTICO
+PASS render reports/qa/independent/tmp/blob2.png sha256=8122bb376455
+RENDER_REPETIVEL_BYTE_IDENTICO
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py render references/CA/CA01.png --out reports/qa/independent/tmp/x.png
+FAIL: referência não pode ser fonte de runtime: references/CA/CA01.png
+exit=1
+
+$ .venv/bin/python tools/asset_forge.py render references/BRV01/README.md --out reports/qa/independent/tmp/x2.png
+FAIL: referência não pode ser fonte de runtime: references/BRV01/README.md
+exit=1
+
+$ .venv/bin/python tools/asset_forge.py verify reports/qa/independent/tmp/verify_ca
+FAIL verify reports/qa/independent/tmp/verify_ca: 1 imagens, 1 problemas
+  - reports/qa/independent/tmp/verify_ca/CA01_copia.png: é concept art de referência (proibido em runtime)
+exit=1
+
+$ ls reports/qa/independent/tmp/x.png reports/qa/independent/tmp/x2.png 2>&1
+ls: cannot access 'reports/qa/independent/tmp/x.png': No such file or directory
+ls: cannot access 'reports/qa/independent/tmp/x2.png': No such file or directory
+exit=2
+
+### SONDAGENS (contorno de proteção de referências)
+$ .venv/bin/python -c "from PIL import Image,ImageChops;a=Image.open('references/CA/CA01.png').convert('RGBA');b=Image.open('reports/qa/independent/tmp/verify_reenc/CA01_reencodado.png').convert('RGBA');print('pixels_identicos=',ImageChops.difference(a,b).getbbox() is None)"; sha256sum references/CA/CA01.png reports/qa/independent/tmp/verify_reenc/CA01_reencodado.png
+pixels_identicos= True
+ab937442ed33a5e0959a93672b7006a74aa1d1ca64d7fe739ced603725766792  references/CA/CA01.png
+58f9c580c3fc25afb1a78bd73cae117e6d55c1da920cd84c85e4bdf53e2a16e9  reports/qa/independent/tmp/verify_reenc/CA01_reencodado.png
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py verify reports/qa/independent/tmp/verify_reenc
+FAIL verify reports/qa/independent/tmp/verify_reenc: 1 imagens, 1 problemas
+  - reports/qa/independent/tmp/verify_reenc/CA01_reencodado.png: sem canal alpha (RGB)
+exit=1
+
+$ .venv/bin/python tools/asset_forge.py render reports/qa/independent/tmp/embed_ref.svg --out reports/qa/independent/tmp/embed_ref.png
+PASS render reports/qa/independent/tmp/embed_ref.png sha256=69b56ce4a30a
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py atlas reports/qa/independent/tmp/atlas_src/manifest.json --out reports/qa/independent/tmp/atlas_out
+PASS atlas qa_atlas 563x701 frames=1
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py verify reports/qa/independent/pasta_que_nao_existe
+PASS verify reports/qa/independent/pasta_que_nao_existe: 0 imagens, 0 problemas
+exit=0
+
+$ # CA01 convertido para RGBA (mesmos pixels RGB, alpha=255), só bytes diferentes
+.venv/bin/python tools/asset_forge.py verify reports/qa/independent/tmp/verify_reenc_rgba
+PASS verify reports/qa/independent/tmp/verify_reenc_rgba: 1 imagens, 0 problemas
+exit=0
+
+$ .venv/bin/python tools/asset_forge.py verify reports/qa/independent/tmp/atlas_out
+PASS verify reports/qa/independent/tmp/atlas_out: 1 imagens, 0 problemas
+exit=0
+
+$ # embed via <image href=file://...references/CA/CA01.png>: cairosvg NÃO embutiu (PNG 100% transparente), render ainda reporta PASS sem aviso
+.venv/bin/python -c "from PIL import Image;im=Image.open('reports/qa/independent/tmp/embed_ref.png');print('alpha_bbox=',im.getchannel('A').getbbox())"
+alpha_bbox= None
+exit=0
+
+$ echo 'not svg' > reports/qa/independent/tmp/notsvg.svg; .venv/bin/python tools/asset_forge.py render reports/qa/independent/tmp/notsvg.svg --out reports/qa/independent/tmp/ns.png > reports/qa/independent/tmp/ns.out 2>&1; c=$?; tail -1 reports/qa/independent/tmp/ns.out; exit $c
+xml.etree.ElementTree.ParseError: syntax error: line 1, column 0
+exit=1
+

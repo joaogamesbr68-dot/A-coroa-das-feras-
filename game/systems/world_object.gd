@@ -279,8 +279,22 @@ func _draw() -> void:
 	var T := float(Room.TILE)
 	var ink: Color = COL.ink
 	match kind:
-		"spawn", "exit":
+		"spawn":
 			pass
+		"exit":
+			## greybox: tapete de caminho + seta para a borda mais próxima (saída legível)
+			var dists := [cell.x, room.w - 1 - cell.x, cell.y, room.h - 1 - cell.y]
+			var dirs := [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
+			var best := 0
+			for i in range(4):
+				if dists[i] < dists[best]:
+					best = i
+			var dv: Vector2 = dirs[best]
+			var locked := params.has("requires") and not room.has_flag(str(params["requires"]))
+			draw_rect(Rect2(-T * 0.5, -T * 0.5, T, T), Color(COL.danger_dark if locked else COL.stone_light, 0.55))
+			var tip := dv * 22.0
+			var side_v := Vector2(-dv.y, dv.x) * 14.0
+			draw_colored_polygon(PackedVector2Array([tip, -dv * 6.0 + side_v, -dv * 6.0 - side_v]), Color(ink, 0.75))
 		"door":
 			if not active:
 				_draw_cells_rect(COL.leather, ink)

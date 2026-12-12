@@ -1,0 +1,120 @@
+## 2026-12-12T17:36:08Z
+$ .venv/bin/python tools/level_lab.py --help >/dev/null; echo help_exit=$?
+help_exit=0
+exit=0
+
+$ .venv/bin/python tools/level_lab.py check examples/FIX01.lvl.json levels/lab/FIX01.lvl.json
+PASS FIX01 (examples/FIX01.lvl.json)
+PASS FIX01 (levels/lab/FIX01.lvl.json)
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve examples/FIX01.lvl.json --profile data/mechanics_profile.json --mode topdown --budget 60 --out reports/qa/independent/FIX01_solve.json
+PASS FIX01 states=18 route_len=5
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json --budget 60
+FAIL NEG_BLOCK_SOFTLOCK states=883 route_len=8 softlock: estado alcançável sem rota ao objetivo
+exit=1
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json --budget 60
+FAIL NEG_KEY_BEHIND_DOOR states=6 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_NO_EXIT.lvl.json --budget 60
+FAIL check:
+  - nenhuma saída (exits vazio e sem sockets)
+exit=1
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_SPAWN_DANGER.lvl.json --budget 60
+FAIL check:
+  - spawn perigoso: enemy boar a 1 tiles (mín 5)
+exit=1
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_BLOCK_RESET.lvl.json --budget 60
+PASS POS_BLOCK_RESET states=801 route_len=8
+exit=0
+
+$ .venv/bin/python tools/level_lab.py check tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json tests/fixtures/levels/POS_BLOCK_RESET.lvl.json
+PASS NEG_KEY_BEHIND_DOOR (tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json)
+PASS NEG_BLOCK_SOFTLOCK (tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json)
+PASS POS_BLOCK_RESET (tests/fixtures/levels/POS_BLOCK_RESET.lvl.json)
+exit=0
+
+$ .venv/bin/python tools/level_lab.py preview examples/FIX01.lvl.json --out reports/qa/independent/FIX01_preview.png --scale 32
+PASS preview reports/qa/independent/FIX01_preview.png
+exit=0
+
+$ .venv/bin/python tools/level_lab.py preview examples/FIX01.lvl.json --out reports/qa/independent/FIX01_preview_route.png --route reports/qa/independent/FIX01_solve.json --scale 32
+PASS preview reports/qa/independent/FIX01_preview_route.png
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_BLOCK_RESET.lvl.json --out reports/qa/independent/POS_BLOCK_RESET_solve.json >/dev/null; .venv/bin/python tools/level_lab.py preview tests/fixtures/levels/POS_BLOCK_RESET.lvl.json --route reports/qa/independent/POS_BLOCK_RESET_solve.json --out reports/qa/independent/POS_BLOCK_RESET_preview_route.png --scale 32
+PASS preview reports/qa/independent/POS_BLOCK_RESET_preview_route.png
+exit=0
+
+$ .venv/bin/python tools/level_lab.py bogus
+usage: level_lab [-h] {check,solve,preview,replay,replay-all,redundancy} ...
+level_lab: error: argument cmd: invalid choice: 'bogus' (choose from 'check', 'solve', 'preview', 'replay', 'replay-all', 'redundancy')
+exit=2
+
+$ .venv/bin/python tools/level_lab.py solve
+usage: level_lab solve [-h] [--profile PROFILE] [--mode {topdown}]
+                       [--budget BUDGET] [--out OUT]
+                       [--assume-items [ASSUME_ITEMS ...]]
+                       [--assume-flags [ASSUME_FLAGS ...]]
+                       level
+level_lab solve: error: the following arguments are required: level
+exit=2
+
+$ .venv/bin/python tools/level_lab.py solve nao_existe.lvl.json
+ERROR: [Errno 2] No such file or directory: 'nao_existe.lvl.json'
+exit=2
+
+$ .venv/bin/python tools/level_lab.py solve examples/FIX01.lvl.json --mode sidescroll
+usage: level_lab solve [-h] [--profile PROFILE] [--mode {topdown}]
+                       [--budget BUDGET] [--out OUT]
+                       [--assume-items [ASSUME_ITEMS ...]]
+                       [--assume-flags [ASSUME_FLAGS ...]]
+                       level
+level_lab solve: error: argument --mode: invalid choice: 'sidescroll' (choose from 'topdown')
+exit=2
+
+$ .venv/bin/python tools/level_lab.py check reports/qa/independent/tmp/malformed.lvl.json
+ERROR: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit=2
+
+$ .venv/bin/python tools/level_lab.py check reports/qa/independent/tmp/missing_keys.lvl.json
+ERROR: 'size_tiles'
+exit=2
+
+$ .venv/bin/python tools/level_lab.py replay-all; ls tests/routes
+PASS: 0/0 rotas
+dungeon_regressions.json
+lab
+prng_reference.json
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_BLOCK_RESET.lvl.json --budget 0
+INCONCLUSIVE POS_BLOCK_RESET states=1 route_len=- orçamento 0.0s estourado
+exit=1
+
+$ .venv/bin/python tools/level_lab.py replay examples/FIX01.lvl.json reports/qa/independent/tmp/FIX01.route.json
+PASS replay FIX01 {'status': 'PASS', 'steps': 5, 'final': [5, 2], 'flags': ['opened', 'room_clear']}
+exit=0
+
+$ .venv/bin/python tools/level_lab.py replay examples/FIX01.lvl.json reports/qa/independent/tmp/FIX01_sem_alavanca.route.json
+FAIL replay FIX01 {'status': 'FAIL', 'step': 0, 'action': 'interact_N:lever', 'reason': 'ação impossível no estado'}
+exit=1
+
+$ # sondagem de escala: sala 30x17 (room_size_tiles do blueprint), 3 blocos, 1 placa, 1 porta, reset; orçamento 60 s
+/usr/bin/time -f 'wall=%es maxrss=%MKB' .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/QA_SCALE_30x17.lvl.json --budget 60
+bash: line 2: /usr/bin/time: No such file or directory
+exit=127
+
+# (exit=127 acima: /usr/bin/time ausente no ambiente; repetido com bash time)
+$ # sondagem de escala: sala 30x17, 3 blocos, 1 placa, 1 porta, reset; orçamento 60 s
+s=$(date +%s); .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/QA_SCALE_30x17.lvl.json --budget 60; c=$?; echo wall=$(($(date +%s)-s))s; ps -o rss= -p $$ >/dev/null; exit $c
+INCONCLUSIVE QA_SCALE_30x17 states=3729922 route_len=- orçamento 60.0s estourado
+wall=61s
+exit=1
+

@@ -1,0 +1,26 @@
+## Cópia limpa de 2e9c5ed (git archive) em reports/qa/independent/tmp/clean — 2026-12-12T17:36:35Z
+$ cd reports/qa/independent/tmp/clean && /home/user/acf/.venv/bin/python -m unittest discover -s tests/tools 2>&1 | tail -4
+----------------------------------------------------------------------
+Ran 21 tests in 1.890s
+
+OK
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && timeout 60 godot --headless --path game -- --test > /dev/null 2>&1; echo 'clone limpo sem .godot, sem --import: exit='$?
+clone limpo sem .godot, sem --import: exit=124
+exit=0
+
+$ cd reports/qa/independent/tmp/clean && timeout 180 godot --headless --path game --import > /dev/null 2>&1; echo import_exit=$?
+import_exit=0
+exit=0
+
+$ cd reports/qa/independent/tmp/clean/game && timeout 180 godot --headless --path . -- --test 2>&1 | grep -E '^(PASS|FAIL|TESTS)'; exit ${PIPESTATUS[0]}
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+exit=0
+

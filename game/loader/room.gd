@@ -31,6 +31,7 @@ var flag_prefix: String = ""
 func _init() -> void:
 	ground = Node2D.new()
 	ground.name = "Ground"
+	ground.z_index = -20  ## chão sempre abaixo de objetos planos (z -1) e do Y-sort (z 0)
 	add_child(ground)
 	ysort = Node2D.new()
 	ysort.name = "YSort"

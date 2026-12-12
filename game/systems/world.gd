@@ -16,6 +16,8 @@ var player: Player = null
 var camera: Camera2D = null
 var controller_params: Dictionary = {}
 var hitstop: int = 0
+## deslocamento total (px) do knockback do golpe em curso — lido por Enemy.take_hit
+var hit_kb_px: float = 36.0
 var shake_t: int = 0
 var shake_amp: float = 0.0
 var flash_t: int = 0
@@ -173,8 +175,10 @@ func step() -> void:
 		_tick_cutscene()
 	elif hitstop > 0:
 		hitstop -= 1
+		input.latch_edges()
 	else:
 		player.tick()
+		input.consume_latch()
 		for e: Entity in room.entities.duplicate():
 			if is_instance_valid(e) and e.alive:
 				e.tick()
@@ -332,6 +336,7 @@ func player_attack_hits(p: Player, spec: Dictionary) -> void:
 		if rel.length() > 36.0 and rel.normalized().dot(f) < 0.34:
 			continue
 		p.hit_set[e.get_instance_id()] = true
+		hit_kb_px = float(spec.get("knockback_px", 36))
 		if e.take_hit(int(spec["damage"]), Vector2(p.px, p.py), "sword"):
 			hitstop = 3
 			Sfx.play("hit")
@@ -345,16 +350,18 @@ func cast_root_power(p: Player, at: Vector2) -> void:
 	Sfx.play("root")
 	spawn_vfx("root_burst", at, {})
 	var rooted := 0
+	var rooted_ids: Array = []
 	for e: Entity in room.entities:
 		if e.team == 1 and e.alive and not e.is_boss():
 			if Vector2(e.px, e.py).distance_to(at) <= 120.0 + e.hurt_r:
 				if e.has_method("root"):
 					e.call("root", int(controller_params.get("root_power_frames", 90)))
 					rooted += 1
+					rooted_ids.append(e.eid)
 		if e is WorldObject and e.kind == "root_gate" and not (e as WorldObject).active:
 			if Vector2(e.px, e.py).distance_to(Vector2(p.px, p.py)) <= 150.0:
 				(e as WorldObject).open_root_gate()
-	_log("power", {"rooted": rooted})
+	_log("power", {"rooted": rooted, "ids": rooted_ids})
 
 func hit_player(dmg: int, from: Vector2, src: String) -> bool:
 	return player.take_hit(dmg, from, src)

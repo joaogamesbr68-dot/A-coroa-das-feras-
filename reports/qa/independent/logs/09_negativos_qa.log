@@ -1,0 +1,43 @@
+## Testes negativos independentes QA — 2026-12-12T17:39:40Z
+### TESTE FORMAL
+$ .venv/bin/python tools/level_lab.py check reports/qa/independent/tmp/NEG_QA_FLAG_TYPO.lvl.json
+FAIL NEG_QA_FLAG_TYPO (reports/qa/independent/tmp/NEG_QA_FLAG_TYPO.lvl.json):
+  - door door requer 'ponte_ativa' sem produtor na sala
+exit=1
+
+$ .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/NEG_QA_FLAG_TYPO.lvl.json --budget 60
+FAIL check:
+  - door door requer 'ponte_ativa' sem produtor na sala
+exit=1
+
+### SONDAGENS ADICIONAIS
+$ .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/NEG_QA_EXIT_REQUIRES.lvl.json --budget 60 --out reports/qa/independent/tmp/NEG_QA_EXIT_REQUIRES.solve.json; python3 -c "import json;d=json.load(open('reports/qa/independent/tmp/NEG_QA_EXIT_REQUIRES.solve.json'));print('route=',d.get('route'),'assumptions=',d.get('assumptions'))"
+PASS NEG_QA_EXIT_REQUIRES states=15 route_len=4
+route= ['move_E', 'move_E', 'move_E', 'move_E'] assumptions= []
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/NEG_QA_PLATE_NOLATCH.lvl.json --budget 60 --out reports/qa/independent/tmp/NEG_QA_PLATE_NOLATCH.solve.json; python3 -c "import json;d=json.load(open('reports/qa/independent/tmp/NEG_QA_PLATE_NOLATCH.solve.json'));print('route=',d.get('route'),'assumptions=',d.get('assumptions'))"
+PASS NEG_QA_PLATE_NOLATCH states=29 route_len=7
+route= ['move_E', 'move_E', 'move_E', 'move_S', 'move_E', 'move_S', 'move_S'] assumptions= []
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/NEG_QA_DOOR_CELLS.lvl.json --budget 60 --out reports/qa/independent/tmp/NEG_QA_DOOR_CELLS.solve.json; python3 -c "import json;d=json.load(open('reports/qa/independent/tmp/NEG_QA_DOOR_CELLS.solve.json'));print('route=',d.get('route'),'assumptions=',d.get('assumptions'))"
+PASS NEG_QA_DOOR_CELLS states=41 route_len=8
+route= ['move_S', 'move_E', 'move_E', 'move_E', 'move_E', 'move_S', 'move_S', 'move_E'] assumptions= []
+exit=0
+
+$ .venv/bin/python tools/level_lab.py solve reports/qa/independent/tmp/NEG_QA_ENEMY_WALLED.lvl.json --budget 60 --out reports/qa/independent/tmp/NEG_QA_ENEMY_WALLED.solve.json; python3 -c "import json;d=json.load(open('reports/qa/independent/tmp/NEG_QA_ENEMY_WALLED.solve.json'));print('route=',d.get('route'),'assumptions=',d.get('assumptions'))"
+PASS NEG_QA_ENEMY_WALLED states=46 route_len=9
+route= ['move_S', 'move_S', 'move_S', 'move_E', 'move_E', 'move_E', 'assume_defeat_enemies', 'move_S', 'move_S'] assumptions= ['combate vencível (validar por replay em engine)']
+exit=0
+
+$ .venv/bin/python tools/world_validator.py check reports/qa/independent/tmp/NEG_QA_world_insignia_at_start.json
+PASS reports/qa/independent/tmp/NEG_QA_world_insignia_at_start.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+exit=0
+

@@ -1,0 +1,98 @@
+{
+  "generator_version": "dungeon_forge/1",
+  "seed": 1235,
+  "order": [
+    "T01",
+    "T03",
+    "T04",
+    "T02",
+    "T05",
+    "T06"
+  ],
+  "rooms": {
+    "T01": {
+      "cell": [
+        0,
+        0
+      ],
+      "doors": {
+        "S": "ENTRANCE",
+        "E": "T03"
+      },
+      "flip": 1
+    },
+    "T02": {
+      "cell": [
+        2,
+        -1
+      ],
+      "doors": {
+        "S": "T04",
+        "E": "T05",
+        "N": "T08"
+      },
+      "flip": 1
+    },
+    "T03": {
+      "cell": [
+        1,
+        0
+      ],
+      "doors": {
+        "W": "T01",
+        "E": "T04"
+      },
+      "flip": 0
+    },
+    "T04": {
+      "cell": [
+        2,
+        0
+      ],
+      "doors": {
+        "W": "T03",
+        "N": "T02"
+      },
+      "flip": 1
+    },
+    "T05": {
+      "cell": [
+        3,
+        -1
+      ],
+      "doors": {
+        "W": "T02",
+        "E": "T06"
+      },
+      "flip": 1
+    },
+    "T06": {
+      "cell": [
+        4,
+        -1
+      ],
+      "doors": {
+        "W": "T05"
+      },
+      "exit": "PORTAL_B01",
+      "flip": 1
+    },
+    "T08": {
+      "cell": [
+        2,
+        -2
+      ],
+      "doors": {
+        "S": "T02"
+      },
+      "flip": 0
+    }
+  },
+  "optional": {
+    "T08": {
+      "attached_to": "T02",
+      "side": "N"
+    }
+  },
+  "hash": "a7a0a5d6fb323e451a772af7ccd1e35c5b5469d2583f0d23b7224f695ec0ea7c"
+}

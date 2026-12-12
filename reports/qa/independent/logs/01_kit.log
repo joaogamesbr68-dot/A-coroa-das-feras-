@@ -1,0 +1,19 @@
+## QA-G1 independente — 2026-12-12T17:28:11Z — 2e9c5ed
+$ .venv/bin/python tools/kit.py validate
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 17 JSON contracts validated
+exit=0
+
+$ .venv/bin/python tools/kit.py challenges lint
+PASS: 8 challenges, no missing prerequisites or cycles
+exit=0
+
+$ .venv/bin/python tools/kit.py task check
+PASS: 1 active tasks, no path collisions
+exit=0
+
+$ .venv/bin/python tools/kit.py nope
+usage: kit.py [-h] {validate,challenges,task,gates,route} ...
+kit.py: error: argument cmd: invalid choice: 'nope' (choose from 'validate', 'challenges', 'task', 'gates', 'route')
+exit=2
+

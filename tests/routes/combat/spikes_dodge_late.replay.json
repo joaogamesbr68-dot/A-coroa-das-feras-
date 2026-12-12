@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "scenario": "spikes_dodge_late",
+  "start": {
+    "level": "LAB01",
+    "entry": "spawn_hazard",
+    "seed": 1,
+    "flags": []
+  },
+  "frames": [
+    [
+      0,
+      100,
+      0,
+      0
+    ],
+    [
+      21,
+      0,
+      0,
+      0
+    ],
+    [
+      61,
+      100,
+      0,
+      2
+    ],
+    [
+      62,
+      0,
+      0,
+      0
+    ],
+    [
+      121,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expect": {
+    "area": "LAB01"
+  }
+}

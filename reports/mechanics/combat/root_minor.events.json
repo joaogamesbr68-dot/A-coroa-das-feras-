@@ -1,0 +1,17 @@
+[
+ {
+  "area": "LAB01",
+  "entry": "spawn_dummy",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "power",
+  "ids": [
+   "dummy_a",
+   "dummy_b"
+  ],
+  "rooted": 2,
+  "tick": 11
+ }
+]

@@ -1,0 +1,54 @@
+## 2026-12-12T17:40:11Z
+$ .venv/bin/python tools/world_validator.py --help > /dev/null; echo help_exit=$?
+help_exit=0
+exit=0
+
+$ .venv/bin/python tools/world_validator.py check data/world_graph.json --out reports/qa/independent/world_qa.json
+PASS data/world_graph.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+exit=0
+
+$ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_circular.json
+FAIL tests/fixtures/world/NEG_circular.json
+  PASS goal_blocked_before
+  FAIL goal_reachable_after
+  FAIL no_circular_requirement
+  PASS return_to_start
+  FAIL save_reload_keeps_victory
+  FAIL reward_node_reachable_without_reward
+exit=1
+
+$ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_goal_open.json
+FAIL tests/fixtures/world/NEG_goal_open.json
+  FAIL goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+exit=1
+
+$ .venv/bin/python tools/world_validator.py check nao_existe.json
+ERROR: [Errno 2] No such file or directory: 'nao_existe.json'
+exit=2
+
+$ .venv/bin/python tools/world_validator.py bogus
+usage: world_validator [-h] {check} ...
+world_validator: error: argument cmd: invalid choice: 'bogus' (choose from 'check')
+exit=2
+
+$ .venv/bin/python tools/world_validator.py check reports/qa/independent/tmp/world_sem_nodes.json 2>&1 | tail -2
+                           ~^^^^^^^^^
+KeyError: 'nodes'
+exit=0
+
+# (corrige a execução anterior: exit=0 acima era do tail)
+$ .venv/bin/python tools/world_validator.py check reports/qa/independent/tmp/world_sem_nodes.json > reports/qa/independent/tmp/ws.out 2>&1; c=$?; tail -1 reports/qa/independent/tmp/ws.out; exit $c
+KeyError: 'nodes'
+exit=1
+

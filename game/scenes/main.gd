@@ -8,6 +8,9 @@ extends Node
 ##   --record FILE                 grava entradas ao sair
 ##   --capture PNG [--capture-frames N]   captura de tela após N ticks e sai
 ##   --quit-after N                sai após N ticks (exit 0)
+##   --capture-seq DIR [--capture-from A --capture-to B --capture-step S]
+##                                 salva quadros (tick em [A,B], a cada S) em DIR/t%05d.png;
+##                                 use o argumento de engine --fixed-fps 60 para 1 tick por quadro
 ##   --test                        roda testes de engine (res://tests/test_runner.gd)
 ##   --autopilot                   bot de rota completa (gera replay com --record)
 ##   --save-path P                 slot de save alternativo (testes)
@@ -17,6 +20,11 @@ var world: World = null
 var ui: CanvasLayer = null
 var hud: Hud = null
 var capture_at: int = -1
+var seq_dir: String = ""
+var seq_from: int = 0
+var seq_to: int = 0
+var seq_step: int = 1
+var seq_last: int = -1
 var quit_after: int = -1
 var replay_expect: Dictionary = {}
 var replay_mode: bool = false
@@ -51,6 +59,23 @@ func _ready() -> void:
 		capture_at = int(args.get("capture-frames", 30))
 	if args.has("quit-after"):
 		quit_after = int(args["quit-after"])
+	if args.has("capture-seq"):
+		seq_dir = str(args["capture-seq"])
+		DirAccess.make_dir_recursive_absolute(seq_dir)
+		seq_from = int(args.get("capture-from", 0))
+		seq_to = int(args.get("capture-to", 600))
+		seq_step = maxi(1, int(args.get("capture-step", 1)))
+
+func _process(_d: float) -> void:
+	if seq_dir == "" or world == null:
+		return
+	var t := world.tick_count
+	if t < seq_from or t > seq_to or t == seq_last or (t - seq_from) % seq_step != 0:
+		return
+	seq_last = t
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("%s/t%05d.png" % [seq_dir, t])
 
 static func parse_args(a: PackedStringArray) -> Dictionary:
 	var out: Dictionary = {}
@@ -127,6 +152,8 @@ func _start_replay(path: String) -> void:
 	if st.has("checkpoint"):
 		GameState.checkpoint = st["checkpoint"]
 	Sfx.muted_for_tests = true
+	## replays não dependem das preferências locais (determinismo): só o que o arquivo declara
+	Settings.assist_mode = bool(st.get("assist", false))
 	_start_world(str(st.get("level", "V01")), str(st.get("entry", "spawn")), -1)
 	world.input.load_replay(d)
 	replay_expect = d.get("expect", {})

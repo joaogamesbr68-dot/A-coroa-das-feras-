@@ -1,0 +1,47 @@
+{
+ "task_id": "QA-G1",
+ "objective": "Revisão técnica independente do G1: reexecutar CLIs, testes Python e de engine, conferir fixtures negativas e escrever relatório sem alterar produção.",
+ "project_id": "ACF",
+ "assigned_to": "qa-regressao",
+ "inputs": {
+  "commit": "2e9c5ed",
+  "spec": "tools/TOOLS_SPEC.md",
+  "logs": [
+   "reports/qa/g1_cli.log",
+   "reports/qa/g1_unittests.log",
+   "reports/qa/g1_engine_tests.log"
+  ]
+ },
+ "constraints": {
+  "editable_paths": [
+   "reports/qa/independent"
+  ],
+  "forbidden_paths": [
+   "tools",
+   "game",
+   "levels",
+   "data",
+   "docs",
+   "tests"
+  ],
+  "max_iterations": 1
+ },
+ "acceptance": [
+  "comandos reexecutados com exit code",
+  "negativos confirmados FAIL",
+  "lacunas registradas"
+ ],
+ "outputs": [
+  "reports/qa/independent/G1_review.md"
+ ],
+ "depends_on": [],
+ "status": "done",
+ "evidence": [
+  "reports/qa/independent/G1_review.md",
+  "reports/qa/independent/logs/"
+ ],
+ "decision_refs": [
+  "docs/decisions.md"
+ ],
+ "result": "FAIL técnico: B1 exit.requires, B2 door.cells, B3 plate latch:false (falso PASS no level_lab solve); R1 guarda de combate; R2 travamento em clone limpo."
+}

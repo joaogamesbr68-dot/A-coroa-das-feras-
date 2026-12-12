@@ -1,0 +1,26 @@
+{
+  "level": "POS_BLOCK_RESET",
+  "states": 801,
+  "elapsed_s": 0.011,
+  "status": "PASS",
+  "route": [
+    "move_E",
+    "push_E",
+    "push_E",
+    "push_E",
+    "move_S",
+    "move_E",
+    "move_S",
+    "move_S"
+  ],
+  "route_len": 8,
+  "assumptions": [],
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

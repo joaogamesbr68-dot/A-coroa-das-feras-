@@ -1,0 +1,56 @@
+{
+  "generator_version": "dungeon_forge/1",
+  "count": 200,
+  "start_seed": 0,
+  "failures": [],
+  "distinct_layouts": 200,
+  "orders": {
+    "T01 T07 T04 T02 T05 T06": 11,
+    "T01 T04 T07 T02 T05 T06": 18,
+    "T01 T04 T02 T03 T05 T06": 23,
+    "T01 T04 T03 T02 T05 T06": 17,
+    "T01 T03 T04 T02 T05 T06": 9,
+    "T01 T02 T04 T03 T05 T06": 21,
+    "T01 T02 T07 T04 T05 T06": 16,
+    "T01 T02 T04 T07 T05 T06": 17,
+    "T01 T04 T02 T07 T05 T06": 18,
+    "T01 T02 T03 T04 T05 T06": 23,
+    "T01 T07 T02 T04 T05 T06": 15,
+    "T01 T03 T02 T04 T05 T06": 12
+  },
+  "alternatives": {
+    "T07": 95,
+    "T03": 105
+  },
+  "optional_hosts": {
+    "T02": 63,
+    "T07": 36,
+    "T04": 69,
+    "T03": 32
+  },
+  "room_solvability": "NOT_RUN (templates ausentes em levels/temple)",
+  "templates": {
+    "T01": null,
+    "T01_flip": null,
+    "T02": null,
+    "T02_flip": null,
+    "T03": null,
+    "T03_flip": null,
+    "T04": null,
+    "T04_flip": null,
+    "T05": null,
+    "T05_flip": null,
+    "T06": null,
+    "T06_flip": null,
+    "T07": null,
+    "T07_flip": null,
+    "T08": null,
+    "T08_flip": null
+  },
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "status": "PASS"
+}

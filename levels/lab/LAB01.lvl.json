@@ -1,0 +1,172 @@
+{
+ "id": "LAB01",
+ "title": "Laboratório de movimento",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "LAB01"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 2,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "spawn_combat",
+   "type": "spawn",
+   "x": 14,
+   "y": 13,
+   "params": {}
+  },
+  {
+   "id": "spawn_hazard",
+   "type": "spawn",
+   "x": 3,
+   "y": 13,
+   "params": {}
+  },
+  {
+   "id": "dummy_a",
+   "type": "enemy",
+   "x": 18,
+   "y": 13,
+   "params": {
+    "kind": "dummy",
+    "safe_radius": 1,
+    "knock_resist": 1.0
+   }
+  },
+  {
+   "id": "dummy_boss",
+   "type": "enemy",
+   "x": 25,
+   "y": 13,
+   "params": {
+    "kind": "dummy",
+    "boss": true,
+    "safe_radius": 1
+   }
+  },
+  {
+   "id": "dummy_b",
+   "type": "enemy",
+   "x": 19,
+   "y": 12,
+   "params": {
+    "kind": "dummy",
+    "safe_radius": 1
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 27,
+   "y": 5,
+   "params": {
+    "to": "LAB01",
+    "entry": "spawn"
+   }
+  },
+  {
+   "id": "spikes0",
+   "type": "hazard",
+   "x": 6,
+   "y": 12,
+   "params": {}
+  },
+  {
+   "id": "spikes1",
+   "type": "hazard",
+   "x": 6,
+   "y": 13,
+   "params": {}
+  },
+  {
+   "id": "spikes2",
+   "type": "hazard",
+   "x": 6,
+   "y": 14,
+   "params": {}
+  },
+  {
+   "id": "spike_timed",
+   "type": "hazard",
+   "x": 10,
+   "y": 14,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spawn_dummy",
+   "type": "spawn",
+   "x": 16,
+   "y": 13,
+   "params": {}
+  },
+  {
+   "id": "spawn_boss",
+   "type": "spawn",
+   "x": 23,
+   "y": 13,
+   "params": {}
+  },
+  {
+   "id": "spawn_edge",
+   "type": "spawn",
+   "x": 15,
+   "y": 13,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "greybox",
+ "intended_route_notes": "Laboratório G2: corrida longa (y=2), diagonal livre, parede superior, pilar 10-11x6-7, abertura de 1 tile na parede vertical (x=21,y=4) e na parede horizontal (x=16,y=10) para quina assistida, água (1-7,8-9), linha de espinhos 1 tile (x=6,y=12-14), espinho temporizado (10,14), spawns de combate spawn_dummy (16,13) e spawn_boss (23,13), alvos de treino (dummy_a, dummy_b, dummy_boss).",
+ "difficulty": 1,
+ "grid": [
+  "##############################",
+  "#....................#.......#",
+  "#....................#.......#",
+  "#....................#.......#",
+  "#............................#",
+  "#....................#.......#",
+  "#.........##.........#.......#",
+  "#.........##.........#.......#",
+  "#~~~~~~~.............#.......#",
+  "#~~~~~~~.....................#",
+  "#............###.####........#",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "##############################"
+ ]
+}
