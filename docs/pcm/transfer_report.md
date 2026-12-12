@@ -1,6 +1,6 @@
 # Relatório de integridade da transferência — PCM01 V1.0
 
-Data: 2026-12-12 · executado por: instancia-A · checkpoint: tag **`pcm01-checkpoint-1`** (branch `desenvolvimento`)
+Data: 2026-12-12 · executado por: instancia-A · checkpoint: commit **`830704c38f39aea1b3d7b43e3584061db7cbebeb`** (branch `desenvolvimento`; tag não publicada, ver limitação 8)
 
 ## 1. Destino
 - Repositório oficial: **https://github.com/joaogamesbr68-dot/a-coroa-das-feras-**. É **público**, da conta "João Games BR".
@@ -106,3 +106,4 @@ Foi feita em espelho local (`git clone --bare` com `receive.denyNonFastForwards=
 5. O repositório é **público**: tudo o que for versionado fica visível. Concept arts CA01–06 incluídas por pedido do usuário ("referências autorizadas").
 6. A segunda sessão precisa do repositório anexado com permissão de escrita (app Claude GitHub instalado em `joaogamesbr68-dot/a-coroa-das-feras-`).
 7. A trava de posse é cooperativa: protege contra corrida e esquecimento, mas não impede um push manual de quem ignorar o protocolo. O GitHub não tem proteção de branch configurada por esta sessão.
+8. O push da tag anotada `pcm01-checkpoint-1` foi recusado pelo proxy git do ambiente: `git push origin refs/tags/pcm01-checkpoint-1` retornou `RPC failed; HTTP 403`, em 4 tentativas. Push de branches funciona. É política do ambiente, então não houve nova tentativa. O checkpoint é referenciado pelo hash `830704c38f39aea1b3d7b43e3584061db7cbebeb`. O PCM01 não depende de tags. Se o usuário quiser a tag, pode criá-la pela interface do GitHub (Releases → nova tag em `830704c`).

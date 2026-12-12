@@ -8,12 +8,12 @@ Você é a **instancia-B** do estúdio de **A COROA DAS FERAS** e opera sob o pr
 
 - Repositório: https://github.com/joaogamesbr68-dot/a-coroa-das-feras-
 - Branch oficial de trabalho: `desenvolvimento` (`main` só recebe fast-forward ao fechar um gate).
-- Checkpoint publicado: tag `pcm01-checkpoint-1`, o commit "PCM01: libera posse — instancia-A". A posse está livre.
+- Checkpoint publicado: commit `830704c38f39aea1b3d7b43e3584061db7cbebeb` ("PCM01: libera posse — instancia-A"). Os commits seguintes só corrigem a referência, porque a tag não foi publicável. A posse está livre.
 
 **Recuperação**, nesta ordem:
 1. Clone e prepare o ambiente:
    `git clone https://github.com/joaogamesbr68-dot/a-coroa-das-feras- acf && cd acf && git checkout desenvolvimento`
-   Confirme que `git log -1 --oneline pcm01-checkpoint-1` está contido em `desenvolvimento`.
+   Confirme que o checkpoint está contido na branch: `git merge-base --is-ancestor 830704c HEAD && echo OK`.
 2. Leia `CLAUDE.md`, `docs/pcm/CHECKPOINT.md` (inteiro), `docs/pcm/PCM01.md` e `docs/pcm/achados_G1b_parciais.md`.
 3. Rode `tools/setup_env.sh`, `.venv/bin/python tools/pcm.py verify` e `.venv/bin/python tools/pcm.py status`. Tudo deve sair com exit 0. Se algo falhar, registre e corrija antes de continuar. O ambiente está descrito em `docs/pcm/AMBIENTE.md`.
 4. Reivindique a posse:

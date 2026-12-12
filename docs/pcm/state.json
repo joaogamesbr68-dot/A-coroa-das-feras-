@@ -83,6 +83,7 @@
     }
   ],
   "rebuild_env": "docs/pcm/AMBIENTE.md",
-  "checkpoint_tag": "pcm01-checkpoint-1",
-  "transfer_report": "docs/pcm/transfer_report.md"
+  "transfer_report": "docs/pcm/transfer_report.md",
+  "checkpoint_commit": "830704c38f39aea1b3d7b43e3584061db7cbebeb",
+  "checkpoint_tag_status": "não publicada: proxy git do ambiente recusa push de tags (HTTP 403); referência por hash"
 }

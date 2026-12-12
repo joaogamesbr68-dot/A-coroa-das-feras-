@@ -1,7 +1,7 @@
 # CHECKPOINT OPERACIONAL — A Coroa das Feras (PCM01)
 
 Checkpoint: **PCM01-migracao** · 2026-12-12 · branch `desenvolvimento` · autor: instancia-A
-Checkpoint publicado: tag git **`pcm01-checkpoint-1`**, o commit "PCM01: libera posse — instancia-A" (posse livre). O relatório de integridade está em `docs/pcm/transfer_report.md`.
+Checkpoint publicado: commit **`830704c38f39aea1b3d7b43e3584061db7cbebeb`** ("PCM01: libera posse — instancia-A", posse livre). Os commits seguintes da instancia-A só corrigem esta referência: a tag `pcm01-checkpoint-1` não pôde ser publicada, porque o proxy git da sessão recusa push de tags com HTTP 403. Confira com `git merge-base --is-ancestor 830704c origin/desenvolvimento`. O relatório de integridade está em `docs/pcm/transfer_report.md`.
 O desenvolvimento foi **pausado em ponto seguro** para a migração. Nenhum trabalho foi descartado.
 
 > Retomada: leia este arquivo inteiro e depois `docs/pcm/PCM01.md`. Em seguida rode `tools/setup_env.sh` e
