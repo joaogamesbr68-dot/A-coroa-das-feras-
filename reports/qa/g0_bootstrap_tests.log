@@ -1,0 +1,13 @@
+test_bad_schema (test_bootstrap.Bootstrap.test_bad_schema) ... ok
+test_challenges (test_bootstrap.Bootstrap.test_challenges) ... PASS: 8 challenges, no missing prerequisites or cycles
+ok
+test_seed_concepts_distinct (test_bootstrap.Bootstrap.test_seed_concepts_distinct) ... ok
+test_structure (test_bootstrap.Bootstrap.test_structure) ... PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 14 JSON contracts validated
+ok
+test_task_overlap (test_bootstrap.Bootstrap.test_task_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.143s
+
+OK

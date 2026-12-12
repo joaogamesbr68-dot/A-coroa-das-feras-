@@ -1,0 +1,20 @@
+# Preflight ACF — 2026-12-12T17:05:16Z
+cwd: /home/user/acf
+os: "Ubuntu 24.04.5 LTS" kernel 6.18.44-fc-v1607 x86_64
+cpu: 4 cores; ram: 15 GB
+python(system): Python 3.13.18
+python(venv): Python 3.13.18
+  jsonschema: 4.26.0
+  PyYAML: 6.0.4
+  cairosvg: 2.9.1
+  pillow: 13.0.0
+  numpy: 2.5.5
+godot: 4.4.1.stable.official.49a5bc7b6 (binário oficial github.com/godotengine 4.4.1-stable, /opt/godot)
+export_templates: 4.4.1.stable linux_x86_64 + windows_x86_64 instalados
+renderer: gl_compatibility (OpenGL3) via Xvfb + Mesa llvmpipe — captura real testada (scratch rtest/shot.png 640x360)
+audio: sem dispositivo ALSA no container -> Godot usa driver dummy; WAV verificado offline
+git: git version 2.43.0
+claude_code: 2.1.346 (Claude Code)
+ffmpeg: ffmpeg version 6.1.1-3ubuntu5 Copyright 
+rede: allowlist do ambiente; hosts de imagens BRV01 bloqueados (403 proxy) -> comparação direta com Ditto NOT_RUN
+subagentes: ferramenta Agent disponível; settings.json neutro ({}); concorrência controlada por orquestração (máx 3)

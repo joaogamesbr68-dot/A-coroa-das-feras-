@@ -4,11 +4,11 @@ skin #E9AB76
 hair #75442F
 cape #356B58
 leather #985D38
-grass #8DB65B
-grass_light #BCD16C
-forest #315C50
-stone #9A9892
-stone_light #C8C4AB
+grass #95B04A
+grass_light #C4CC5C
+forest #355E55
+stone #A39488
+stone_light #D9C7B4
 water #42B9BE
 roof #C45D43
 danger #E53C9D
@@ -18,3 +18,9 @@ loot #EFC15A
 shadow #4C5860
 ui #FFF0CB
 night #293D55
+moss #A9A83A
+moss_light #D4CF5A
+bark #7A4E3A
+path #C8A66E
+stone_dark #5E544B
+foliage_deep #2B4A44

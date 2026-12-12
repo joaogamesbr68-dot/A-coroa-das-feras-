@@ -2,11 +2,18 @@
   "project_id": "ACF",
   "gates": {
     "G0": {
-      "status": "NOT_RUN",
-      "evidence": [],
+      "status": "NEEDS_HUMAN_REVIEW",
+      "evidence": [
+        "reports/qa/preflight.log",
+        "reports/qa/g0_kit_cli.log",
+        "reports/qa/g0_bootstrap_tests.log",
+        "reports/visual_audit/G0_analise_referencias.md",
+        "art/boards/G0_paleta_escala.png",
+        "reports/qa/brv01_download_report.json"
+      ],
       "approved_by": null,
-      "date": null,
-      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+      "date": "2026-12-12",
+      "notes": "Técnico G0 PASS: preflight, kit validate/lint/task/route exit 0, 5 testes bootstrap OK, CA01–06 abertas e analisadas, prancha paleta/escala gerada e aberta. Pendente humano: aprovar paleta v1.1 e escala/câmera propostas. Comparação direta Ditto NOT_RUN (rede bloqueia imagens BRV01). Trabalho seguinte reversível."
     },
     "G1": {
       "status": "NOT_RUN",
