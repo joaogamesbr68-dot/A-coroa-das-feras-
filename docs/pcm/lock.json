@@ -1,13 +1,15 @@
 {
   "protocol": "PCM01/1.0",
   "branch": "desenvolvimento",
-  "state": "livre",
-  "holder": null,
-  "task": null,
-  "paths": [],
-  "claimed_at": "2026-12-12T21:55:00Z",
-  "heartbeat_at": "2026-12-12T22:12:04Z",
-  "expires_at": null,
+  "state": "em_uso",
+  "holder": "instancia-A",
+  "task": "PCM01: correção da referência do checkpoint (tag recusada pelo proxy)",
+  "paths": [
+    "docs/pcm"
+  ],
+  "claimed_at": "2026-12-12T22:14:32Z",
+  "heartbeat_at": "2026-12-12T22:14:32Z",
+  "expires_at": "2026-12-12T23:14:32Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -32,6 +34,12 @@
       "event": "release",
       "instance": "instancia-A",
       "note": "migração PCM01 concluída e validada; próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
+    },
+    {
+      "at": "2026-12-12T22:14:32Z",
+      "event": "claim",
+      "instance": "instancia-A",
+      "note": "PCM01: correção da referência do checkpoint (tag recusada pelo proxy)"
     }
   ],
   "last_checkpoint": "PCM01: relatório de integridade, triagem dos achados G1b (D1–D9), logs de recuperação e de posse, prompt definitivo, TOOLS_SPEC",
