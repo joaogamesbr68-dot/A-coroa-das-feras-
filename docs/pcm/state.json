@@ -1,0 +1,85 @@
+{
+  "protocol": "PCM01/1.0",
+  "repository": "https://github.com/joaogamesbr68-dot/a-coroa-das-feras-",
+  "dev_branch": "desenvolvimento",
+  "stable_branch": "main",
+  "checkpoint_label": "PCM01-migracao",
+  "updated_at": "2026-12-12",
+  "updated_by": "instancia-A",
+  "development_paused": "ponto seguro após G3 (WIP) para migração PCM01; retomar pela next_steps[0]",
+  "gates": {
+    "G0": "NEEDS_HUMAN_REVIEW",
+    "G1": "FAIL (remediação G1b feita; re-revisão QA-G1b interrompida)",
+    "G2": "NOT_RUN no registro; técnico feito, QA-G2 interrompida, falta relatório + humano",
+    "G3": "NOT_RUN no registro; WIP (8 templates validados)",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "G6": "NOT_RUN",
+    "G7": "NOT_RUN"
+  },
+  "done": [
+    "G0 técnico",
+    "G1 CLIs + base Godot",
+    "G1b remediação QA-G1",
+    "G2 laboratório (paridade 11/11, combate 14/14, capturas)",
+    "G3 templates T01–T08 + 200 seeds com salas + negativos",
+    "PCM01 migração, setup_env, pcm.py, teste de clone limpo"
+  ],
+  "in_progress": [
+    {
+      "id": "QA-G1b",
+      "state": "interrompida (HTTP 429), parcial em reports/qa/independent/G1b, sem review.md",
+      "contract": "data/tasks/QA-G1b.json"
+    },
+    {
+      "id": "QA-G2",
+      "state": "interrompida (HTTP 429), só reproduziu a base",
+      "contract": "data/tasks/QA-G2.json"
+    },
+    {
+      "id": "G3",
+      "state": "faltam data/enemies, catálogo de desafios, level_plan, revisão fria independente"
+    }
+  ],
+  "pending": [
+    "G1c remediação (se QA-G1b confirmar achados parciais)",
+    "G2 relatório + NEEDS_HUMAN_REVIEW",
+    "G4 greybox V01/B01/B02/M01/P01 + inimigos + autopiloto de combate + replay completo",
+    "G5 arte SVG",
+    "G6 áudio/VFX/HUD/acessibilidade",
+    "G7 export + playtest + README"
+  ],
+  "open_issues_ref": "docs/pcm/CHECKPOINT.md#5-problemas-identificados-abertos",
+  "human_decisions_pending": [
+    "G0: paleta v1.1 e escala/câmera (art/boards/G0_paleta_escala.png)",
+    "G2: sensação do controle (reports/mechanics/captures/*.png, após QA-G2)"
+  ],
+  "next_steps": [
+    {
+      "title": "Retomar: ambiente, posse, linha de base; relançar QA-G1b e QA-G2 (independentes) e seguir G3 em paralelo",
+      "commands": [
+        "tools/setup_env.sh",
+        ".venv/bin/python tools/pcm.py verify",
+        ".venv/bin/python tools/pcm.py status",
+        ".venv/bin/python tools/pcm.py claim --instance instancia-B --task \"QA-G1b/QA-G2 + G3 catálogo\" --paths reports/qa/independent data/enemies data/challenges schemas docs levels tools tests",
+        "tools/godot_test.sh",
+        ".venv/bin/python -m unittest discover -s tests/tools -q"
+      ]
+    },
+    {
+      "title": "G3: data/enemies/*.json + schema; atualizar data/challenges e docs/level_plan.md; revisão fria independente; gate G3",
+      "commands": [
+        ".venv/bin/python tools/kit.py validate",
+        ".venv/bin/python tools/kit.py challenges lint",
+        ".venv/bin/python tools/dungeon_forge.py validate --count 200"
+      ]
+    },
+    {
+      "title": "G1c: alinhar solver×engine (latch/room_clear/cells) conforme achados confirmados; nova revisão independente",
+      "commands": [
+        ".venv/bin/python tools/route_engine.py"
+      ]
+    }
+  ],
+  "rebuild_env": "docs/pcm/AMBIENTE.md"
+}
