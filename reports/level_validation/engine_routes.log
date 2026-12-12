@@ -1,0 +1,18 @@
+# rotas do solver executadas no ENGINE (autopiloto) + replay gravado — 2026-12-12T18:08:38Z
+PASS FIX01: AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0
+PASS POS_EXIT_REQUIRES: AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0
+PASS POS_PLATE_BLOCK: AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações | REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0
+PASS POS_BLOCK_RESET: AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações | REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0
+PASS POS_POCKET_2BLOCKS: AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações | REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0
+PASS route_engine 5/5 -> reports/level_validation/engine_routes.json
+exit=0
+
+# fora do escopo G1: POS_ENEMY_REACHABLE depende de combate (autopiloto de combate no G4) -> NOT_RUN
+
+# contraprova: rotas que o solver ANTIGO aprovava (falso PASS) não passam no engine
+$ godot -- --level NEG_QA_PLATE_NOLATCH --autopilot --route reports/level_validation/engine_routes/NEG_QA_PLATE_NOLATCH.oldsolver.route.json
+AUTOPILOT FAIL ticks=351 area=NEG_QA_PLATE_NOLATCH ação 5 'move_S' não concluiu em 240 ticks (jogador em (5, 2))
+exit=1 (esperado 1)
+$ godot -- --level NEG_QA_DOOR_CELLS --autopilot --route reports/level_validation/engine_routes/NEG_QA_DOOR_CELLS.oldsolver.route.json
+AUTOPILOT FAIL ticks=329 area=NEG_QA_DOOR_CELLS ação 4 'move_S' não concluiu em 240 ticks (jogador em (4, 2))
+exit=1 (esperado 1)

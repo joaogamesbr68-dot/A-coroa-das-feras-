@@ -79,5 +79,25 @@
   "room_size_tiles": [
     30,
     17
-  ]
+  ],
+  "order_rules": {
+    "first": "T01",
+    "last": "T06",
+    "before": [
+      [
+        "T01",
+        "T02"
+      ],
+      [
+        "T01",
+        "T04"
+      ]
+    ],
+    "immediately_before": [
+      [
+        "T05",
+        "T06"
+      ]
+    ]
+  }
 }

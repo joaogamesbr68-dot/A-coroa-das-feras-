@@ -111,3 +111,68 @@ class Level:
 
     def ents(self, *types: str) -> list[dict]:
         return [e for e in self.entities if e["type"] in types]
+
+
+# ------------------------------------------------------------------ guarda perceptual de referências
+# Detecta concept art / referência em runtime mesmo re-encodada, convertida (RGB->RGBA), redimensionada
+# ou espelhada: dHash 16x16 (256 bits) sobre luminância composta em fundo neutro. Recortes parciais
+# dentro de imagens maiores NÃO são cobertos aqui (atlas: cada quadro é checado; arte: auditoria G5).
+REF_IMAGE_DIRS = ("references/CA", "references/BRV01")
+DHASH_MAX_DIST = 40  # de 256 bits; re-encode/resize ficam < 10, imagens distintas > 90 (ver testes)
+
+
+def dhash(img, size: int = 16) -> int:
+    from PIL import Image
+    im = img
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, (128, 128, 128, 255))
+        bg.alpha_composite(im)
+        im = bg
+    g = im.convert("L").resize((size + 1, size), Image.LANCZOS)
+    px = g.tobytes()
+    bits = 0
+    for y in range(size):
+        row = px[y * (size + 1):(y + 1) * (size + 1)]
+        for x in range(size):
+            bits = (bits << 1) | (1 if row[x] > row[x + 1] else 0)
+    return bits
+
+
+def hamming(a: int, b: int) -> int:
+    return bin(a ^ b).count("1")
+
+
+_REF_CACHE: list | None = None
+
+
+def reference_fingerprints() -> list[tuple[str, int]]:
+    """(caminho, dhash) de toda imagem em references/CA e references/BRV01 (+ espelhadas)."""
+    global _REF_CACHE
+    if _REF_CACHE is not None:
+        return _REF_CACHE
+    from PIL import Image, ImageOps
+    out = []
+    for d in REF_IMAGE_DIRS:
+        base = ROOT / d
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                with Image.open(p) as im:
+                    im.load()
+                    out.append((rel(p), dhash(im)))
+                    out.append((rel(p) + " (espelhada)", dhash(ImageOps.mirror(im.convert("RGBA")))))
+    _REF_CACHE = out
+    return out
+
+
+def reference_match(img) -> tuple[str, int] | None:
+    """Retorna (referência, distância) se a imagem for perceptualmente uma referência."""
+    h = dhash(img)
+    best = None
+    for name, rh in reference_fingerprints():
+        dist = hamming(h, rh)
+        if dist <= DHASH_MAX_DIST and (best is None or dist < best[1]):
+            best = (name, dist)
+    return best

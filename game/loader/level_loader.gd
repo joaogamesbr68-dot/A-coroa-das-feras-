@@ -6,7 +6,7 @@ const SOLID_CHARS := "#TRWH"
 const WATER_CHARS := "~"
 
 static func read_level(level_id: String) -> Dictionary:
-	for base: String in ["res://levels/", "res://levels/temple/", "res://levels/lab/"]:
+	for base: String in ["res://levels/", "res://levels/temple/", "res://levels/lab/", "res://levels/fixtures/"]:
 		var p := base + level_id + ".lvl.json"
 		if FileAccess.file_exists(p):
 			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))

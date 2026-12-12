@@ -18,6 +18,10 @@ func _ready() -> void:
 		print("%s %s: %s" % ["PASS" if r[1] else "FAIL", r[0], r[2]])
 		if not r[1]:
 			failed += 1
+	if results.is_empty():
+		print("TESTS NOT_RUN: 0 testes selecionados (--only '%s')" % only)
+		get_tree().quit(1)
+		return
 	print("TESTS %s: %d/%d" % ["PASS" if failed == 0 else "FAIL", results.size() - failed, results.size()])
 	get_tree().quit(0 if failed == 0 else 1)
 

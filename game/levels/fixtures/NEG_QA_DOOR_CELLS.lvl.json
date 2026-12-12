@@ -1,0 +1,87 @@
+{
+ "id": "NEG_QA_DOOR_CELLS",
+ "title": "NEG_QA_DOOR_CELLS",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 8,
+  "h": 6
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   512,
+   384
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 1,
+   "params": {}
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 4,
+   "y": 3,
+   "params": {
+    "requires": "porta_aberta",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 1,
+   "y": 4,
+   "params": {
+    "sets": "porta_aberta"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 6,
+   "y": 4,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "fixture G1b (sondagem QA-G1 promovida)",
+ "difficulty": 1,
+ "grid": [
+  "########",
+  "#......#",
+  "#......#",
+  "####..##",
+  "#......#",
+  "########"
+ ]
+}

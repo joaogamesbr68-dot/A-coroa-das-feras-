@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "world_graph",
+  "type": "object",
+  "required": [
+    "nodes",
+    "edges",
+    "start",
+    "goal",
+    "final_reward",
+    "reward_node",
+    "grants"
+  ],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "requires"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bidirectional": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "start": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "final_reward": {
+      "type": "string"
+    },
+    "reward_node": {
+      "type": "string"
+    },
+    "reward_at": {
+      "type": "string"
+    },
+    "completion": {
+      "type": "string"
+    },
+    "grants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

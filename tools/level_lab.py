@@ -36,6 +36,24 @@ class LevelError(Exception):
 
 
 # ---------------------------------------------------------------- check
+def schema_errors(d) -> list[str]:
+    try:
+        import jsonschema
+    except ImportError:
+        return ["jsonschema ausente (instale requirements.txt)"]
+    v = jsonschema.Draft202012Validator(read_json(ROOT / "schemas/level.schema.json"))
+    return [f"schema: {'/'.join(str(x) for x in e.path) or '(raiz)'}: {e.message}" for e in v.iter_errors(d)]
+
+
+def load_checked(path) -> tuple[Level | None, list[str]]:
+    """Carrega validando o schema ANTES de construir o Level (nível malformado = FAIL, não erro de uso)."""
+    d = read_json(path)
+    errs = schema_errors(d)
+    if errs:
+        return None, errs
+    return Level(d, rel(path)), []
+
+
 def check_level(lv: Level, schema_check: bool = True) -> list[str]:
     errs: list[str] = []
     d = lv.data
@@ -64,6 +82,9 @@ def check_level(lv: Level, schema_check: bool = True) -> list[str]:
         if not lv.in_bounds(e["x"], e["y"]):
             errs.append(f"entidade fora da grade: {e['id']}")
             continue
+        for c in e.get("params", {}).get("cells", []):
+            if not lv.in_bounds(int(c[0]), int(c[1])):
+                errs.append(f"célula fora da grade em {e['id']}.cells: {c}")
         if e["type"] not in ("prop", "door", "root_gate", "bridge", "exit") and lv.static_solid(e["x"], e["y"]):
             errs.append(f"entidade {e['id']} ({e['type']}) sobre célula sólida {e['x']},{e['y']}")
     spawn = lv.by_id.get(d.get("spawn", ""))
@@ -113,10 +134,11 @@ def check_level(lv: Level, schema_check: bool = True) -> list[str]:
     elif clear.get("type") == "none":
         produced.add("room_clear")
     external = set(d.get("external_flags", []))
-    for e in lv.ents("door", "bridge"):
+    for e in lv.ents("door", "bridge", "exit", "portal"):
         p = e.get("params", {})
         req = p.get("requires")
-        if req and req not in produced and req not in external:
+        # flags globais '@nome' são produzidas em outra área (validadas pelo world_validator)
+        if req and req not in produced and req not in external and not str(req).startswith("@"):
             errs.append(f"{e['type']} {e['id']} requer '{req}' sem produtor na sala")
         if p.get("requires_item") and p["requires_item"] not in items and p["requires_item"] not in external:
             errs.append(f"{e['type']} {e['id']} requer item '{p['requires_item']}' inexistente")
@@ -138,16 +160,35 @@ def check_level(lv: Level, schema_check: bool = True) -> list[str]:
 
 
 # ---------------------------------------------------------------- solver model
+GATE_TYPES = ("door", "root_gate", "exit", "portal")
+
+
+def entity_cells(e: dict) -> list[tuple[int, int]]:
+    """Células ocupadas: âncora + params.cells (portas, portões de raiz, saídas, portais) — igual ao engine."""
+    out = [(e["x"], e["y"])]
+    if e["type"] in GATE_TYPES:
+        for c in e.get("params", {}).get("cells", []):
+            t = (int(c[0]), int(c[1]))
+            if t not in out:
+                out.append(t)
+    return out
+
+
 class Model:
-    """Modelo discreto da sala. Estado = (x, y, flags, blocos, itens)."""
+    """Modelo discreto da sala, com a semântica do engine (world_object.gd / world.gd).
+
+    Estado concreto = (x, y, flags, blocos, itens). Flags persistentes ficam no estado; flags de placas
+    sem trava (latch:false) são DINÂMICAS: valem só enquanto bloco (ou jogador, se by=any) ocupa a placa.
+    room_clear é persistente (o engine trava a sala limpa)."""
 
     def __init__(self, lv: Level, assume_items: tuple[str, ...] = (), assume_flags: tuple[str, ...] = ()):
         self.lv = lv
         self.assume_items = tuple(sorted(assume_items))
         self.assume_flags = frozenset(assume_flags) | frozenset(lv.data.get("assume_flags", []))
-        self.objs = {}
+        self.objs: dict[tuple[int, int], list[dict]] = {}
         for e in lv.entities:
-            self.objs.setdefault((e["x"], e["y"]), []).append(e)
+            for c in entity_cells(e):
+                self.objs.setdefault(c, []).append(e)
         self.block_init = tuple(sorted((e["x"], e["y"]) for e in lv.ents("block")))
         self.clear = lv.data.get("clear", {"type": "none"})
         self.bridge_cells: dict[tuple[int, int], str] = {}
@@ -156,35 +197,67 @@ class Model:
             for c in p.get("cells", [[b["x"], b["y"]]]):
                 self.bridge_cells[(c[0], c[1])] = p.get("requires", "")
         self.hazards = {(e["x"], e["y"]) for e in lv.ents("hazard")}
+        # placas: (célula, flag, by, latch)
+        self.plates = [((e["x"], e["y"]), e["params"].get("sets", ""), e["params"].get("by", "block"),
+                        bool(e["params"].get("latch", True))) for e in lv.ents("plate") if e.get("params", {}).get("sets")]
+        self.enemies = lv.ents("enemy", "boss")
+        self.interactables = [e for e in lv.entities if e["type"] in INTERACTABLE]
+        # passabilidade estática (independe de flags/blocos) + células dinâmicas reavaliadas por estado
+        dyn = set(self.bridge_cells)
+        for e in lv.entities:
+            if e["type"] in ("door", "root_gate"):
+                dyn |= set(entity_cells(e))
+        dyn |= {(e["x"], e["y"]) for e in lv.ents("key")} | {c for c, s_, by, latch in self.plates}
+        self._dynamic_cells = sorted(c for c in dyn if lv.in_bounds(*c))
+        self._static_ok = bytearray(lv.w * lv.h)
+        none = frozenset()
+        for y in range(lv.h):
+            for x in range(lv.w):
+                if (x, y) not in dyn and self.passable(x, y, none, ()):
+                    self._static_ok[y * lv.w + x] = 1
+        self._event_candidates = sorted({(e["x"], e["y"]) for e in lv.ents("key")} |
+                                        {c for c, s_, by, latch in self.plates if by == "any"})
+        from collections import OrderedDict
+        self._region_cache: OrderedDict = OrderedDict()
 
-    def flags_with_clear(self, flags: frozenset) -> frozenset:
+    # ---- flags
+    def has(self, f: str, eff: frozenset) -> bool:
+        return f == "" or f in eff or f in self.assume_flags
+
+    def eff(self, flags: frozenset, pos, blocks: tuple) -> frozenset:
+        dyn = [s for c, s, by, latch in self.plates if not latch and (c in blocks or (by == "any" and c == pos))]
+        return flags | frozenset(dyn) if dyn else flags
+
+    def settle(self, pos, flags, blocks: tuple) -> frozenset:
+        nf = set(flags)
+        for c, s, by, latch in self.plates:
+            if latch and (c in blocks or (by == "any" and c == pos)):
+                nf.add(s)
+        e = self.eff(frozenset(nf), pos, blocks)
         t = self.clear.get("type")
-        if t == "flag" and self.clear.get("flag") in flags:
-            return flags | {"room_clear"}
-        if t == "none":
-            return flags | {"room_clear"}
-        return flags
+        if t == "none" or (t == "flag" and self.has(self.clear.get("flag", ""), e)):
+            nf.add("room_clear")
+        return frozenset(nf)
 
-    def door_open(self, e: dict, flags: frozenset) -> bool:
+    # ---- passagem
+    def door_open(self, e: dict, eff: frozenset) -> bool:
         p = e.get("params", {})
-        if p.get("open"):
-            return True
-        if f"door:{e['id']}" in flags:
+        if p.get("open") or f"door:{e['id']}" in eff:
             return True
         req = p.get("requires")
         if req and not p.get("requires_item"):
-            return req in flags or req in self.assume_flags
+            return self.has(req, eff)
         return False
 
-    def passable(self, x: int, y: int, flags: frozenset, blocks: tuple) -> bool:
+    def passable(self, x: int, y: int, eff: frozenset, blocks: tuple) -> bool:
         lv = self.lv
         if not lv.in_bounds(x, y) or lv.static_solid(x, y):
             return False
         if lv.is_water(x, y):
             req = self.bridge_cells.get((x, y))
-            if req is None or (req and req not in flags and req not in self.assume_flags):
+            if req is None or not self.has(req, eff):
                 return False
-        if (x, y) in self.hazards:
+        if (x, y) in self.hazards:  # conservador: espinho = parede (timing validado em engine)
             return False
         if (x, y) in blocks:
             return False
@@ -192,164 +265,434 @@ class Model:
             t = e["type"]
             if t in SOLID_OBJECTS:
                 return False
-            if t == "door" and not self.door_open(e, flags):
+            if t == "door" and not self.door_open(e, eff):
                 return False
-            if t == "root_gate" and f"gate:{e['id']}" not in flags:
+            if t == "root_gate" and f"gate:{e['id']}" not in eff:
                 return False
             if t == "prop" and e.get("params", {}).get("solid"):
                 return False
         return True
 
-    def apply_plates(self, x: int, y: int, flags: set, blocks: tuple) -> None:
-        for (bx, by) in list(blocks) + [(x, y)]:
-            for e in self.objs.get((bx, by), []):
-                if e["type"] == "plate":
-                    by_ = e.get("params", {}).get("by", "block")
-                    if (bx, by) in blocks or by_ == "any":
-                        flags.add(e["params"]["sets"])
+    def is_event(self, c, flags: frozenset) -> bool:
+        """Células cuja entrada muda o estado: chave não pega, placa by=any (sem trava, ou ainda não travada)."""
+        for e in self.objs.get(c, []):
+            if e["type"] == "key" and f"picked:{e['id']}" not in flags:
+                return True
+        for pc, s, by, latch in self.plates:
+            if pc == c and by == "any" and (not latch or s not in flags):
+                return True
+        return False
 
-    def successors(self, st):
+    def event_cells(self, flags: frozenset) -> list:
+        return [c for c in self._event_candidates if self.is_event(c, flags)]
+
+    # ---- passo concreto (fonte única de verdade; usado pelo replay e para verificar a rota do solver)
+    def enter(self, pos, flags, blocks, items):
+        nf = set(flags)
+        nit = list(items)
+        for e in self.objs.get(pos, []):
+            if e["type"] == "key" and f"picked:{e['id']}" not in nf:
+                nf.add(f"picked:{e['id']}")
+                nit.append("key")
+        return self.settle(pos, frozenset(nf), blocks), tuple(sorted(nit))
+
+    def step(self, st, act: str):
         x, y, flags, blocks, items = st
-        out = []
-        for dname, (dx, dy) in DIRS.items():
+        eff = self.eff(flags, (x, y), blocks)
+        if act.startswith(("move_", "push_")):
+            dx, dy = DIRS[act.split("_", 1)[1]]
             nx, ny = x + dx, y + dy
             if (nx, ny) in blocks:
+                if not act.startswith("push_"):
+                    return None
                 bx, by = nx + dx, ny + dy
-                if self.passable(bx, by, flags, blocks) and not self.lv.is_water(bx, by):
-                    nb = tuple(sorted([b for b in blocks if b != (nx, ny)] + [(bx, by)]))
-                    nf = set(flags)
-                    self.apply_plates(nx, ny, nf, nb)
-                    out.append((f"push_{dname}", (nx, ny, self.flags_with_clear(frozenset(nf)), nb, items)))
-                continue
-            if self.passable(nx, ny, flags, blocks):
-                nf = set(flags)
-                nit = list(items)
-                for e in self.objs.get((nx, ny), []):
-                    if e["type"] == "key" and f"picked:{e['id']}" not in flags:
-                        nf.add(f"picked:{e['id']}")
-                        nit.append("key")
-                self.apply_plates(nx, ny, nf, blocks)
-                out.append((f"move_{dname}", (nx, ny, self.flags_with_clear(frozenset(nf)), blocks, tuple(sorted(nit)))))
-        # interações com vizinhos
-        for dname, (dx, dy) in DIRS.items():
-            for e in self.objs.get((x + dx, y + dy), []):
-                t, p = e["type"], e.get("params", {})
-                nf = set(flags)
-                nit = list(items)
-                nb = blocks
-                if t == "lever" and p.get("sets"):
-                    if p.get("toggle"):
-                        nf ^= {p["sets"]}
-                    else:
-                        nf.add(p["sets"])
-                elif t == "seal" and p.get("sets"):
-                    nf.add(p["sets"])
-                elif t == "reset":
-                    nb = self.block_init
-                    for pl in self.lv.ents("plate"):
-                        if not pl.get("params", {}).get("latch", True):
-                            nf.discard(pl["params"]["sets"])
-                elif t == "chest" and f"opened:{e['id']}" not in flags:
-                    nf.add(f"opened:{e['id']}")
-                    if p.get("item"):
-                        nit.append(p["item"])
-                elif t == "checkpoint":
-                    nf.add(f"cp:{e['id']}")
-                elif t == "door" and p.get("requires_item") and f"door:{e['id']}" not in flags:
-                    it = p["requires_item"]
-                    if it in nit:
-                        nit.remove(it)
-                        nf.add(f"door:{e['id']}")
-                    elif it in self.assume_items:
-                        nf.add(f"door:{e['id']}")
-                    else:
-                        continue
-                elif t == "root_gate" and f"gate:{e['id']}" not in flags:
-                    if p.get("requires_item", "insignia") in self.assume_items or p.get("requires_item", "insignia") in nit:
-                        nf.add(f"gate:{e['id']}")
-                    else:
-                        continue
-                else:
-                    continue
-                ns = (x, y, self.flags_with_clear(frozenset(nf)), nb, tuple(sorted(nit)))
-                if ns != st:
-                    out.append((f"interact_{dname}:{e['id']}", ns))
-        # combate: suposição registrada (validar em engine)
-        if self.clear.get("type") in ("enemies", "boss") and "room_clear" not in flags:
-            out.append(("assume_defeat_enemies", (x, y, flags | {"room_clear"}, blocks, items)))
-        if self.lv.data.get("reset_on_reenter") and blocks != self.block_init:
+                if not self.passable(bx, by, eff, blocks) or self.lv.is_water(bx, by):
+                    return None
+                nb = tuple(sorted([b for b in blocks if b != (nx, ny)] + [(bx, by)]))
+                nf, nit = self.enter((nx, ny), flags, nb, items)
+                return (nx, ny, nf, nb, nit)
+            if act.startswith("push_") or not self.passable(nx, ny, eff, blocks):
+                return None
+            nf, nit = self.enter((nx, ny), flags, blocks, items)
+            return (nx, ny, nf, blocks, nit)
+        if act.startswith("interact_"):
+            dname, eid = act[len("interact_"):].split(":", 1)
+            dx, dy = DIRS[dname]
+            ents = [e for e in self.objs.get((x + dx, y + dy), []) if e["id"] == eid]
+            if not ents:
+                return None
+            r = self.interact(ents[0], st, eff)
+            return r
+        if act == "assume_defeat_enemies":
+            if not self.can_assume_combat(st):
+                return None
+            return (x, y, self.settle((x, y), flags | {"room_clear"}, blocks), blocks, items)
+        if act == "leave_and_reenter":
             sp = self.lv.by_id[self.lv.data["spawn"]]
-            if (x, y) == (sp["x"], sp["y"]):
-                out.append(("leave_and_reenter", (x, y, flags, self.block_init, items)))
-        return out
+            if not self.lv.data.get("reset_on_reenter") or (x, y) != (sp["x"], sp["y"]) or blocks == self.block_init:
+                return None
+            return (x, y, self.settle((x, y), flags, self.block_init), self.block_init, items)
+        return None
+
+    def interact(self, e: dict, st, eff):
+        x, y, flags, blocks, items = st
+        t, p = e["type"], e.get("params", {})
+        nf = set(flags)
+        nit = list(items)
+        nb = blocks
+        if t == "lever" and p.get("sets"):
+            if p.get("toggle"):
+                nf ^= {p["sets"]}
+            else:
+                nf.add(p["sets"])
+        elif t == "seal" and p.get("sets"):
+            nf.add(p["sets"])
+        elif t == "reset":
+            nb = self.block_init
+            for c, s, by, latch in self.plates:
+                if not latch:
+                    nf.discard(s)
+        elif t == "chest" and f"opened:{e['id']}" not in flags:
+            nf.add(f"opened:{e['id']}")
+            if p.get("item"):
+                nit.append(p["item"])
+        elif t == "checkpoint":
+            nf.add(f"cp:{e['id']}")
+        elif t == "door" and p.get("requires_item") and f"door:{e['id']}" not in flags:
+            it = p["requires_item"]
+            if it in nit:
+                nit.remove(it)
+                nf.add(f"door:{e['id']}")
+            elif it in self.assume_items:
+                nf.add(f"door:{e['id']}")
+            else:
+                return None
+        elif t == "root_gate" and f"gate:{e['id']}" not in flags:
+            need = p.get("requires_item", "insignia")
+            if need in self.assume_items or need in nit:
+                nf.add(f"gate:{e['id']}")
+            else:
+                return None
+        else:
+            return None
+        ns = (x, y, self.settle((x, y), frozenset(nf), nb), nb, tuple(sorted(nit)))
+        return ns if ns != st else None
+
+    # ---- região livre do jogador (normalização de estado: posição dentro da região é irrelevante)
+    def labels(self, flags: frozenset, blocks: tuple):
+        """(rótulos, representantes): componente conexa por célula (0 = não andável ou célula de evento);
+        representante = menor índice linha-a-linha da componente. Cache LRU limitado."""
+        key = (flags, blocks)
+        hit = self._region_cache.get(key)
+        if hit is not None:
+            self._region_cache.move_to_end(key)
+            return hit
+        from array import array
+        w, h = self.lv.w, self.lv.h
+        eff = self.eff(flags, None, blocks)
+        ok = bytearray(self._static_ok)
+        for c in self._dynamic_cells:  # portas, portões, pontes, células de evento
+            ok[c[1] * w + c[0]] = 1 if (self.passable(c[0], c[1], eff, blocks) and not self.is_event(c, flags)) else 0
+        for bx, by in blocks:
+            ok[by * w + bx] = 0
+        lab = array("i", bytes(4 * w * h))
+        reps = [None]
+        for i in range(w * h):
+            if ok[i] and not lab[i]:
+                cur = len(reps)
+                reps.append((i % w, i // w))
+                lab[i] = cur
+                st = [i]
+                while st:
+                    j = st.pop()
+                    jx, jy = j % w, j // w
+                    for nx, ny in ((jx + 1, jy), (jx - 1, jy), (jx, jy + 1), (jx, jy - 1)):
+                        if 0 <= nx < w and 0 <= ny < h:
+                            k = ny * w + nx
+                            if ok[k] and not lab[k]:
+                                lab[k] = cur
+                                st.append(k)
+        hit = (lab, reps)
+        self._region_cache[key] = hit
+        if len(self._region_cache) > 4096:
+            self._region_cache.popitem(last=False)
+        return hit
+
+    def label_at(self, pos, flags, blocks) -> int:
+        if not self.lv.in_bounds(*pos):
+            return 0
+        return self.labels(flags, blocks)[0][pos[1] * self.lv.w + pos[0]]
+
+    def region(self, pos, flags: frozenset, blocks: tuple) -> frozenset:
+        lab, _ = self.labels(flags, blocks)
+        L = self.label_at(pos, flags, blocks)
+        if not L:
+            return frozenset({pos})
+        w = self.lv.w
+        return frozenset((i % w, i // w) for i in range(len(lab)) if lab[i] == L)
+
+    def can_assume_combat(self, st) -> bool:
+        """Combate só pode ser suposto se TODOS os inimigos são alcançáveis: andantes na região do
+        jogador (ou vizinhos a ela); voadores (params.flyer) vêm até o jogador."""
+        x, y, flags, blocks, items = st
+        if self.clear.get("type") not in ("enemies", "boss") or "room_clear" in flags:
+            return False
+        if not self.enemies:
+            return False
+        reg = self.region((x, y), flags, blocks) if not self.is_event((x, y), flags) else frozenset({(x, y)})
+        near = set(reg)
+        for cx, cy in reg:
+            for dx, dy in DIRS.values():
+                near.add((cx + dx, cy + dy))
+        for e in self.enemies:
+            if e.get("params", {}).get("flyer"):
+                continue
+            if (e["x"], e["y"]) not in near:
+                # o inimigo pode estar numa região conectada à do jogador por chão livre (ele persegue)
+                eff = self.eff(flags, (x, y), blocks)
+                if not self.passable(e["x"], e["y"], eff, blocks):
+                    return False
+                er = self.region((e["x"], e["y"]), flags, blocks)
+                if not (er & near):
+                    return False
+        return True
+
+
+def _norm(m: Model, st):
+    """Chave canônica: ('R', representante da região, ...) ou ('P', posição, ...) se em célula de evento."""
+    x, y, flags, blocks, items = st
+    if m.is_event((x, y), flags):
+        return ("P", (x, y), flags, blocks, items)
+    L = m.label_at((x, y), flags, blocks)
+    if not L:
+        return ("P", (x, y), flags, blocks, items)
+    return ("R", m.labels(flags, blocks)[1][L], flags, blocks, items)
+
+
+def _cells_of(m: Model, key) -> frozenset:
+    kind, rep, flags, blocks, items = key
+    if kind == "P":
+        return frozenset({rep})
+    return m.region(rep, flags, blocks)
+
+
+INTERACTABLE = {"lever", "seal", "reset", "chest", "checkpoint", "door", "root_gate"}
+
+
+def _macro_successors(m: Model, key):
+    """Transições macro em O(objetos): (célula concreta de origem, ação concreta, estado concreto resultante)."""
+    kind, rep, flags, blocks, items = key
+    if kind == "P":
+        inreg = lambda c: c == rep  # noqa: E731
+        L = 0
+    else:
+        L = m.label_at(rep, flags, blocks)
+        inreg = lambda c: m.label_at(c, flags, blocks) == L  # noqa: E731
+    out = []
+    seen = set()
+
+    def add(c, act):
+        ns = m.step((c[0], c[1], flags, blocks, items), act)
+        if ns is None:
+            return
+        k = (act, ns[0], ns[1], ns[2], ns[3], ns[4])
+        if k in seen:
+            return
+        seen.add(k)
+        out.append((c, act, ns))
+
+    # 1) estado fixo (célula de evento): todo passo/empurrão/interação a partir dela
+    if kind == "P":
+        for dname, (dx, dy) in DIRS.items():
+            n = (rep[0] + dx, rep[1] + dy)
+            add(rep, f"push_{dname}" if n in blocks else f"move_{dname}")
+    # 2) empurrões: jogador atrás de cada bloco
+    for bx, by in blocks:
+        for dname, (dx, dy) in DIRS.items():
+            c = (bx - dx, by - dy)
+            if kind == "R" and inreg(c):
+                add(c, f"push_{dname}")
+    # 3) entrar em células de evento vizinhas à região
+    if kind == "R":
+        for ev in m.event_cells(flags):
+            for dname, (dx, dy) in DIRS.items():
+                c = (ev[0] - dx, ev[1] - dy)
+                if inreg(c):
+                    add(c, f"move_{dname}")
+    # 4) interações com objetos vizinhos
+    for e in m.interactables:
+        for cell in entity_cells(e):
+            for dname, (dx, dy) in DIRS.items():
+                c = (cell[0] - dx, cell[1] - dy)
+                if inreg(c):
+                    add(c, f"interact_{dname}:{e['id']}")
+    # 5) combate suposto (com guarda) e reentrada que reinicia blocos
+    add(rep, "assume_defeat_enemies")
+    sp = m.lv.by_id[m.lv.data["spawn"]]
+    spc = (sp["x"], sp["y"])
+    if inreg(spc):
+        add(spc, "leave_and_reenter")
+    return out
+
+
+def _path_in(m: Model, key, a, b) -> list[str] | None:
+    """Rota de movimentos dentro da região do estado (a -> b)."""
+    if a == b:
+        return []
+    cells = _cells_of(m, key)
+    prev = {a: None}
+    dq = deque([a])
+    while dq:
+        c = dq.popleft()
+        if c == b:
+            break
+        for dname, (dx, dy) in DIRS.items():
+            n = (c[0] + dx, c[1] + dy)
+            if n in cells and n not in prev:
+                prev[n] = (c, dname)
+                dq.append(n)
+    if b not in prev:
+        return None
+    out = []
+    c = b
+    while prev[c] is not None:
+        p, dname = prev[c]
+        out.append(f"move_{dname}")
+        c = p
+    return out[::-1]
+
+
+def _exit_goals(lv: Level) -> dict:
+    """célula -> requisito (flag, exige sala limpa)."""
+    goals = {}
+    ids = {x["id"] for x in lv.data.get("exits", [])}
+    for e in lv.entities:
+        if e["type"] in ("exit", "portal") and (e["id"] in ids or e["type"] == "portal"):
+            req = e.get("params", {}).get("requires", "")
+            for c in entity_cells(e):
+                goals[c] = (req, e["type"] == "portal")
+    return goals
+
+
+def _adjacent_goal(m: Model, c, rep, kind, L, flags, blocks) -> bool:
+    """Objetivo numa célula de evento (fora dos rótulos) conta se for alcançável num passo a partir da região."""
+    if m.label_at(c, flags, blocks) != 0 or not m.is_event(c, flags):
+        return False
+    for dx, dy in DIRS.values():
+        n = (c[0] - dx, c[1] - dy)
+        if (kind == "P" and n == rep) or (kind == "R" and m.label_at(n, flags, blocks) == L):
+            return True
+    return False
 
 
 def solve(lv: Level, budget_s: float = 60.0, start=None, goal_cells=None, need_clear: bool = False,
-          goal_flags: tuple[str, ...] = (), assume_items=(), assume_flags=(), check_dead: bool = True) -> dict:
+          goal_flags: tuple[str, ...] = (), assume_items=(), assume_flags=(), check_dead: bool = True,
+          max_states: int = 1_000_000) -> dict:
     m = Model(lv, tuple(assume_items), tuple(assume_flags))
     if start is None:
         sp = lv.by_id[lv.data["spawn"]]
         start = (sp["x"], sp["y"])
-    if goal_cells is None:
-        goal_cells = {(lv.by_id[x["id"]]["x"], lv.by_id[x["id"]]["y"]) for x in lv.data.get("exits", []) if x["id"] in lv.by_id}
-    goal_cells = set(goal_cells)
-    f0 = set()
-    m.apply_plates(start[0], start[1], f0, m.block_init)
-    s0 = (start[0], start[1], m.flags_with_clear(frozenset(f0)), m.block_init, m.assume_items)
+    goal_req = {tuple(c): ("", False) for c in goal_cells} if goal_cells is not None else _exit_goals(lv)
+    f0, it0 = m.enter(tuple(start), frozenset(), m.block_init, m.assume_items)
+    c0 = (start[0], start[1], f0, m.block_init, it0)
+    k0 = _norm(m, c0)
 
-    def is_goal(st):
-        if (st[0], st[1]) not in goal_cells:
-            return False
-        if need_clear and "room_clear" not in st[2]:
-            return False
-        return all(g in st[2] for g in goal_flags)
+    def goal_cell(key):
+        kind, rep, flags, blocks, items = key
+        eff = m.eff(flags, rep if kind == "P" else None, blocks)
+        if need_clear and "room_clear" not in flags:
+            return None
+        if not all(m.has(g, eff) for g in goal_flags):
+            return None
+        L = m.label_at(rep, flags, blocks) if kind == "R" else 0
+        for c in sorted(goal_req):
+            if not (c == rep if kind == "P" else (m.label_at(c, flags, blocks) == L or _adjacent_goal(m, c, rep, kind, L, flags, blocks))):
+                continue
+            r = goal_req[c]
+            req, portal = r
+            if (not req or m.has(req, eff)) and (not portal or "room_clear" in flags):
+                return c
+        # saída adjacente à região que não é passável por si (ex.: socket na borda) não conta
+        return None
 
     t0 = time.monotonic()
-    idx = {s0: 0}
-    states = [s0]
-    parent = {0: (None, None)}
+    idx = {k0: 0}
+    keys = [k0]
+    parent: dict[int, tuple] = {0: (None, None, None, None)}
     edges: list[list[int]] = [[]]
     q = deque([0])
-    goals = []
-    assumptions = set()
-    inconclusive = False
+    goals: list[int] = []
+    inconclusive = None
     while q:
         if time.monotonic() - t0 > budget_s:
-            inconclusive = True
+            inconclusive = f"orçamento {budget_s}s estourado"
+            break
+        if len(keys) > max_states:
+            inconclusive = f"limite de {max_states} estados"
+            break
+        if len(keys) % 2048 == 0 and _rss_mb() > MEM_LIMIT_MB:
+            inconclusive = f"limite de memória {MEM_LIMIT_MB} MB ({len(keys)} estados)"
             break
         i = q.popleft()
-        st = states[i]
-        if is_goal(st):
+        k = keys[i]
+        if goal_cell(k) is not None:
             goals.append(i)
-        for act, ns in m.successors(st):
-            j = idx.get(ns)
+        for c, act, ns in _macro_successors(m, k):
+            nk = _norm(m, ns)
+            j = idx.get(nk)
             if j is None:
-                j = len(states)
-                idx[ns] = j
-                states.append(ns)
+                j = len(keys)
+                idx[nk] = j
+                keys.append(nk)
                 edges.append([])
-                parent[j] = (i, act)
+                parent[j] = (i, c, act, (ns[0], ns[1]))
                 q.append(j)
             edges[i].append(j)
-    res = {"level": lv.id, "states": len(states), "elapsed_s": round(time.monotonic() - t0, 3)}
+    res = {"level": lv.id, "states": len(keys), "elapsed_s": round(time.monotonic() - t0, 3),
+           "model": "region-normalized/2"}
+
+    def build_route(g):
+        chain = []
+        j = g
+        while parent[j][0] is not None:
+            chain.append(j)
+            j = parent[j][0]
+        chain.reverse()
+        route, assumptions = [], set()
+        cur = tuple(start)
+        for j in chain:
+            i, c, act, landed = parent[j]
+            mv = _path_in(m, keys[i], cur, c)
+            if mv is None:
+                raise RuntimeError(f"reconstrução falhou em {act}")
+            route += mv
+            route.append(act)
+            if act.startswith("assume"):
+                assumptions.add("combate vencível (validar por replay em engine)")
+            cur = landed
+        gc = goal_cell(keys[g])
+        mv = _path_in(m, keys[g], cur, gc)
+        route += mv or []
+        return route, sorted(assumptions)
+
+    if goals:
+        route, assumptions = build_route(goals[0])
+        res.update(route=route, route_len=len(route), assumptions=assumptions)
+        # auto-verificação: a rota reconstruída roda no passo concreto e termina numa célula-objetivo
+        chk = _run_concrete(m, c0, route)
+        res["route_verified"] = chk is not None and (chk[0], chk[1]) in goal_req
+        if not res["route_verified"]:
+            res.update(status="FAIL", reason="rota reconstruída não reproduz no modelo concreto (erro interno)")
+            return res
     if inconclusive:
-        res.update(status="INCONCLUSIVE", reason=f"orçamento {budget_s}s estourado")
+        res.update(status="INCONCLUSIVE", reason=inconclusive, route_found=bool(goals))
         return res
     if not goals:
         res.update(status="FAIL", reason="objetivo inalcançável a partir do spawn")
         return res
-    g = goals[0]
-    route = []
-    while parent[g][0] is not None:
-        p, act = parent[g]
-        route.append(act)
-        if act.startswith("assume"):
-            assumptions.add("combate vencível (validar por replay em engine)")
-        g = p
-    route.reverse()
-    res.update(status="PASS", route=route, route_len=len(route), assumptions=sorted(assumptions))
+    res["status"] = "PASS"
     if check_dead:
-        rev: list[list[int]] = [[] for _ in states]
+        rev: list[list[int]] = [[] for _ in keys]
         for i, outs in enumerate(edges):
             for j in outs:
                 rev[j].append(i)
@@ -361,21 +704,38 @@ def solve(lv: Level, budget_s: float = 60.0, start=None, goal_cells=None, need_c
                 if i not in good:
                     good.add(i)
                     dq.append(i)
-        dead = [i for i in range(len(states)) if i not in good]
+        dead = [i for i in range(len(keys)) if i not in good]
         if dead:
-            st = states[dead[0]]
+            k = keys[dead[0]]
             res.update(status="FAIL", reason="softlock: estado alcançável sem rota ao objetivo",
-                       dead_states=len(dead), example_dead={"pos": [st[0], st[1]], "flags": sorted(st[2]), "blocks": [list(b) for b in st[3]]})
+                       dead_states=len(dead), example_dead={"pos": list(k[1]), "flags": sorted(k[2]), "blocks": [list(b) for b in k[3]]})
     return res
 
 
-def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=()) -> dict:
+MEM_LIMIT_MB = 3000
+
+
+def _rss_mb() -> float:
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+
+
+def _run_concrete(m: Model, st, route):
+    for act in route:
+        st = m.step(st, act)
+        if st is None:
+            return None
+    return st
+
+
+def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=(), max_states: int = 1_000_000) -> dict:
     """Resolve nível; com sockets, testa todos os pares entrada->saída e retorno."""
     sockets = lv.data.get("sockets")
     if not sockets:
-        return solve(lv, budget, assume_items=assume_items, assume_flags=assume_flags)
+        return solve(lv, budget, assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
     results = []
     status = "PASS"
+    assumptions: set = set()
     per = max(1.0, budget / max(1, len(sockets) ** 2))
     for a, ca in sockets.items():
         for b, cb in sockets.items():
@@ -383,9 +743,10 @@ def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=()) -> d
                 continue
             need = lv.data.get("clear", {}).get("type", "none") != "none"
             r = solve(lv, per, start=tuple(ca), goal_cells={tuple(cb)}, need_clear=need,
-                      assume_items=assume_items, assume_flags=assume_flags)
+                      assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
             back = solve(lv, per, start=tuple(cb), goal_cells={tuple(ca)}, assume_items=assume_items,
-                         assume_flags=tuple(assume_flags) + ("room_clear",), check_dead=False)
+                         assume_flags=tuple(assume_flags) + ("room_clear",), check_dead=False, max_states=max_states)
+            assumptions |= set(r.get("assumptions", []))
             item = {"entry": a, "exit": b, "status": r["status"], "return": back["status"], "route_len": r.get("route_len")}
             if r["status"] != "PASS":
                 item["reason"] = r.get("reason")
@@ -399,51 +760,82 @@ def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=()) -> d
     if goal:
         sk = next(iter(sockets.values()))
         r = solve(lv, budget / 2, start=tuple(sk), goal_cells={tuple(sk)}, goal_flags=tuple(goal.get("flags", [])),
-                  assume_items=assume_items, assume_flags=assume_flags)
+                  assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
+        assumptions |= set(r.get("assumptions", []))
         results.append({"entry": "any", "exit": "goal+return", "status": r["status"], "reason": r.get("reason")})
         if r["status"] != "PASS":
-            status = r["status"] if status == "PASS" else status
-    return {"level": lv.id, "status": status, "pairs": results}
+            status = r["status"] if status in ("PASS", "INCONCLUSIVE") and r["status"] == "FAIL" else (r["status"] if status == "PASS" else status)
+    return {"level": lv.id, "status": status, "pairs": results, "assumptions": sorted(assumptions)}
 
 
 # ---------------------------------------------------------------- preview
 COLORS = {"#": (60, 55, 62), "T": (43, 74, 68), "R": (110, 104, 96), "W": (94, 84, 75), "H": (196, 93, 67),
           "~": (66, 185, 190), ".": (200, 190, 160)}
-ENT_COL = {"spawn": (112, 228, 216), "exit": (239, 193, 90), "door": (152, 93, 56), "lever": (112, 228, 216),
-           "plate": (239, 193, 90), "block": (163, 148, 136), "chest": (239, 193, 90), "enemy": (229, 60, 157),
-           "boss": (121, 51, 95), "checkpoint": (112, 228, 216), "npc": (53, 107, 88), "hazard": (229, 60, 157),
-           "bridge": (152, 93, 56), "root_gate": (121, 51, 95), "key": (239, 193, 90), "seal": (112, 228, 216),
-           "reset": (76, 88, 96), "prop": (122, 78, 58), "sign": (152, 93, 56)}
+# tipo -> (cor, letra). Cores distintas por função; letra desfaz ambiguidade restante.
+ENT_STYLE = {"spawn": ((90, 200, 255), "S"), "exit": ((255, 214, 64), "E"), "portal": ((255, 160, 40), "O"),
+             "door": ((150, 90, 50), "D"), "lever": ((60, 220, 140), "L"), "plate": ((230, 230, 230), "P"),
+             "block": ((150, 140, 130), "B"), "chest": ((240, 170, 60), "C"), "enemy": ((229, 60, 157), "e"),
+             "boss": ((150, 30, 110), "X"), "checkpoint": ((120, 255, 230), "K"), "npc": ((53, 140, 88), "N"),
+             "hazard": ((255, 70, 70), "^"), "bridge": ((170, 110, 60), "="), "root_gate": ((121, 51, 95), "G"),
+             "key": ((255, 240, 120), "k"), "seal": ((160, 120, 255), "Z"), "reset": ((76, 88, 120), "R"),
+             "prop": ((122, 78, 58), "."), "sign": ((190, 140, 90), "i"), "statue": ((180, 180, 190), "T")}
 
 
 def preview(lv: Level, out: Path, route: list[str] | None = None, scale: int = 16) -> None:
-    from PIL import Image, ImageDraw
-    img = Image.new("RGB", (lv.w * scale, lv.h * scale), (0, 0, 0))
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", max(8, int(scale * 0.6)))
+        lfont = ImageFont.truetype("DejaVuSans.ttf", 12)
+    except OSError:
+        font = lfont = ImageFont.load_default()
+    types = sorted({e["type"] for e in lv.entities})
+    leg_h = 20 * ((len(types) + 3) // 4) + 8
+    W = max(lv.w * scale, 4 * 150)
+    img = Image.new("RGB", (W, lv.h * scale + leg_h), (24, 22, 28))
     dr = ImageDraw.Draw(img)
     for y, row in enumerate(lv.grid):
         for x, c in enumerate(row):
             col = COLORS.get(c, COLORS["."])
             dr.rectangle([x * scale, y * scale, (x + 1) * scale - 1, (y + 1) * scale - 1], fill=col)
+    blocks_final = None
     for e in lv.entities:
-        col = ENT_COL.get(e["type"], (255, 255, 255))
-        x, y = e["x"] * scale, e["y"] * scale
-        pad = max(1, scale // 6)
-        if e["type"] in ("enemy", "boss"):
-            dr.ellipse([x + pad, y + pad, x + scale - pad, y + scale - pad], fill=col, outline=(48, 42, 50))
-        else:
-            dr.rectangle([x + pad, y + pad, x + scale - pad, y + scale - pad], fill=col, outline=(48, 42, 50))
+        col, ch = ENT_STYLE.get(e["type"], ((255, 255, 255), "?"))
+        for (cx, cy) in entity_cells(e):
+            x, y = cx * scale, cy * scale
+            pad = max(1, scale // 8)
+            if e["type"] in ("enemy", "boss"):
+                dr.ellipse([x + pad, y + pad, x + scale - pad, y + scale - pad], fill=col, outline=(20, 18, 22))
+            else:
+                dr.rectangle([x + pad, y + pad, x + scale - pad, y + scale - pad], fill=col, outline=(20, 18, 22))
+            if scale >= 12:
+                dr.text((x + scale / 2, y + scale / 2), ch, fill=(10, 10, 12), font=font, anchor="mm")
     for side, c in lv.data.get("sockets", {}).items():
-        dr.rectangle([c[0] * scale, c[1] * scale, (c[0] + 1) * scale - 1, (c[1] + 1) * scale - 1], outline=(112, 228, 216), width=2)
+        dr.rectangle([c[0] * scale, c[1] * scale, (c[0] + 1) * scale - 1, (c[1] + 1) * scale - 1], outline=(90, 200, 255), width=2)
     if route:
+        m = Model(lv)
         sp = lv.by_id[lv.data["spawn"]]
-        x, y = sp["x"], sp["y"]
-        pts = [(x, y)]
-        for a in route:
-            if a.startswith(("move_", "push_")):
-                dx, dy = DIRS[a.split("_")[1][0]]
-                x, y = x + dx, y + dy
-                pts.append((x, y))
+        f0, it0 = m.enter((sp["x"], sp["y"]), frozenset(), m.block_init, ())
+        st = (sp["x"], sp["y"], f0, m.block_init, it0)
+        pts = [(st[0], st[1])]
+        for act in route:
+            ns = m.step(st, act)
+            if ns is None:
+                break
+            st = ns
+            if (st[0], st[1]) != pts[-1]:
+                pts.append((st[0], st[1]))
         dr.line([(px * scale + scale // 2, py * scale + scale // 2) for px, py in pts], fill=(255, 255, 255), width=max(1, scale // 5))
+        blocks_final = st[3]
+        for bx, by in blocks_final:  # posição final dos blocos: contorno branco tracejado
+            dr.rectangle([bx * scale + 2, by * scale + 2, (bx + 1) * scale - 3, (by + 1) * scale - 3], outline=(255, 255, 255), width=2)
+    y0 = lv.h * scale + 6
+    for i, t in enumerate(types):
+        col, ch = ENT_STYLE.get(t, ((255, 255, 255), "?"))
+        x = 6 + (i % 4) * 150
+        y = y0 + (i // 4) * 20
+        dr.rectangle([x, y, x + 14, y + 14], fill=col)
+        dr.text((x + 7, y + 7), ch, fill=(10, 10, 12), font=lfont, anchor="mm")
+        dr.text((x + 20, y), t, fill=(235, 230, 220), font=lfont)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
 
@@ -452,16 +844,17 @@ def preview(lv: Level, out: Path, route: list[str] | None = None, scale: int = 1
 def replay(lv: Level, route: list[str], assume_items=()) -> dict:
     m = Model(lv, tuple(assume_items))
     sp = lv.by_id[lv.data["spawn"]]
-    f0 = set()
-    m.apply_plates(sp["x"], sp["y"], f0, m.block_init)
-    st = (sp["x"], sp["y"], m.flags_with_clear(frozenset(f0)), m.block_init, m.assume_items)
+    f0, it0 = m.enter((sp["x"], sp["y"]), frozenset(), m.block_init, m.assume_items)
+    st = (sp["x"], sp["y"], f0, m.block_init, it0)
     for k, act in enumerate(route):
-        nxt = dict(m.successors(st))
-        if act not in nxt:
+        ns = m.step(st, act)
+        if ns is None:
             return {"status": "FAIL", "step": k, "action": act, "reason": "ação impossível no estado"}
-        st = nxt[act]
-    goals = {(lv.by_id[x["id"]]["x"], lv.by_id[x["id"]]["y"]) for x in lv.data.get("exits", [])}
-    ok = (st[0], st[1]) in goals
+        st = ns
+    goals = _exit_goals(lv)
+    eff = m.eff(st[2], (st[0], st[1]), st[3])
+    r = goals.get((st[0], st[1]))
+    ok = r is not None and (not r[0] or m.has(r[0], eff)) and (not r[1] or "room_clear" in st[2])
     return {"status": "PASS" if ok else "FAIL", "steps": len(route), "final": [st[0], st[1]], "flags": sorted(st[2])}
 
 
@@ -503,7 +896,11 @@ def main(argv=None) -> int:
         if a.cmd == "check":
             bad = 0
             for path in a.levels:
-                lv = Level.load(path)
+                lv, errs = load_checked(path)
+                if lv is None:
+                    bad += 1
+                    print(f"FAIL {rel(path)}:\n  - " + "\n  - ".join(errs[:10]))
+                    continue
                 errs = check_level(lv)
                 if errs:
                     bad += 1
@@ -512,8 +909,9 @@ def main(argv=None) -> int:
                     print(f"PASS {lv.id} ({rel(path)})")
             return 1 if bad else 0
         if a.cmd == "solve":
-            lv = Level.load(a.level)
-            errs = check_level(lv)
+            lv, errs = load_checked(a.level)
+            if lv is not None:
+                errs = check_level(lv)
             if errs:
                 print("FAIL check:\n  - " + "\n  - ".join(errs))
                 return 1
@@ -524,6 +922,10 @@ def main(argv=None) -> int:
                 write_json(ROOT / a.out if not Path(a.out).is_absolute() else a.out, res)
             msg = res.get("reason") or ""
             print(f"{res['status']} {lv.id} states={res.get('states', '-')} route_len={res.get('route_len', '-')} {msg}".rstrip())
+            if res.get("assumptions"):
+                print("  SUPOSIÇÕES (não provadas pelo solver): " + "; ".join(res["assumptions"]))
+            if res.get("status") == "INCONCLUSIVE":
+                print(f"  rota encontrada antes do limite: {'sim' if res.get('route_found') else 'não'}")
             if res.get("pairs"):
                 for it in res["pairs"]:
                     print(f"  {it['entry']}->{it['exit']}: {it['status']} return={it.get('return', '-')} {it.get('reason') or ''}".rstrip())
@@ -543,7 +945,10 @@ def main(argv=None) -> int:
             print(f"{res['status']} replay {lv.id} {res}")
             return 0 if res["status"] == "PASS" else 1
         if a.cmd == "replay-all":
-            files = sorted(Path(ROOT / a.dir).glob("*.route.json"))
+            files = sorted(Path(ROOT / a.dir).rglob("*.route.json"))
+            if not files:
+                print(f"NOT_RUN: 0 rotas *.route.json em {a.dir} (nada verificado)")
+                return 1
             bad = 0
             for f in files:
                 rd = read_json(f)

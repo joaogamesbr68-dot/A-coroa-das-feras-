@@ -1,0 +1,122 @@
+{
+ "id": "POS_POCKET_2BLOCKS",
+ "title": "bolsão 2 blocos",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 2,
+   "y": 8,
+   "params": {}
+  },
+  {
+   "id": "b1",
+   "type": "block",
+   "x": 12,
+   "y": 7,
+   "params": {}
+  },
+  {
+   "id": "b2",
+   "type": "block",
+   "x": 14,
+   "y": 9,
+   "params": {}
+  },
+  {
+   "id": "p1",
+   "type": "plate",
+   "x": 16,
+   "y": 6,
+   "params": {
+    "sets": "p1",
+    "by": "block",
+    "latch": true
+   }
+  },
+  {
+   "id": "p2",
+   "type": "plate",
+   "x": 16,
+   "y": 10,
+   "params": {
+    "sets": "p2",
+    "by": "block",
+    "latch": true
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 22,
+   "y": 8,
+   "params": {
+    "requires": "p2"
+   }
+  },
+  {
+   "id": "reset",
+   "type": "reset",
+   "x": 10,
+   "y": 5,
+   "params": {}
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 27,
+   "y": 8,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "puzzle de blocos confinado: entrada em L impede o bloco de sair (regra de design G3)",
+ "difficulty": 1,
+ "grid": [
+  "##############################",
+  "#.....................#......#",
+  "#.....................#......#",
+  "#......#.#............#......#",
+  "#......#.##########...#......#",
+  "#......#.#........#...#......#",
+  "#......#..........#...#......#",
+  "#......###........#...#......#",
+  "#........#........#..........#",
+  "#........#........#...#......#",
+  "#........#........#...#......#",
+  "#........#........#...#......#",
+  "#........##########...#......#",
+  "#.....................#......#",
+  "#.....................#......#",
+  "#.....................#......#",
+  "##############################"
+ ]
+}

@@ -1,0 +1,1 @@
+{"level": "tests/fixtures/levels/POS_PLATE_BLOCK.lvl.json", "route": ["move_E", "move_S", "push_E", "move_N", "move_E", "move_E", "move_S", "move_S", "move_S"]}

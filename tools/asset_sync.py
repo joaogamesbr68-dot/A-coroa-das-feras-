@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse, hashlib, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from acf_common import ROOT, read_json, rel  # noqa: E402
+from acf_common import ROOT, read_json, reference_match, rel  # noqa: E402
 
 DATA_FILES = ["controller_params.json", "dungeon_blueprint.json", "world_graph.json", "mechanics_profile.json"]
 
@@ -18,6 +18,12 @@ def plan(target: Path, manifest: Path | None) -> list[tuple[Path, Path]]:
     pairs = []
     for p in sorted((ROOT / "levels").rglob("*.lvl.json")):
         pairs.append((p, target / "levels" / p.relative_to(ROOT / "levels")))
+    # fixtures positivas de navegação: rodam no engine (tools/route_engine.py); excluídas do export
+    for p in sorted(list((ROOT / "tests/fixtures/levels").glob("POS_*.lvl.json")) +
+                    list((ROOT / "tests/fixtures/levels").glob("NEG_QA_*.lvl.json"))):
+        pairs.append((p, target / "levels/fixtures" / p.name))
+    if (ROOT / "examples/FIX01.lvl.json").exists():
+        pairs.append((ROOT / "examples/FIX01.lvl.json", target / "levels/fixtures/FIX01.lvl.json"))
     for n in DATA_FILES:
         if (ROOT / "data" / n).exists():
             pairs.append((ROOT / "data" / n, target / "data" / n))
@@ -67,9 +73,28 @@ def main(argv=None) -> int:
     for src, dst in pairs:
         if not dst.exists() or sha(dst) != sha(src):
             bad.append(f"divergente: {rel(dst)}")
-    for p in (target).rglob("*"):
-        if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and sha(p) in forb:
-            bad.append(f"referência em runtime: {rel(p)}")
+    from PIL import Image
+    for p in sorted(target.rglob("*")):
+        if ".godot" in p.parts or not p.is_file():
+            continue
+        if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+            if sha(p) in forb:
+                bad.append(f"referência em runtime: {rel(p)}")
+                continue
+            with Image.open(p) as im:
+                im.load()
+                m = reference_match(im)
+            if m:
+                bad.append(f"referência em runtime (perceptual, dist {m[1]} de {m[0]}): {rel(p)}")
+    # órfãos: cópias geridas pelo sync sem fonte correspondente
+    dsts = {dst.resolve() for _, dst in pairs}
+    for sub in ("levels", "data"):
+        base = target / sub
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.is_file() and p.suffix in (".json",) and p.resolve() not in dsts:
+                bad.append(f"órfão sem fonte (remova ou crie a fonte): {rel(p)}")
     print(f"{'FAIL' if bad else 'PASS'} verify: {len(pairs)} arquivos, {len(bad)} problemas")
     for b in bad[:20]:
         print("  - " + b)

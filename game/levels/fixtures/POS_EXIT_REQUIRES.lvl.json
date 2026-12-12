@@ -1,0 +1,69 @@
+{
+ "id": "POS_EXIT_REQUIRES",
+ "title": "POS_EXIT_REQUIRES",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 7,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   448,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 3,
+   "y": 1,
+   "params": {
+    "sets": "selo_quebrado"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "selo_quebrado"
+   }
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "fixture G1b (sondagem QA-G1 promovida)",
+ "difficulty": 1,
+ "grid": [
+  "#######",
+  "#.....#",
+  "#.....#",
+  "#.....#",
+  "#######"
+ ]
+}

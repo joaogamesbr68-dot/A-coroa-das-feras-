@@ -266,8 +266,17 @@ func _check_exits() -> void:
 							GameState.session_flags["blocked:" + e.eid] = true
 							show_text(str(e.params.get("locked_text", "O caminho está bloqueado.")))
 						return
-					_begin_transition(str(e.params.get("to", "")), str(e.params.get("entry", "spawn")))
+					_begin_transition(_exit_target(e), str(e.params.get("entry", "spawn")))
 					return
+
+## destino da saída: params.to da entidade; senão o "to" declarado em exits[] do nível (mesmo id)
+func _exit_target(e: Entity) -> String:
+	var to := str(e.params.get("to", ""))
+	if to == "":
+		for x: Dictionary in room.data.get("exits", []):
+			if str(x.get("id", "")) == e.eid:
+				to = str(x.get("to", ""))
+	return to
 
 func _begin_transition(to: String, entry: String) -> void:
 	if to == "":

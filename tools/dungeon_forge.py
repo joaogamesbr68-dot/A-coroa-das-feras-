@@ -134,21 +134,27 @@ def flip_level(d: dict) -> dict:
     return d
 
 
+DEFAULT_ORDER_RULES = {"first": "T01", "last": "T06", "before": [["T01", "T02"], ["T01", "T04"]],
+                       "immediately_before": [["T05", "T06"]]}
+
+
 def validate_layout(lay: dict, bp: dict, check_rooms: bool = True) -> list[str]:
     errs = []
     order = lay["order"]
     rooms = lay["rooms"]
     alts = [x for x in bp["mandatory"] if isinstance(x, list)]
-    # ordem / restrições do blueprint
-    if order[0] != "T01":
-        errs.append("T01 não é a primeira sala")
-    for t in ("T02", "T04"):
-        if t in order and order.index(t) < order.index("T01"):
-            errs.append(f"{t} antes de T01")
-    if "T05" not in order or "T06" not in order or order.index("T05") != order.index("T06") - 1:
-        errs.append("T05 não está imediatamente antes de T06")
-    if order[-1] != "T06":
-        errs.append("T06 não é a sala final")
+    # ordem / restrições do blueprint (order_rules, lidas do arquivo — não fixas no código)
+    rules = bp.get("order_rules", DEFAULT_ORDER_RULES)
+    if order[0] != rules["first"]:
+        errs.append(f"{rules['first']} não é a primeira sala")
+    if order[-1] != rules["last"]:
+        errs.append(f"{rules['last']} não é a sala final")
+    for a_, b_ in rules.get("before", []):
+        if a_ in order and b_ in order and order.index(b_) < order.index(a_):
+            errs.append(f"{b_} antes de {a_}")
+    for a_, b_ in rules.get("immediately_before", []):
+        if a_ not in order or b_ not in order or order.index(a_) != order.index(b_) - 1:
+            errs.append(f"{a_} não está imediatamente antes de {b_}")
     for g in alts:
         n = sum(1 for r in g if r in order)
         if n != 1:
@@ -207,7 +213,13 @@ def validate_layout(lay: dict, bp: dict, check_rooms: bool = True) -> list[str]:
             if any(e.get("params", {}).get("item") == "insignia" for e in d["entities"]):
                 errs.append(f"Insígnia antes do chefe em {r}")
     # salas: par entrada->saída resolvível nos templates (com flip)
+    have_templates = False
     if check_rooms:
+        have_templates = any(template_pairs(r, rooms[r]["flip"]) is not None for r in rooms)
+    if check_rooms and have_templates:
+        for r in rooms:
+            if template_pairs(r, rooms[r]["flip"]) is None:
+                errs.append(f"template ausente: levels/temple/{r}.lvl.json (salas parcialmente validadas não contam)")
         for i, r in enumerate(order):
             entry = "S" if i == 0 else next(s for s, t in rooms[r]["doors"].items() if t == order[i - 1])
             exits = [s for s, t in rooms[r]["doors"].items() if s != entry]
@@ -257,6 +269,9 @@ def main(argv=None) -> int:
             print("FAIL: " + "; ".join(errs), file=sys.stderr)
             return 1
         return 0
+    if a.count < 1:
+        print("ERROR: --count deve ser >= 1 (execução com 0 seeds não é evidência)", file=sys.stderr)
+        return 2
     seeds = list(range(a.start_seed, a.start_seed + a.count))
     reg_path = ROOT / a.regressions
     if reg_path.exists():
@@ -291,7 +306,11 @@ def main(argv=None) -> int:
               "env": env_info(), "status": "FAIL" if failures else "PASS"}
     if a.out:
         write_json(ROOT / a.out if not Path(a.out).is_absolute() else a.out, report)
-    print(f"{report['status']}: {len(seeds) - len(failures)}/{len(seeds)} seeds; layouts distintos={report['distinct_layouts']}; "
+    report["scope"] = "estrutural+salas" if rooms_checked else "estrutural (salas NOT_RUN)"
+    if a.out:
+        write_json(ROOT / a.out if not Path(a.out).is_absolute() else a.out, report)
+    print(f"{report['status']} [{report['scope']}]: {len(seeds) - len(failures)}/{len(seeds)} seeds aprovadas "
+          f"({len(failures)} reprovadas); layouts distintos={report['distinct_layouts']}; "
           f"ordens={len(orders)}; alternativas={alt}; salas={report['room_solvability']}")
     for f in failures[:5]:
         print(f"  seed {f['seed']}: {f['errors'][:3]}")

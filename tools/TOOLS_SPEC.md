@@ -19,11 +19,15 @@ Solver usa estado (posição, flags, chaves, blocos) e colisor conservador. Sepa
 ## Estado de implementação (atualizado pelo orquestrador)
 | CLI | Estado | Evidência |
 |---|---|---|
-| level_lab.py check/solve/preview/replay/replay-all/redundancy | IMPLEMENTADO G1 | reports/qa/g1_cli.log; tests/tools/test_g1_tools.py |
-| dungeon_forge.py generate/validate (+ dungeon_parity.py) | IMPLEMENTADO G1 | reports/level_validation/dungeon_200_g1.json; paridade Godot 200/200 |
-| world_validator.py check | IMPLEMENTADO G1 | reports/level_validation/world.json |
-| asset_forge.py render/build/atlas/verify | IMPLEMENTADO G1 (terrain/preview no G5) | reports/qa/g1_cli.log |
-| asset_sync.py sync/verify | IMPLEMENTADO G1 | idempotente (2ª execução 0 alterados) |
-| movement_lab.py, combat_lab.py, replay (engine) | G2 | — |
+| level_lab.py check/solve/preview/replay/replay-all/redundancy | IMPLEMENTADO G1, REVISADO G1b (solver region-normalized/2; semântica exit.requires, cells, latch; guarda de combate) | reports/qa/g1b_cli.log; tests/tools/test_g1b_regressions.py |
+| route_engine.py (rota do solver → autopiloto no engine → replay gravado) | IMPLEMENTADO G1b (sem combate; combate no G4) | reports/level_validation/engine_routes.log |
+| dungeon_forge.py generate/validate (+ dungeon_parity.py) | IMPLEMENTADO G1 (order_rules do blueprint; escopo explícito "estrutural" até existirem templates) | reports/level_validation/dungeon_200_g1b.json; paridade Godot 200/200 |
+| world_validator.py check | IMPLEMENTADO G1 (+schema, reward_only_at_liberation) | reports/level_validation/world.json |
+| asset_forge.py render/build/atlas/verify | IMPLEMENTADO G1 (+guarda perceptual dHash; render vazio/SVG inválido = FAIL) | reports/qa/g1b_cli.log |
+| asset_sync.py sync/verify | IMPLEMENTADO G1 (+órfãos, guarda perceptual) | idempotente |
+| godot_test.sh (import + timeout + runner) | IMPLEMENTADO G1b | cópia limpa: 6/6 |
+| movement_lab.py scenarios/trace/compare/measure (+g2_movement_run.sh) | IMPLEMENTADO G2 | reports/mechanics/g2_movement.log (paridade 11/11) |
+| combat_lab.py scenarios/run (engine) | IMPLEMENTADO G2 | reports/mechanics/g2_combat.log (14/14) |
+| contact_sheet.py + main.gd --capture-seq (g2_captures.sh) | IMPLEMENTADO G2 | reports/mechanics/captures/ |
 | animation_lab.py, visual_qa.py | G5 | — |
 | sfxforge.py | G6 | — |

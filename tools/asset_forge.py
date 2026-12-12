@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from acf_common import ROOT, env_info, read_json, rel, write_json  # noqa: E402
+from acf_common import ROOT, env_info, read_json, reference_match, rel, write_json  # noqa: E402
 
 FORBIDDEN_DIRS = [ROOT / "references"]
 
@@ -64,10 +64,19 @@ def sha(b: bytes) -> str:
 def cmd_render(a) -> int:
     src = Path(a.source)
     guard_source(src)
-    b1 = svg_to_png_bytes(src.read_bytes(), a.scale, a.ss)
-    b2 = svg_to_png_bytes(src.read_bytes(), a.scale, a.ss)
+    try:
+        b1 = svg_to_png_bytes(src.read_bytes(), a.scale, a.ss)
+        b2 = svg_to_png_bytes(src.read_bytes(), a.scale, a.ss)
+    except Exception as e:  # SVG malformado (ParseError do cairosvg/defusedxml etc.)
+        print(f"FAIL: SVG inválido {rel(src)}: {type(e).__name__}: {e}")
+        return 1
     if sha(b1) != sha(b2):
         print("FAIL: render não determinístico")
+        return 1
+    from PIL import Image
+    im = Image.open(io.BytesIO(b1))
+    if im.mode == "RGBA" and im.getchannel("A").getbbox() is None:
+        print(f"FAIL: render vazio (100% transparente) — {rel(src)} (imagem externa não embutida?)")
         return 1
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -136,7 +145,11 @@ def cmd_atlas(a) -> int:
     for f in man["frames"]:
         p = base / f["file"]
         guard_source(p)
-        frames.append((f["id"], Image.open(p).convert("RGBA")))
+        im = Image.open(p).convert("RGBA")
+        m = reference_match(im)
+        if m:
+            raise PermissionError(f"quadro {f['id']} ({rel(p)}) é perceptualmente {m[0]} (dist {m[1]})")
+        frames.append((f["id"], im))
     atlas, rects = pack(frames)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -156,7 +169,11 @@ def cmd_verify(a) -> int:
     bad = []
     forb = _forbidden_hashes()
     n = 0
-    for p in sorted(Path(a.dir).rglob("*")):
+    root = Path(a.dir)
+    if not root.is_dir():
+        print(f"ERROR: pasta inexistente: {a.dir}", file=sys.stderr)
+        return 2
+    for p in sorted(root.rglob("*")):
         if p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
             continue
         n += 1
@@ -165,10 +182,25 @@ def cmd_verify(a) -> int:
             bad.append(f"{rel(p)}: é concept art de referência (proibido em runtime)")
             continue
         im = Image.open(io.BytesIO(b))
+        im.load()
+        m = reference_match(im)
+        if m:
+            bad.append(f"{rel(p)}: perceptualmente igual a {m[0]} (dHash dist {m[1]}) — referência proibida em runtime")
+            continue
+        meta = p.with_name(p.name[: -len(p.suffix)] + ".atlas.json")
+        if meta.exists():
+            for fid, r in read_json(meta).get("frames", {}).items():
+                fr = im.crop((r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"]))
+                m2 = reference_match(fr)
+                if m2:
+                    bad.append(f"{rel(p)}#{fid}: quadro perceptualmente igual a {m2[0]} (dist {m2[1]})")
         if p.suffix.lower() == ".png" and im.mode not in ("RGBA", "LA", "P") and "tiles" not in p.name and "ground" not in p.name:
             bad.append(f"{rel(p)}: sem canal alpha ({im.mode})")
         if im.size[0] > 4096 or im.size[1] > 4096:
             bad.append(f"{rel(p)}: maior que 4096")
+    if n == 0:
+        print(f"NOT_RUN verify {a.dir}: 0 imagens (nada verificado)")
+        return 1
     print(f"{'FAIL' if bad else 'PASS'} verify {a.dir}: {n} imagens, {len(bad)} problemas")
     for b in bad[:20]:
         print("  - " + b)

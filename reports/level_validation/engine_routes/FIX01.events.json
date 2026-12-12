@@ -1,0 +1,31 @@
+[
+ {
+  "area": "FIX01",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "lever",
+  "id": "lever",
+  "tick": 33
+ },
+ {
+  "ev": "interact",
+  "id": "lever",
+  "tick": 33,
+  "type": "lever"
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 33,
+  "type": "door"
+ },
+ {
+  "ev": "transition",
+  "from": "FIX01",
+  "tick": 100,
+  "to": "END_FIXTURE"
+ }
+]

@@ -1,5 +1,5 @@
 PASS 11 cenários em tests/routes/lab
-PASS sync: 6 arquivos, 0 alterados
+PASS sync: 18 arquivos, 0 alterados
 PASS godot_check
 engine  attack_combo: REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
 parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None

@@ -1,0 +1,203 @@
+# G1b evidência CLI — 2026-12-12T18:07:49Z — commit 98936e7 (+ árvore de trabalho)
+=== [1] $ .venv/bin/python tools/kit.py validate (esperado exit=0)
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 18 JSON contracts validated
+=== [1] exit=0 esperado=0 -> OK
+
+=== [2] $ .venv/bin/python tools/kit.py challenges lint (esperado exit=0)
+PASS: 8 challenges, no missing prerequisites or cycles
+=== [2] exit=0 esperado=0 -> OK
+
+=== [3] $ .venv/bin/python tools/kit.py task check (esperado exit=0)
+PASS: 0 active tasks, no path collisions
+=== [3] exit=0 esperado=0 -> OK
+
+=== [4] $ .venv/bin/python tools/level_lab.py solve examples/FIX01.lvl.json --budget 60 (esperado exit=0)
+PASS FIX01 states=2 route_len=5
+=== [4] exit=0 esperado=0 -> OK
+
+=== [5] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_BLOCK_RESET.lvl.json --budget 60 (esperado exit=0)
+PASS POS_BLOCK_RESET states=40 route_len=8
+=== [5] exit=0 esperado=0 -> OK
+
+=== [6] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_ENEMY_REACHABLE.lvl.json --budget 60 (esperado exit=0)
+PASS POS_ENEMY_REACHABLE states=2 route_len=9
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+=== [6] exit=0 esperado=0 -> OK
+
+=== [7] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_EXIT_REQUIRES.lvl.json --budget 60 (esperado exit=0)
+PASS POS_EXIT_REQUIRES states=2 route_len=5
+=== [7] exit=0 esperado=0 -> OK
+
+=== [8] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_PLATE_BLOCK.lvl.json --budget 60 (esperado exit=0)
+PASS POS_PLATE_BLOCK states=9 route_len=9
+=== [8] exit=0 esperado=0 -> OK
+
+=== [9] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_POCKET_2BLOCKS.lvl.json --budget 60 (esperado exit=0)
+PASS POS_POCKET_2BLOCKS states=6161 route_len=69
+=== [9] exit=0 esperado=0 -> OK
+
+=== [10] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_SCALE_3BLOCKS.lvl.json --budget 20 (esperado exit=1)
+INCONCLUSIVE POS_SCALE_3BLOCKS states=26702 route_len=33 orçamento 20.0s estourado
+  rota encontrada antes do limite: sim
+=== [10] exit=1 esperado=1 -> OK
+
+=== [11] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json --budget 30 (esperado exit=1)
+FAIL NEG_BLOCK_SOFTLOCK states=42 route_len=8 softlock: estado alcançável sem rota ao objetivo
+=== [11] exit=1 esperado=1 -> OK
+
+=== [12] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json --budget 30 (esperado exit=1)
+FAIL NEG_KEY_BEHIND_DOOR states=1 route_len=- objetivo inalcançável a partir do spawn
+=== [12] exit=1 esperado=1 -> OK
+
+=== [13] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_NO_EXIT.lvl.json --budget 30 (esperado exit=1)
+FAIL check:
+  - nenhuma saída (exits vazio e sem sockets)
+=== [13] exit=1 esperado=1 -> OK
+
+=== [14] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QA_DOOR_CELLS.lvl.json --budget 30 (esperado exit=1)
+FAIL NEG_QA_DOOR_CELLS states=1 route_len=- objetivo inalcançável a partir do spawn
+=== [14] exit=1 esperado=1 -> OK
+
+=== [15] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QA_ENEMY_WALLED.lvl.json --budget 30 (esperado exit=1)
+FAIL NEG_QA_ENEMY_WALLED states=1 route_len=- objetivo inalcançável a partir do spawn
+=== [15] exit=1 esperado=1 -> OK
+
+=== [16] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QA_EXIT_REQUIRES.lvl.json --budget 30 (esperado exit=1)
+FAIL check:
+  - exit exit requer 'selo_quebrado' sem produtor na sala
+=== [16] exit=1 esperado=1 -> OK
+
+=== [17] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QA_FLAG_TYPO.lvl.json --budget 30 (esperado exit=1)
+FAIL check:
+  - door door requer 'ponte_ativa' sem produtor na sala
+=== [17] exit=1 esperado=1 -> OK
+
+=== [18] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QA_PLATE_NOLATCH.lvl.json --budget 30 (esperado exit=1)
+FAIL NEG_QA_PLATE_NOLATCH states=2 route_len=- objetivo inalcançável a partir do spawn
+=== [18] exit=1 esperado=1 -> OK
+
+=== [19] $ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_SPAWN_DANGER.lvl.json --budget 30 (esperado exit=1)
+FAIL check:
+  - spawn perigoso: enemy boar a 1 tiles (mín 5)
+=== [19] exit=1 esperado=1 -> OK
+
+=== [20] $ .venv/bin/python tools/level_lab.py replay-all (esperado exit=1)
+NOT_RUN: 0 rotas *.route.json em tests/routes (nada verificado)
+=== [20] exit=1 esperado=1 -> OK
+
+=== [21] $ .venv/bin/python tools/level_lab.py bogus (esperado exit=2)
+usage: level_lab [-h] {check,solve,preview,replay,replay-all,redundancy} ...
+level_lab: error: argument cmd: invalid choice: 'bogus' (choose from 'check', 'solve', 'preview', 'replay', 'replay-all', 'redundancy')
+=== [21] exit=2 esperado=2 -> OK
+
+=== [22] $ .venv/bin/python tools/dungeon_forge.py validate --count 200 --start-seed 0 --out reports/level_validation/dungeon_200_g1b.json (esperado exit=0)
+PASS [estrutural (salas NOT_RUN)]: 200/200 seeds aprovadas (0 reprovadas); layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=NOT_RUN (templates ausentes em levels/temple)
+=== [22] exit=0 esperado=0 -> OK
+
+=== [23] $ .venv/bin/python tools/dungeon_forge.py validate --count 200 --blueprint tests/fixtures/dungeon/BAD_shuffle_T05.json --no-rooms (esperado exit=1)
+FAIL [estrutural (salas NOT_RUN)]: 57/200 seeds aprovadas (143 reprovadas); layouts distintos=200; ordens=48; alternativas={'T07': 95, 'T03': 105}; salas=NOT_RUN (templates ausentes em levels/temple)
+  seed 0: ['T05 não está imediatamente antes de T06']
+  seed 1: ['T05 não está imediatamente antes de T06']
+  seed 2: ['T05 não está imediatamente antes de T06']
+  seed 3: ['T05 não está imediatamente antes de T06']
+  seed 5: ['T05 não está imediatamente antes de T06']
+=== [23] exit=1 esperado=1 -> OK
+
+=== [24] $ .venv/bin/python tools/dungeon_forge.py validate --count 0 --no-rooms (esperado exit=2)
+ERROR: --count deve ser >= 1 (execução com 0 seeds não é evidência)
+=== [24] exit=2 esperado=2 -> OK
+
+=== [25] $ .venv/bin/python tools/world_validator.py check data/world_graph.json --out reports/level_validation/world.json (esperado exit=0)
+PASS data/world_graph.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+=== [25] exit=0 esperado=0 -> OK
+
+=== [26] $ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_QA_insignia_at_start.json (esperado exit=1)
+FAIL tests/fixtures/world/NEG_QA_insignia_at_start.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  FAIL reward_only_at_liberation
+=== [26] exit=1 esperado=1 -> OK
+
+=== [27] $ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_circular.json (esperado exit=1)
+FAIL tests/fixtures/world/NEG_circular.json
+  PASS goal_blocked_before
+  FAIL goal_reachable_after
+  FAIL no_circular_requirement
+  PASS return_to_start
+  FAIL save_reload_keeps_victory
+  FAIL reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+=== [27] exit=1 esperado=1 -> OK
+
+=== [28] $ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_goal_open.json (esperado exit=1)
+FAIL tests/fixtures/world/NEG_goal_open.json
+  FAIL goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+=== [28] exit=1 esperado=1 -> OK
+
+=== [29] $ .venv/bin/python tools/world_validator.py check tests/fixtures/world/NEG_malformed.json (esperado exit=1)
+FAIL tests/fixtures/world/NEG_malformed.json: grafo malformado
+  ERROR (raiz): 'nodes' is a required property
+  ERROR (raiz): 'start' is a required property
+  ERROR (raiz): 'goal' is a required property
+  ERROR (raiz): 'final_reward' is a required property
+  ERROR (raiz): 'reward_node' is a required property
+  ERROR (raiz): 'grants' is a required property
+=== [29] exit=1 esperado=1 -> OK
+
+=== [30] $ .venv/bin/python tools/asset_forge.py render tests/fixtures/art/blob.svg --out reports/level_validation/blob_g1b.png (esperado exit=0)
+PASS render reports/level_validation/blob_g1b.png sha256=8122bb376455
+=== [30] exit=0 esperado=0 -> OK
+
+=== [31] $ .venv/bin/python tools/asset_forge.py render references/CA/CA01.png --out /tmp/acf_x.png (esperado exit=1)
+FAIL: referência não pode ser fonte de runtime: references/CA/CA01.png
+=== [31] exit=1 esperado=1 -> OK
+
+=== [32] $ .venv/bin/python tools/asset_forge.py verify /nao/existe (esperado exit=2)
+ERROR: pasta inexistente: /nao/existe
+=== [32] exit=2 esperado=2 -> OK
+
+=== [33] $ .venv/bin/python tools/asset_sync.py verify (esperado exit=0)
+PASS verify: 18 arquivos, 0 problemas
+=== [33] exit=0 esperado=0 -> OK
+
+=== [34] $ tools/godot_test.sh (esperado exit=0)
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+=== [34] exit=0 esperado=0 -> OK
+
+=== [35] $ tools/godot_test.sh --only nao_existe_xyz (esperado exit=1)
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+TESTS NOT_RUN: 0 testes selecionados (--only 'nao_existe_xyz')
+=== [35] exit=1 esperado=1 -> OK
+
+# RESUMO: 35 comandos, 0 divergentes do esperado

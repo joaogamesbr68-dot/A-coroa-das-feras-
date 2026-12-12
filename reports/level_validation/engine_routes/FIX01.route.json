@@ -1,0 +1,1 @@
+{"level": "examples/FIX01.lvl.json", "route": ["move_E", "interact_N:lever", "move_E", "move_E", "move_E"]}

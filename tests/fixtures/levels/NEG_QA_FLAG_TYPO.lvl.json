@@ -1,0 +1,78 @@
+{
+ "id": "NEG_QA_FLAG_TYPO",
+ "title": "NEG_QA_FLAG_TYPO",
+ "function": "teach",
+ "challenges": [
+  "switch_intro"
+ ],
+ "size_tiles": {
+  "w": 7,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   448,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 2,
+   "y": 1,
+   "params": {
+    "sets": "ponte_ativada"
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 4,
+   "y": 2,
+   "params": {
+    "requires": "ponte_ativa"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 5,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "QA-G1 fixture negativa independente",
+ "difficulty": 1,
+ "grid": [
+  "#######",
+  "#.L##.#",
+  "#S..DE#",
+  "#...#.#",
+  "#######"
+ ]
+}

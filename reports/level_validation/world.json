@@ -7,7 +7,8 @@
     "no_circular_requirement": true,
     "return_to_start": true,
     "save_reload_keeps_victory": true,
-    "reward_node_reachable_without_reward": true
+    "reward_node_reachable_without_reward": true,
+    "reward_only_at_liberation": true
   },
   "reachable_before": [
     "B01",
@@ -31,6 +32,9 @@
   "unreachable": [],
   "grants_missing": [],
   "no_return_from": [],
+  "reward_givers": [
+    "TEMPLE"
+  ],
   "status": "PASS",
   "env": {
     "tools_version": "1.0.0",

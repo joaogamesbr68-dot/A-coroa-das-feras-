@@ -1,0 +1,25 @@
+[
+ {
+  "area": "POS_EXIT_REQUIRES",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "lever",
+  "id": "lever",
+  "tick": 55
+ },
+ {
+  "ev": "interact",
+  "id": "lever",
+  "tick": 55,
+  "type": "lever"
+ },
+ {
+  "ev": "transition",
+  "from": "POS_EXIT_REQUIRES",
+  "tick": 100,
+  "to": "END_FIXTURE"
+ }
+]

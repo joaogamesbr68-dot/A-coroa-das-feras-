@@ -12,7 +12,7 @@ extends Node
 ##                                 salva quadros (tick em [A,B], a cada S) em DIR/t%05d.png;
 ##                                 use o argumento de engine --fixed-fps 60 para 1 tick por quadro
 ##   --test                        roda testes de engine (res://tests/test_runner.gd)
-##   --autopilot                   bot de rota completa (gera replay com --record)
+##   --autopilot [--route R.json]  executa rota do level_lab no engine (gera replay com --record)
 ##   --save-path P                 slot de save alternativo (testes)
 
 var args: Dictionary = {}
@@ -128,6 +128,14 @@ func _start_world(level: String, entry: String, seed: int) -> void:
 		world.input.recording = true
 	if args.has("autopilot"):
 		var ap: Object = load("res://tests/autopilot.gd").new()
+		if args.has("route") and not ap.call("load_route", str(args["route"])):
+			push_error("rota inválida: %s" % args["route"])
+			get_tree().quit(2)
+			return
+		for it: Variant in ap.get("assume_items"):
+			GameState.set_flag(str(it))
+		Sfx.muted_for_tests = true
+		Settings.assist_mode = false
 		world.autopilot = ap
 		world.input.mode = InputSource.Mode.SCRIPTED
 		world.input.recording = true
@@ -163,6 +171,11 @@ func _physics_process(_d: float) -> void:
 		return
 	if replay_mode and (world.input.replay_finished(world.tick_count) or world.ended):
 		_finish_replay()
+	if world.autopilot != null and bool(world.autopilot.get("done")):
+		print("AUTOPILOT %s ticks=%d area=%s %s" % ["PASS" if world.autopilot.get("ok") else "FAIL", world.tick_count,
+			world.current_area, world.autopilot.get("result")])
+		_quit(0 if world.autopilot.get("ok") else 1)
+		return
 		return
 	if capture_at >= 0 and world.tick_count >= capture_at:
 		capture_at = -1

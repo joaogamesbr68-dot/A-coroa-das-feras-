@@ -1,0 +1,65 @@
+{
+  "tool": "route_engine",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "results": [
+    {
+      "level": "FIX01",
+      "route_len": 5,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações",
+      "autopilot_exit": 0,
+      "ticks": 101,
+      "replay": "REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_EXIT_REQUIRES",
+      "route_len": 5,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações",
+      "autopilot_exit": 0,
+      "ticks": 101,
+      "replay": "REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_PLATE_BLOCK",
+      "route_len": 9,
+      "solver_states": 9,
+      "autopilot": "AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações",
+      "autopilot_exit": 0,
+      "ticks": 199,
+      "replay": "REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_BLOCK_RESET",
+      "route_len": 8,
+      "solver_states": 40,
+      "autopilot": "AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações",
+      "autopilot_exit": 0,
+      "ticks": 201,
+      "replay": "REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_POCKET_2BLOCKS",
+      "route_len": 69,
+      "solver_states": 6161,
+      "autopilot": "AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações",
+      "autopilot_exit": 0,
+      "ticks": 1544,
+      "replay": "REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0 ",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "pass": 5
+  },
+  "status": "PASS"
+}

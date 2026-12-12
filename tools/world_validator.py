@@ -5,8 +5,11 @@ Uso: check data/world_graph.json --out reports/level_validation/world.json
 Verifica: (1) objetivo (P01) bloqueado antes da Insígnia; (2) alcançável depois;
 (3) nenhum requisito circular (todo nó alcançável no ponto fixo); (4) retorno à vila de
 qualquer nó; (5) save/reload (serialização JSON das flags) preserva vitória e alcance;
-(6) recompensa final não exigida pela rota obrigatória anterior.
-Exit: 0 PASS, 1 FAIL, 2 uso.
+(6) recompensa final não exigida pela rota obrigatória anterior; (7) recompensa final concedida
+SOMENTE no nó declarado em reward_node (Insígnia só após a libertação), que não pode ser o início
+nem alcançável sem nenhuma trava vencida. Estrutura validada por schemas/world_graph.schema.json.
+Limite: (5) modela a persistência das flags; o save real é testado no engine (save_roundtrip_and_backup).
+Exit: 0 PASS, 1 FAIL (inclui grafo malformado), 2 uso/arquivo ilegível.
 """
 from __future__ import annotations
 
@@ -52,6 +55,16 @@ def reach(g: dict, start: str, flags: set, collect: bool = True) -> tuple[set, s
                     seen.add(m)
                     q.append(m)
     return seen, flags
+
+
+def schema_errors(g) -> list[str]:
+    try:
+        import jsonschema
+    except ImportError:
+        return ["jsonschema ausente (instale requirements.txt)"]
+    schema = read_json(ROOT / "schemas/world_graph.schema.json")
+    v = jsonschema.Draft202012Validator(schema)
+    return [f"{'/'.join(str(x) for x in e.path) or '(raiz)'}: {e.message}" for e in v.iter_errors(g)]
 
 
 def check(g: dict) -> dict:
@@ -104,6 +117,14 @@ def check(g: dict) -> dict:
     if reward_node:
         s3, _ = reach(g_before, start, set())
         res["checks"]["reward_node_reachable_without_reward"] = reward_node in s3
+    # (7) recompensa final só no nó de libertação declarado, atrás de pelo menos uma trava
+    givers = sorted(n for n, fs in g.get("grants", {}).items() if final_flag in fs)
+    rn = g.get("reward_node")
+    res["reward_givers"] = givers
+    g_free = dict(g)
+    g_free["grants"] = {}
+    s_free, _ = reach(g_free, start, set(), collect=False)
+    res["checks"]["reward_only_at_liberation"] = givers == [rn] and rn != start and rn not in s_free
     res["status"] = "PASS" if all(res["checks"].values()) else "FAIL"
     return res
 
@@ -121,6 +142,12 @@ def main(argv=None) -> int:
     except (FileNotFoundError, json.JSONDecodeError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
+    errs = schema_errors(g)
+    if errs:
+        print(f"FAIL {a.graph}: grafo malformado")
+        for e in errs:
+            print(f"  ERROR {e}")
+        return 1
     res = check(g)
     res["env"] = env_info()
     if a.out:
