@@ -1,0 +1,42 @@
+{
+  "id": "switch_bridge",
+  "mechanics": [
+    "interagir"
+  ],
+  "category": "puzzle",
+  "teaching_goal": "ativar ponte, atravessar sem ficar preso",
+  "prerequisites": [
+    "switch_intro"
+  ],
+  "required_actions": [
+    "ativar ponte, atravessar sem ficar preso"
+  ],
+  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_tiles": {
+    "min_clearance": 2
+  },
+  "margin": "comfortable",
+  "risk": [
+    "softlock",
+    "oclusão"
+  ],
+  "readability_cues": [
+    "ícone contextual",
+    "silhueta",
+    "contraste"
+  ],
+  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
+  "exit_state": "ativar ponte, atravessar sem ficar preso",
+  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "variants": {
+    "intro": "isolado",
+    "test": "com obstáculo",
+    "mastery": "combinado sem regra nova"
+  },
+  "acceptance": [
+    "rota sem debug",
+    "feedback claro",
+    "negativo detectado"
+  ],
+  "status": "PLANEJADO"
+}

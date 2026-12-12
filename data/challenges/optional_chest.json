@@ -1,0 +1,41 @@
+{
+  "id": "optional_chest",
+  "mechanics": [
+    "explorar",
+    "interagir"
+  ],
+  "category": "secret",
+  "teaching_goal": "achar baú opcional",
+  "prerequisites": [],
+  "required_actions": [
+    "achar baú opcional"
+  ],
+  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_tiles": {
+    "min_clearance": 2
+  },
+  "margin": "comfortable",
+  "risk": [
+    "softlock",
+    "oclusão"
+  ],
+  "readability_cues": [
+    "ícone contextual",
+    "silhueta",
+    "contraste"
+  ],
+  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
+  "exit_state": "achar baú opcional",
+  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "variants": {
+    "intro": "isolado",
+    "test": "com obstáculo",
+    "mastery": "combinado sem regra nova"
+  },
+  "acceptance": [
+    "rota sem debug",
+    "feedback claro",
+    "negativo detectado"
+  ],
+  "status": "PLANEJADO"
+}

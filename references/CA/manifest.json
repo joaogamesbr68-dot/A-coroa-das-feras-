@@ -1,0 +1,74 @@
+[
+  {
+    "id": "CA01",
+    "file": "references/CA/CA01.png",
+    "title": "Protagonista",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "sha256": "ab937442ed33a5e0959a93672b7006a74aa1d1ca64d7fe739ced603725766792",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Cabelo castanho, capa verde, túnica creme, botas, bolsa e espada; simplificar costuras e talismã em escala real."
+  },
+  {
+    "id": "CA02",
+    "file": "references/CA/CA02.png",
+    "title": "Vila",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "f71b1bd4750b8357a82c5836a68d5c773eddc2a1bb88e26364dba4fc6e85fab6",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Telhados terracota, pedra clara, praça e fonte; reconstruir em vista elevada sem horizonte."
+  },
+  {
+    "id": "CA03",
+    "file": "references/CA/CA03.png",
+    "title": "Bosque",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "dcf0da2b73bdde6d76755ef90d6531dac45ee407429a0a276efaa8a96a21cef1",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Raízes, água turquesa, musgo, inimigos espinhosos; clareiras e navegação legível."
+  },
+  {
+    "id": "CA04",
+    "file": "references/CA/CA04.png",
+    "title": "Templo",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "c78e8b81b92f231aef3b4978dbe6c1eb9f5bebb63b647b000c54ee806f2bc17d",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Pedras, canais, placas, alavancas, runas; adaptar à topologia e câmera ortográfica."
+  },
+  {
+    "id": "CA05",
+    "file": "references/CA/CA05.png",
+    "title": "Cerva de Musgo",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "sha256": "d27813c874eb54cc5eaff87160daf200e2bfa50634a22bae41b1925d0f46f72f",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Galhada arbórea, pelagem creme, musgo, espinhos e corrupção magenta; preservar silhueta e nobreza."
+  },
+  {
+    "id": "CA06",
+    "file": "references/CA/CA06.png",
+    "title": "Combate com a guardiã",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "7eb44f0ffdd0ae29ceef3a1e4b250ac5e6974135847b79df0ff24ff1d1dbd2de",
+    "status": "APPROVED_CONCEPT_REFERENCE",
+    "usage": "Escala, arcos da espada, raízes e arena; reduzir densidade de VFX e remover enquadramento cinematográfico."
+  }
+]

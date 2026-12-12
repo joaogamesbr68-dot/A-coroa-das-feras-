@@ -1,0 +1,40 @@
+{
+  "id": "checkpoint",
+  "mechanics": [
+    "interagir"
+  ],
+  "category": "rest",
+  "teaching_goal": "ativar descanso",
+  "prerequisites": [],
+  "required_actions": [
+    "ativar descanso"
+  ],
+  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_tiles": {
+    "min_clearance": 2
+  },
+  "margin": "comfortable",
+  "risk": [
+    "softlock",
+    "oclusão"
+  ],
+  "readability_cues": [
+    "ícone contextual",
+    "silhueta",
+    "contraste"
+  ],
+  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
+  "exit_state": "ativar descanso",
+  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "variants": {
+    "intro": "isolado",
+    "test": "com obstáculo",
+    "mastery": "combinado sem regra nova"
+  },
+  "acceptance": [
+    "rota sem debug",
+    "feedback claro",
+    "negativo detectado"
+  ],
+  "status": "PLANEJADO"
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sprite_spec",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "player",
+        "enemy",
+        "npc",
+        "prop",
+        "vfx",
+        "tile"
+      ]
+    },
+    "canvas": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "baseline_y": {
+      "type": "number"
+    },
+    "pivot": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "hitbox_recommended": {
+      "type": "array"
+    },
+    "palette_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "identity_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "view": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "durations_ms": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "holds_intentional": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "frames",
+          "durations_ms",
+          "loop",
+          "holds_intentional"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "role",
+    "canvas",
+    "baseline_y",
+    "pivot",
+    "hitbox_recommended",
+    "palette_keys",
+    "identity_keys",
+    "view",
+    "states",
+    "approved",
+    "approved_at",
+    "notes"
+  ],
+  "additionalProperties": true
+}

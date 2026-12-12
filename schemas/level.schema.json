@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "level",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "function": {
+      "enum": [
+        "teach",
+        "reinforce",
+        "combine",
+        "twist",
+        "rest",
+        "synthesis",
+        "boss",
+        "secret"
+      ]
+    },
+    "challenges": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "size_tiles": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ],
+      "additionalProperties": true
+    },
+    "tile_px": {
+      "type": "integer"
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixed",
+            "follow"
+          ]
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "limits"
+      ],
+      "additionalProperties": true
+    },
+    "spawn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "to"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "checkpoints": {
+      "type": "array"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "params": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "x",
+          "y",
+          "params"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "legend": {
+      "type": "object"
+    },
+    "art_layer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intended_route_notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "grid": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "function",
+    "challenges",
+    "size_tiles",
+    "tile_px",
+    "camera",
+    "spawn",
+    "exits",
+    "checkpoints",
+    "entities",
+    "legend",
+    "art_layer",
+    "intended_route_notes",
+    "difficulty",
+    "grid"
+  ],
+  "additionalProperties": true
+}

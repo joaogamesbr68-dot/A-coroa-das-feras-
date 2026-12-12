@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "art_bible",
+  "type": "object",
+  "properties": {
+    "vision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shape_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use_for": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "color",
+                "shape",
+                "composition",
+                "motion",
+                "ui",
+                "level_design"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do_not_copy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "use_for",
+          "notes",
+          "do_not_copy"
+        ],
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "file"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      }
+    },
+    "palette": {
+      "type": "object"
+    },
+    "ramps": {
+      "type": "object"
+    },
+    "lighting": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outline_rules": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scale": {
+      "type": "object"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hazard_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interactive_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approved_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "vision",
+    "shape_language",
+    "references",
+    "palette",
+    "ramps",
+    "lighting",
+    "outline_rules",
+    "scale",
+    "layers",
+    "hazard_language",
+    "interactive_language",
+    "goal_language",
+    "forbidden",
+    "approved_decisions"
+  ],
+  "additionalProperties": true
+}

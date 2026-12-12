@@ -1,0 +1,61 @@
+{
+  "project_id": "ACF",
+  "gates": {
+    "G0": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G1": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G2": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G3": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G4": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G5": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G6": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    },
+    "G7": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "approved_by": null,
+      "date": null,
+      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "root_gate",
+  "mechanics": [
+    "insignia_passagem"
+  ],
+  "category": "gating",
+  "teaching_goal": "abrir portão do bosque após vitória",
+  "prerequisites": [
+    "guardian"
+  ],
+  "required_actions": [
+    "abrir portão do bosque após vitória"
+  ],
+  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_tiles": {
+    "min_clearance": 2
+  },
+  "margin": "comfortable",
+  "risk": [
+    "softlock",
+    "oclusão"
+  ],
+  "readability_cues": [
+    "ícone contextual",
+    "silhueta",
+    "contraste"
+  ],
+  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
+  "exit_state": "abrir portão do bosque após vitória",
+  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "variants": {
+    "intro": "isolado",
+    "test": "com obstáculo",
+    "mastery": "combinado sem regra nova"
+  },
+  "acceptance": [
+    "rota sem debug",
+    "feedback claro",
+    "negativo detectado"
+  ],
+  "status": "PLANEJADO"
+}

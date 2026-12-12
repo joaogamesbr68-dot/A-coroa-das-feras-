@@ -1,0 +1,493 @@
+[
+  {
+    "id": "RV01",
+    "title": "Templo e iluminação",
+    "source": "https://store.steampowered.com/app/619780/The_Swords_of_Ditto_Mormos_Curse/",
+    "image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/619780/ss_44b8e2eb4d2386a3169a738b90870fb60e8451ac.1920x1080.jpg?t=1710930131",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Piso de pedra, juntas irregulares, arquitetura espessa, vegetação pontual e luz quente localizada.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Piso de pedra, juntas irregulares, arquitetura espessa, vegetação pontual e luz quente localizada.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Templo de raízes: blocos desenhados com variações, raízes atravessando juntas e braseiros próprios."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV02",
+    "title": "Vilarejo",
+    "source": "https://x.com/onebitbeyond/status/883644840038236160",
+    "image_url": "https://pbs.twimg.com/media/DENVqcbW0AE-kle.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Caminhos curvos, construções com volumes simples e telhados detalhados, vegetação junto às bordas.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Caminhos curvos, construções com volumes simples e telhados detalhados, vegetação junto às bordas.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Vila inicial: casas de madeira e barro, praça de um santuário de cervos, caminhos orgânicos."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV03",
+    "title": "Bosque e ruínas",
+    "source": "https://x.com/onebitbeyond/status/883644840038236160",
+    "image_url": "https://pbs.twimg.com/media/DENVuboXgAAAW-f.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Árvores de silhuetas diferentes, sombras alongadas, clareiras e monumentos que funcionam como marcos.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Árvores de silhuetas diferentes, sombras alongadas, clareiras e monumentos que funcionam como marcos.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Bosque da Raiz Alta: árvores largas, arcos com motivo de galhada e clareiras abertas para combate."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV04",
+    "title": "Trilhas e escala",
+    "source": "https://www.instant-gaming.com/en/2164-buy-the-swords-of-ditto-pc-mac-game-steam/",
+    "image_url": "https://gaming-cdn.com/images/products/2164/screenshot/the-swords-of-ditto-pc-mac-game-steam-wallpaper-3.jpg?v=1649252006",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Personagens pequenos em relação a árvores e rochedos; margem das trilhas irregular.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Personagens pequenos em relação a árvores e rochedos; margem das trilhas irregular.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Criar escala monumental sem obstruir caminhos; sombras de contato ancoram os personagens."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV05",
+    "title": "Combate e personagem",
+    "source": "https://gamergen.com/actualites/the-swords-of-ditto-mormo-curse-version-amelioree-jeu-annoncee-pc-ps4-et-switch-301469-2",
+    "image_url": "https://global-img.gamergen.com/the-swords-of-ditto-mormos-curse-screen-5_0000923246.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Herói compacto, arco de golpe azul, partículas quentes, contornos escuros.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Herói compacto, arco de golpe azul, partículas quentes, contornos escuros.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Ataque de espada com arco original e breve, partículas e contraste; criar protagonista próprio."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV06",
+    "title": "Chefe e arena",
+    "source": "https://www.nintendoworldreport.com/review/50433/the-swords-of-ditto-mormos-curse-switch-review",
+    "image_url": "https://www.nintendoworldreport.com/media/50405/1/7.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Chefe muito maior que o herói, silhueta simples e forte, espaço livre e marcas de dano no chão.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Chefe muito maior que o herói, silhueta simples e forte, espaço livre e marcas de dano no chão.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Cerva de Musgo com galhada assimétrica, corpo monumental e prenúncios de ataque legíveis."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV07",
+    "title": "Corrupção cromática",
+    "source": "https://www.pocketgamer.com/the-swords-of-ditto/review/",
+    "image_url": "https://media.pocketgamer.com/FCKEditorFiles/the-swords-of-ditto-mormos-curse-switch-screenshot-mormos-palace-grounds.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Ambiente frio de baixo contraste e focos luminosos de alta saturação.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Ambiente frio de baixo contraste e focos luminosos de alta saturação.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Bosque corrompido com verdes frios e malva, sinais de perigo coral; versão restaurada com luz quente."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV08",
+    "title": "Vegetação e profundidade",
+    "source": "https://www.pcgamer.com/the-swords-of-ditto-review/",
+    "image_url": "https://cdn.mos.cms.futurecdn.net/wQrXU8swDWwQkwPfr2NwQ4.jpg",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Sobreposição de árvores, arcos e personagem; linhas internas esparsas indicam materiais.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Sobreposição de árvores, arcos e personagem; linhas internas esparsas indicam materiais.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Ordenar elementos pelo ponto de contato no chão; copas podem ocultar o herói com transparência contextual."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV09",
+    "title": "Interface — inventário",
+    "source": "https://www.lefran.com/uiux/swordsofditto",
+    "image_url": "https://images.squarespace-cdn.com/content/v1/6936fb5cbbc2da1ac6c63e01/a9933885-f6c8-4374-adea-8829e5788714/SOD_Inventory.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Estudo de UI com painéis ilustrados, ícones grandes, hierarquia textual e molduras orgânicas.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Estudo de UI com painéis ilustrados, ícones grandes, hierarquia textual e molduras orgânicas.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "HUD e inventário com placas de madeira/pergaminho próprias, foco de controle claro; não copiar abas ou ícones."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RV10",
+    "title": "Interface — equipamentos",
+    "source": "https://www.lefran.com/uiux/swordsofditto",
+    "image_url": "https://images.squarespace-cdn.com/content/v1/6936fb5cbbc2da1ac6c63e01/1fefb290-9dae-46e0-b047-bc1ba2e1f12f/SOD_Equipment.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Estudo de UI com agrupamento de itens, atributos e estados por cor.",
+        "category": "composition",
+        "status": "observed",
+        "value": "Estudo de UI com agrupamento de itens, atributos e estados por cor.",
+        "uncertainty": "Avaliação qualitativa da prévia de busca; sem medição de pixels ou ângulo."
+      }
+    ],
+    "principles_to_adopt": [
+      "Tela de equipamento compacta, legível em gamepad e com símbolos próprios."
+    ],
+    "elements_not_to_copy": [
+      "sprites, layouts, ícones, personagens, paletas exatas e demais elementos identificáveis"
+    ],
+    "comparison_plan": "Comparar captura ACF em escala de jogo ao material, pela linguagem de formas, contraste e composição; não por igualdade de pixels.",
+    "local_status": "NOT_DOWNLOADED"
+  },
+  {
+    "id": "RF11",
+    "title": "Animação — entrevista Alex Berry",
+    "source": "https://comicbook.com/gaming/news/the-swords-of-ditto-alex-berry-interview/",
+    "type": "text",
+    "analyzed_how": "description_only",
+    "observations": [
+      {
+        "item": "Experiência em animação televisiva; loops repetitivos tornam erros evidentes; personagem inteiro sempre visível; design de David Hankin orienta animação.",
+        "category": "motion",
+        "status": "observed",
+        "value": "Experiência em animação televisiva; loops repetitivos tornam erros evidentes; personagem inteiro sempre visível; design de David Hankin orienta animação.",
+        "uncertainty": "Sem inspeção de vídeo; texto consultado quando aplicável."
+      }
+    ],
+    "principles_to_adopt": [
+      "Revisar ciclos completos, estabilidade de pés e identidade em todas as direções."
+    ],
+    "elements_not_to_copy": [
+      "conteúdo audiovisual e elementos identificáveis"
+    ],
+    "comparison_plan": "Revisar ciclos completos, estabilidade de pés e identidade em todas as direções."
+  },
+  {
+    "id": "RF12",
+    "title": "Interface — portfólio Fran Court",
+    "source": "https://www.lefran.com/uiux/swordsofditto",
+    "type": "text",
+    "analyzed_how": "description_only",
+    "observations": [
+      {
+        "item": "UI concebida para dialogar com a arte ilustrada mantendo separação e leitura.",
+        "category": "ui",
+        "status": "observed",
+        "value": "UI concebida para dialogar com a arte ilustrada mantendo separação e leitura.",
+        "uncertainty": "Sem inspeção de vídeo; texto consultado quando aplicável."
+      }
+    ],
+    "principles_to_adopt": [
+      "Testar menus sobre fundos claros e escuros; não copiar layouts."
+    ],
+    "elements_not_to_copy": [
+      "conteúdo audiovisual e elementos identificáveis"
+    ],
+    "comparison_plan": "Testar menus sobre fundos claros e escuros; não copiar layouts."
+  },
+  {
+    "id": "RF13",
+    "title": "Gameplay estendido oficial E3 2017",
+    "source": "https://www.youtube.com/watch?v=cBo945B4AmU",
+    "type": "video",
+    "analyzed_how": "description_only",
+    "observations": [
+      {
+        "item": "Vídeo oficial identificado; não analisado quadro a quadro nesta pesquisa.",
+        "category": "motion",
+        "status": "not_observable",
+        "value": "Vídeo oficial identificado; não analisado quadro a quadro nesta pesquisa.",
+        "uncertainty": "Sem inspeção de vídeo; texto consultado quando aplicável."
+      }
+    ],
+    "principles_to_adopt": [
+      "Claude deve assistir, se disponível, e registrar timestamps de caminhada, ataque, câmera e transição."
+    ],
+    "elements_not_to_copy": [
+      "conteúdo audiovisual e elementos identificáveis"
+    ],
+    "comparison_plan": "Claude deve assistir, se disponível, e registrar timestamps de caminhada, ataque, câmera e transição."
+  },
+  {
+    "id": "RF14",
+    "title": "Trailer oficial de lançamento",
+    "source": "https://www.youtube.com/watch?v=sudVZsrLKYY",
+    "type": "video",
+    "analyzed_how": "description_only",
+    "observations": [
+      {
+        "item": "Vídeo oficial identificado; não analisado quadro a quadro.",
+        "category": "motion",
+        "status": "not_observable",
+        "value": "Vídeo oficial identificado; não analisado quadro a quadro.",
+        "uncertainty": "Sem inspeção de vídeo; texto consultado quando aplicável."
+      }
+    ],
+    "principles_to_adopt": [
+      "Estudar acabamento em movimento e VFX, sem extrair animações para uso."
+    ],
+    "elements_not_to_copy": [
+      "conteúdo audiovisual e elementos identificáveis"
+    ],
+    "comparison_plan": "Estudar acabamento em movimento e VFX, sem extrair animações para uso."
+  },
+  {
+    "id": "RF15",
+    "title": "Bastidores oficiais",
+    "source": "https://www.youtube.com/watch?v=itpSyky2on0",
+    "type": "video",
+    "analyzed_how": "description_only",
+    "observations": [
+      {
+        "item": "Vídeo de bastidores identificado; não analisado nesta pesquisa.",
+        "category": "motion",
+        "status": "not_observable",
+        "value": "Vídeo de bastidores identificado; não analisado nesta pesquisa.",
+        "uncertainty": "Sem inspeção de vídeo; texto consultado quando aplicável."
+      }
+    ],
+    "principles_to_adopt": [
+      "Consultar contexto de produção quando acessível; não presumir ferramentas utilizadas."
+    ],
+    "elements_not_to_copy": [
+      "conteúdo audiovisual e elementos identificáveis"
+    ],
+    "comparison_plan": "Consultar contexto de produção quando acessível; não presumir ferramentas utilizadas."
+  },
+  {
+    "source": "references/CA/CA01.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Protagonista",
+        "category": "composition",
+        "status": "observed",
+        "value": "Cabelo castanho, capa verde, túnica creme, botas, bolsa e espada; simplificar costuras e talismã em escala real.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Cabelo castanho, capa verde, túnica creme, botas, bolsa e espada; simplificar costuras e talismã em escala real."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  },
+  {
+    "source": "references/CA/CA02.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Vila",
+        "category": "composition",
+        "status": "observed",
+        "value": "Telhados terracota, pedra clara, praça e fonte; reconstruir em vista elevada sem horizonte.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Telhados terracota, pedra clara, praça e fonte; reconstruir em vista elevada sem horizonte."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  },
+  {
+    "source": "references/CA/CA03.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Bosque",
+        "category": "composition",
+        "status": "observed",
+        "value": "Raízes, água turquesa, musgo, inimigos espinhosos; clareiras e navegação legível.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Raízes, água turquesa, musgo, inimigos espinhosos; clareiras e navegação legível."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  },
+  {
+    "source": "references/CA/CA04.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Templo",
+        "category": "composition",
+        "status": "observed",
+        "value": "Pedras, canais, placas, alavancas, runas; adaptar à topologia e câmera ortográfica.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Pedras, canais, placas, alavancas, runas; adaptar à topologia e câmera ortográfica."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  },
+  {
+    "source": "references/CA/CA05.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Cerva de Musgo",
+        "category": "composition",
+        "status": "observed",
+        "value": "Galhada arbórea, pelagem creme, musgo, espinhos e corrupção magenta; preservar silhueta e nobreza.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Galhada arbórea, pelagem creme, musgo, espinhos e corrupção magenta; preservar silhueta e nobreza."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  },
+  {
+    "source": "references/CA/CA06.png",
+    "type": "image",
+    "analyzed_how": "viewed",
+    "observations": [
+      {
+        "item": "Combate com a guardiã",
+        "category": "composition",
+        "status": "observed",
+        "value": "Escala, arcos da espada, raízes e arena; reduzir densidade de VFX e remover enquadramento cinematográfico.",
+        "uncertainty": "Ilustração conceitual; escala de gameplay não medida."
+      }
+    ],
+    "principles_to_adopt": [
+      "Escala, arcos da espada, raízes e arena; reduzir densidade de VFX e remover enquadramento cinematográfico."
+    ],
+    "elements_not_to_copy": [
+      "não usar imagem inteira como fundo jogável"
+    ],
+    "comparison_plan": "Abrir captura real e comparar identidade, composição e legibilidade."
+  }
+]

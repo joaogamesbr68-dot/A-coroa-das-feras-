@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.godot/
+game/.godot/
+out/
+exports/
+references/BRV01/imagens/
+references/BRV01/images/
+references/BRV01/downloads/
+*.tmp
+.env
+references/BRV01/local_images/
+references/BRV01/baixadas/
+reports/qa/*.tmp

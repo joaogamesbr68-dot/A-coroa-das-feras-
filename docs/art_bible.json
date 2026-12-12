@@ -1,0 +1,158 @@
+{
+  "vision": "Cartoon ilustrado original; Ditto orienta linguagem de gameplay e CA01–06 identidade. Sem geometria genérica.",
+  "shape_language": "Curvas orgânicas, massas de folhagem agrupadas, silhueta compacta, arquitetura irregular",
+  "references": [
+    {
+      "url": "https://store.steampowered.com/app/619780/The_Swords_of_Ditto_Mormos_Curse/",
+      "use_for": [
+        "color",
+        "shape",
+        "composition",
+        "motion",
+        "ui",
+        "level_design"
+      ],
+      "notes": "Referência dominante; consultar BRV01; timing e medidas não verificados.",
+      "do_not_copy": "Sprites, personagens, mapas, interface, música, nomes e código proprietários."
+    },
+    {
+      "file": "references/CA/CA01.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Cabelo castanho, capa verde, túnica creme, botas, bolsa e espada; simplificar costuras e talismã em escala real.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA02.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Telhados terracota, pedra clara, praça e fonte; reconstruir em vista elevada sem horizonte.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA03.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Raízes, água turquesa, musgo, inimigos espinhosos; clareiras e navegação legível.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA04.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Pedras, canais, placas, alavancas, runas; adaptar à topologia e câmera ortográfica.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA05.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Galhada arbórea, pelagem creme, musgo, espinhos e corrupção magenta; preservar silhueta e nobreza.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA06.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Escala, arcos da espada, raízes e arena; reduzir densidade de VFX e remover enquadramento cinematográfico.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    }
+  ],
+  "palette": {
+    "path": "art/palette.txt",
+    "roles": {
+      "ink": "#302A32",
+      "cream": "#F4E4BB",
+      "skin": "#E9AB76",
+      "hair": "#75442F",
+      "cape": "#356B58",
+      "leather": "#985D38",
+      "grass": "#8DB65B",
+      "grass_light": "#BCD16C",
+      "forest": "#315C50",
+      "stone": "#9A9892",
+      "stone_light": "#C8C4AB",
+      "water": "#42B9BE",
+      "roof": "#C45D43",
+      "danger": "#E53C9D",
+      "danger_dark": "#79335F",
+      "magic_safe": "#70E4D8",
+      "loot": "#EFC15A",
+      "shadow": "#4C5860",
+      "ui": "#FFF0CB",
+      "night": "#293D55"
+    }
+  },
+  "ramps": {
+    "foliage": [
+      "forest",
+      "grass",
+      "grass_light"
+    ],
+    "stone": [
+      "shadow",
+      "stone",
+      "stone_light"
+    ],
+    "corruption": [
+      "danger_dark",
+      "danger"
+    ]
+  },
+  "lighting": "superior esquerda; sombras de contato no chão",
+  "outline_rules": "2–4 px internos, 3–5 externos no herói 128 px; ajuste por escala; contornos coloridos escuros",
+  "scale": {
+    "player_height_px": 128,
+    "tile_px": 64,
+    "boss_height_px": 320,
+    "tree_height_px": [
+      200,
+      360
+    ],
+    "viewport": [
+      1920,
+      1080
+    ]
+  },
+  "layers": [
+    "ground",
+    "decals",
+    "terrain_edges",
+    "y_sorted_entities",
+    "canopy_occlusion",
+    "vfx",
+    "hud"
+  ],
+  "hazard_language": "magenta saturado + espinhos/padrão radial/telegraph, reservar saturação a ameaças",
+  "interactive_language": "contorno localizado ou glifo ciano + ícone contextual",
+  "goal_language": "ouro + brilho curto para recompensa; runa ciano para objetivo seguro",
+  "forbidden": [
+    "isometria losango",
+    "horizonte no gameplay",
+    "clip-art",
+    "traçar sprites de Ditto",
+    "concept art como fundo",
+    "neon em toda a tela"
+  ],
+  "approved_decisions": [
+    "2026-12-12: identidade CA01–CA06 aprovada pelo usuário; parâmetros são proposta técnica"
+  ]
+}

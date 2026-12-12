@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "project_brief",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fantasy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genre_packs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "style_pack": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verbs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unique_mechanics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope": {
+      "enum": [
+        "micro",
+        "demo",
+        "vertical_slice"
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "developer_ai": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_resolution": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "tile_size": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use_for": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "color",
+                "shape",
+                "composition",
+                "motion",
+                "ui",
+                "level_design"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do_not_copy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "use_for",
+          "notes",
+          "do_not_copy"
+        ],
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "file"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      }
+    },
+    "restrictions": {
+      "type": "object",
+      "properties": {
+        "ai_image_generation": {
+          "type": "boolean"
+        },
+        "ai_audio_generation": {
+          "type": "boolean"
+        },
+        "forbidden_themes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "ai_image_generation",
+        "ai_audio_generation",
+        "forbidden_themes"
+      ],
+      "additionalProperties": true
+    },
+    "pillars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 3,
+      "maxItems": 5
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "fantasy",
+    "genre_packs",
+    "style_pack",
+    "verbs",
+    "unique_mechanics",
+    "scope",
+    "engine",
+    "developer_ai",
+    "target_resolution",
+    "tile_size",
+    "controls",
+    "references",
+    "restrictions",
+    "pillars",
+    "out_of_scope"
+  ],
+  "additionalProperties": true
+}

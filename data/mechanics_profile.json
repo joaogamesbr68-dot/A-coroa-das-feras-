@@ -1,0 +1,70 @@
+{
+  "controller_version": "unimplemented",
+  "tick_rate": 60,
+  "units": {
+    "px": "logical pixel",
+    "tile_px": 64
+  },
+  "player": {
+    "sprite_size": [
+      128,
+      128
+    ],
+    "hitbox": [
+      36,
+      28
+    ]
+  },
+  "measured_at": null,
+  "fields": {
+    "speed": {
+      "value": 320,
+      "unit": "px/s",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "accel": {
+      "value": 2400,
+      "unit": "px/s²",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "friction": {
+      "value": 2800,
+      "unit": "px/s²",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "dodge_distance": {
+      "value": 160,
+      "unit": "px",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "dodge_iframes": {
+      "value": 12,
+      "unit": "frames",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "attack_reach": {
+      "value": 100,
+      "unit": "px",
+      "source": "estimate",
+      "method": "Hipótese F3; medir em G2 com engine."
+    },
+    "collider": {
+      "value": [
+        36,
+        28
+      ],
+      "unit": "px",
+      "source": "estimate",
+      "method": "Pés do herói; medir no G2"
+    }
+  },
+  "margins": {
+    "comfortable": {},
+    "challenge": {}
+  }
+}

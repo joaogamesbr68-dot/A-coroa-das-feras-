@@ -1,0 +1,2 @@
+# Retomada autônoma
+Em nova sessão: leia CLAUDE.md, docs/project_brief.json, GDD, art bible, production_plan, decisions e data/gate_status.json; rode git status/log e tools/kit.py validate. Leia docs/HANDOFF.md; verifique artefatos e logs, sem presumir resultados. Ao fechar cada tarefa, atualize HANDOFF com commit, gate, tarefas ativas/pendentes, comandos, problemas e próxima ação única. Não dependa de conversa anterior nem ChatGPT. Não publique ou force-push; repositório remoto opcional do usuário.

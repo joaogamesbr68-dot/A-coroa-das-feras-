@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mechanics_profile",
+  "type": "object",
+  "properties": {
+    "controller_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tick_rate": {
+      "type": "integer"
+    },
+    "units": {
+      "type": "object"
+    },
+    "player": {
+      "type": "object",
+      "properties": {
+        "sprite_size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "hitbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "sprite_size",
+        "hitbox"
+      ],
+      "additionalProperties": true
+    },
+    "measured_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {},
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "measured",
+              "code",
+              "estimate",
+              "external_reference"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "source",
+          "method"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "margins": {
+      "type": "object",
+      "properties": {
+        "comfortable": {
+          "type": "object"
+        },
+        "challenge": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "comfortable",
+        "challenge"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "controller_version",
+    "tick_rate",
+    "units",
+    "player",
+    "measured_at",
+    "fields",
+    "margins"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,172 @@
+{
+  "id": "ACF",
+  "title": "A Coroa das Feras",
+  "fantasy": "Um jovem aventureiro liberta feras ancestrais corrompidas e restaura um reino medieval fantástico. Cada vitória muda o mundo persistente e concede capacidade de exploração e combate.",
+  "genre_packs": [
+    "E4",
+    "E3-gating-only",
+    "E5-procedural-only"
+  ],
+  "style_pack": "F6+F8 (cartoon ilustrado por código)",
+  "verbs": [
+    "andar",
+    "atacar",
+    "esquivar",
+    "interagir",
+    "explorar",
+    "empurrar",
+    "ativar",
+    "enraizar"
+  ],
+  "unique_mechanics": [
+    "libertar_guardia",
+    "insignia_passagem",
+    "mundo_persistente",
+    "masmorras_por_semente"
+  ],
+  "scope": "vertical_slice",
+  "engine": {
+    "name": "Godot",
+    "version": null
+  },
+  "developer_ai": "Claude Code",
+  "target_resolution": [
+    1920,
+    1080
+  ],
+  "tile_size": 64,
+  "controls": [
+    "keyboard",
+    "gamepad"
+  ],
+  "references": [
+    {
+      "url": "https://store.steampowered.com/app/619780/The_Swords_of_Ditto_Mormos_Curse/",
+      "use_for": [
+        "color",
+        "shape",
+        "composition",
+        "motion",
+        "ui",
+        "level_design"
+      ],
+      "notes": "Referência dominante; consultar BRV01; timing e medidas não verificados.",
+      "do_not_copy": "Sprites, personagens, mapas, interface, música, nomes e código proprietários."
+    },
+    {
+      "file": "references/CA/CA01.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Cabelo castanho, capa verde, túnica creme, botas, bolsa e espada; simplificar costuras e talismã em escala real.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA02.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Telhados terracota, pedra clara, praça e fonte; reconstruir em vista elevada sem horizonte.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA03.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Raízes, água turquesa, musgo, inimigos espinhosos; clareiras e navegação legível.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA04.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Pedras, canais, placas, alavancas, runas; adaptar à topologia e câmera ortográfica.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA05.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Galhada arbórea, pelagem creme, musgo, espinhos e corrupção magenta; preservar silhueta e nobreza.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    },
+    {
+      "file": "references/CA/CA06.png",
+      "use_for": [
+        "shape",
+        "color",
+        "composition"
+      ],
+      "notes": "Escala, arcos da espada, raízes e arena; reduzir densidade de VFX e remover enquadramento cinematográfico.",
+      "do_not_copy": "Não usar a imagem inteira como asset de gameplay; reconstruir em fontes editáveis."
+    }
+  ],
+  "restrictions": {
+    "ai_image_generation": false,
+    "ai_audio_generation": false,
+    "forbidden_themes": [
+      "horror gráfico",
+      "cópia de Ditto"
+    ]
+  },
+  "pillars": [
+    "aventura carismática",
+    "feras memoráveis",
+    "progressão significativa",
+    "mundo persistente",
+    "excelência visual"
+  ],
+  "out_of_scope": [
+    "coop funcional",
+    "regiões R2-R5 jogáveis",
+    "crafting",
+    "economia complexa",
+    "morte permanente",
+    "serviços externos obrigatórios"
+  ],
+  "tone": "fantasia colorida, humor, mistério e heroísmo",
+  "audience": "público geral",
+  "difficulty": "equilibrada",
+  "accessibility": [
+    "remapear",
+    "reduzir tremor e flash",
+    "volumes separados",
+    "assistência opcional"
+  ],
+  "hypotheses": [
+    {
+      "field": "scale",
+      "value": "64 px grade; 128 px herói; 320 px/s",
+      "reason": "Ponto de partida G2; não medida de Ditto"
+    },
+    {
+      "field": "duration",
+      "value": "20–30 minutos",
+      "reason": "Meta de playtest"
+    },
+    {
+      "field": "root_power",
+      "value": "abre raízes e imobiliza inimigos menores",
+      "reason": "Detalhamento proposto F4; medir no G2/G7"
+    },
+    {
+      "field": "camera",
+      "value": "ortográfica top-down sem horizonte",
+      "reason": "Adaptar concepts cinematográficos à jogabilidade"
+    }
+  ],
+  "open_questions": []
+}

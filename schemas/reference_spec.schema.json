@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reference_spec",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "image",
+        "video",
+        "text"
+      ]
+    },
+    "analyzed_how": {
+      "enum": [
+        "viewed",
+        "transcript",
+        "description_only"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "estimated",
+              "not_observable",
+              "needs_test"
+            ]
+          },
+          "value": {},
+          "uncertainty": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "item",
+          "category",
+          "status",
+          "value",
+          "uncertainty"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "principles_to_adopt": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "elements_not_to_copy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "comparison_plan": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "source",
+    "type",
+    "analyzed_how",
+    "observations",
+    "principles_to_adopt",
+    "elements_not_to_copy",
+    "comparison_plan"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,9 @@
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 14 JSON contracts validated
+validate exit=0
+PASS: 8 challenges, no missing prerequisites or cycles
+challenges exit=0
+PASS: 0 active tasks, no path collisions
+tasks exit=0
+Heuristic only: combat-feel-hitbox, vfx-2d, top-down-movement
+route exit=0
