@@ -1,0 +1,128 @@
+{
+ "id": "T04",
+ "title": "Ponte do santuário",
+ "function": "twist",
+ "challenges": [
+  "switch_bridge"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "lever_ponte",
+   "type": "lever",
+   "x": 26,
+   "y": 14,
+   "params": {
+    "sets": "ponte_erguida"
+   }
+  },
+  {
+   "id": "bridge_n",
+   "type": "bridge",
+   "x": 14,
+   "y": 3,
+   "params": {
+    "requires": "ponte_erguida",
+    "cells": [
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "seal_santuario",
+   "type": "seal",
+   "x": 14,
+   "y": 8,
+   "params": {
+    "sets": "selo_santuario"
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "~": "água"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "Torção da alavanca: ela não abre porta, ergue a ponte norte do fosso; o selo na ilha central é que abre os sockets. Alavanca não alternável (não prende o jogador na ilha). Anel externo de 6–7 tiles liga os quatro sockets.",
+ "difficulty": 2,
+ "grid": [
+  "##############..##############",
+  "#............................#",
+  "#............................#",
+  "#......~~~~~~~~~~~~~~~~......#",
+  "#......~~~~~~~~~~~~~~~~......#",
+  "#......~~............~~......#",
+  "#......~~............~~......#",
+  ".......~~............~~.......",
+  ".......~~............~~.......",
+  ".......~~............~~.......",
+  "#......~~............~~......#",
+  "#......~~............~~......#",
+  "#......~~~~~~~~~~~~~~~~......#",
+  "#......~~~~~~~~~~~~~~~~......#",
+  "#............................#",
+  "#............................#",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "flag",
+  "flag": "selo_santuario"
+ }
+}

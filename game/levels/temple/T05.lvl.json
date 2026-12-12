@@ -1,0 +1,102 @@
+{
+ "id": "T05",
+ "title": "Recanto de repouso",
+ "function": "rest",
+ "challenges": [
+  "checkpoint"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "cp_recanto",
+   "type": "checkpoint",
+   "x": 14,
+   "y": 8,
+   "params": {}
+  },
+  {
+   "id": "sign_recanto",
+   "type": "sign",
+   "x": 11,
+   "y": 8,
+   "params": {
+    "lines": [
+     "\"Descanse, viajante. A Guardiã escuta passos apressados.\"",
+     "Alguém rabiscou embaixo: \"e roncos também.\""
+    ]
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "R": "pilar/rocha",
+  "~": "água"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "Sala de descanso imediatamente antes da Guardiã (T05→T06): checkpoint no centro, junto ao espelho d'água; todos os sockets abertos; nenhum perigo.",
+ "difficulty": 1,
+ "grid": [
+  "##############..##############",
+  "#............................#",
+  "#..RR....................RR..#",
+  "#..RR....................RR..#",
+  "#............................#",
+  "#...........~~~~~~...........#",
+  "#...........~~~~~~...........#",
+  "..............................",
+  "..............................",
+  "..............................",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#..RR....................RR..#",
+  "#..RR....................RR..#",
+  "#............................#",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "none"
+ }
+}

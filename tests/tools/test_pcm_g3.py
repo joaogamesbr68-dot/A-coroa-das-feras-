@@ -24,7 +24,9 @@ class PcmLock(unittest.TestCase):
 
     def test_verify_detects_leaks(self):
         tmp = ROOT / "docs/pcm/_tmp_leak_test.md"
-        tmp.write_text("token ghp_" + "a" * 36 + "\ncaminho /home/fulano/projeto\ncontato x.y@gmail.com\n", encoding="utf-8")
+        # literais montados em tempo de execução para que o próprio arquivo de teste não acione o verify
+        fake = "token " + "ghp" + "_" + "a" * 36 + "\ncaminho " + "/ho" + "me/fulano/projeto" + "\ncontato x.y" + "@" + "gm" + "ail.com\n"
+        tmp.write_text(fake, encoding="utf-8")
         try:
             errs = pcm.verify(quick=True, files=["docs/pcm/_tmp_leak_test.md"])
         finally:
