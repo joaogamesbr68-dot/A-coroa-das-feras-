@@ -1,0 +1,53 @@
+# M04_engine_impulso: SÓ a engine: reverte 'quina preserva impulso' (vx/vy zerados mesmo com nudge); modelo intacto
+RESET ok: arquivos mutáveis = pristine (sha256)
+MUT aplicada em game/player/player.gd: '\tif res[2] and not nudged: vx = 0.0\n\tif res[3] and not nudged: vy = 0.0' -> '\tif res[2]: vx = 0.0\n\tif res[3]: vy = 0.0'
+(traces apagados antes da execução)
+$ tools/g2_movement_run.sh
+PASS 11 cenários em tests/routes/lab
+PASS sync: 18 arquivos, 0 alterados
+PASS godot_check
+engine  attack_combo: REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
+parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_dodge_cancel: REPLAY PASS ticks=72 area=LAB01 hp=5 deaths=0 
+parity  attack_dodge_cancel: PASS compare ticks=72 (a=72 b=72) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_single: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  attack_single: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  corner_slide: REPLAY PASS ticks=352 area=LAB01 hp=5 deaths=0 
+parity  corner_slide: FAIL compare ticks=352 (a=352 b=352) max_diff=320.000000 tol=0.0001 first_bad=(283, 'vx', '0.0000', '320.0000')
+engine  corridor: REPLAY PASS ticks=155 area=LAB01 hp=5 deaths=0 
+parity  corridor: FAIL compare ticks=155 (a=155 b=155) max_diff=320.000000 tol=0.0001 first_bad=(104, 'vy', '0.0000', '-320.0000')
+engine  dodge_cooldown: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  dodge_cooldown: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_open: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_open: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_wall: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_wall: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_diag: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  walk_diag: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_half: REPLAY PASS ticks=92 area=LAB01 hp=5 deaths=0 
+parity  walk_half: PASS compare ticks=92 (a=92 b=92) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_right: REPLAY PASS ticks=132 area=LAB01 hp=5 deaths=0 
+parity  walk_right: PASS compare ticks=132 (a=132 b=132) max_diff=0.000000 tol=0.0001 first_bad=None
+  speed: 320.0 px/s
+  accel_time: 8 frames
+  stop_distance: 15.667 px
+  stop_time: 7 frames
+  diagonal_speed: 320.0 px/s
+  diagonal_normalized: True bool
+  analog_half_speed: 160.0 px/s
+  dodge_distance: 160.0 px
+  dodge_frames: 24 frames
+  dodge_state_ticks: 23 frames
+  dodge_input_latency: 0 frames
+  dodge_wall_limited: 82.0 px
+  dodge_starts: [11, 51] ticks
+  combo_total_frames: 38 frames
+  slash1_total_frames: 22 frames
+  slash1_lunge: 12.844 px
+  corner_slide_overlap: 6.333 px
+  corner_slide_passed: True bool
+  corridor_overlap: 9.511 px
+  corridor_1tile_passed: True bool
+PASS measure -> data/mechanics_profile.json
+G2 movement fails=2
+exit=1

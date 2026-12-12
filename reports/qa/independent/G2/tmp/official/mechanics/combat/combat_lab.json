@@ -1,0 +1,183 @@
+{
+  "tool": "combat_lab",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "routes": "tests/routes/combat",
+  "results": {
+    "combo_edge": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=123 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "start_x": 1047.6667,
+        "hits": 2,
+        "hit_ticks": [
+          61,
+          75
+        ]
+      }
+    },
+    "combo_hits": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hits": 2,
+        "hit_ticks": [
+          16,
+          33
+        ],
+        "w1": [
+          16,
+          20
+        ],
+        "w2_nominal": [
+          30,
+          34
+        ]
+      }
+    },
+    "death_respawn": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 ",
+      "exit": 0,
+      "metrics": {
+        "down_tick": 34,
+        "respawn_tick": 128,
+        "reenter_tick": 129,
+        "death_to_control_frames": 95,
+        "death_to_control_s": 1.58,
+        "final_hp": 1
+      }
+    },
+    "hold_no_repeat": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hits": 1,
+        "swings": 1
+      }
+    },
+    "out_of_reach": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hits": 0
+      }
+    },
+    "power_cooldown": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=412 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "power_ticks": [
+          11,
+          373
+        ]
+      }
+    },
+    "power_locked": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "power": 0
+      }
+    },
+    "root_boss": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "power": [
+          {
+            "ev": "power",
+            "ids": [],
+            "rooted": 0,
+            "tick": 11
+          }
+        ]
+      }
+    },
+    "root_minor": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "power": [
+          {
+            "ev": "power",
+            "ids": [
+              "dummy_a",
+              "dummy_b"
+            ],
+            "rooted": 2,
+            "tick": 11
+          }
+        ]
+      }
+    },
+    "single_hit": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hits": 1,
+        "hit_ticks": [
+          16
+        ],
+        "active_window": [
+          16,
+          20
+        ],
+        "hitstop_frames": 3
+      }
+    },
+    "spikes_dodge_iframes": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=131 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hurts": 0,
+        "dodge_start_x": 382.3333,
+        "crossed": true
+      }
+    },
+    "spikes_dodge_late": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=123 area=LAB01 hp=4 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hurts": 1
+      }
+    },
+    "spikes_walk": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=102 area=LAB01 hp=3 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hurts": 2,
+        "srcs": [
+          "hazard"
+        ]
+      }
+    },
+    "whiff_back": {
+      "pass": true,
+      "engine": "REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ",
+      "exit": 0,
+      "metrics": {
+        "hits": 0
+      }
+    }
+  },
+  "summary": {
+    "total": 14,
+    "fail": 0
+  }
+}

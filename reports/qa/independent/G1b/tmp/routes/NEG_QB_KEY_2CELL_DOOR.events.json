@@ -1,0 +1,14 @@
+[
+ {
+  "area": "NEG_QB_KEY_2CELL_DOOR",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "transition",
+  "from": "NEG_QB_KEY_2CELL_DOOR",
+  "tick": 142,
+  "to": "END_FIXTURE"
+ }
+]

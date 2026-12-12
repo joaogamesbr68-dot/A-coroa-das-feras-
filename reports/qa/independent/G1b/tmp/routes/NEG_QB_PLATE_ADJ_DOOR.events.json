@@ -1,0 +1,338 @@
+[
+ {
+  "area": "NEG_QB_PLATE_ADJ_DOOR",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 76
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 76,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 99
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 99,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 107
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 107,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 115
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 115,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 123
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 123,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 131
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 131,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 139
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 139,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 147
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 147,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 155
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 155,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 163
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 163,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 171
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 171,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 179
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 179,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 187
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 187,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 195
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 195,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 203
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 203,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 211
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 211,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 219
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 219,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 227
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 227,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 235
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 235,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 243
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 243,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 251
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 251,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 259
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 259,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 267
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 267,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 275
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 275,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 283
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 283,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 291
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 291,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 299
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 299,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 307
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 307,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 315
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 315,
+  "type": "door"
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 323
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 323,
+  "type": "door"
+ }
+]

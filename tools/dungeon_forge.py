@@ -87,14 +87,21 @@ def generate(seed: int, bp: dict) -> dict:
 
 # ------------------------------------------------------------------ validação
 _template_cache: dict = {}
+TEMPLATE_OVERRIDE: Path | None = None  # --templates DIR: arquivos ali substituem os de levels/temple (fixtures negativas)
 
 
-def template_pairs(room_id: str, flip: int, budget: float = 20.0) -> dict | None:
+def template_path(room_id: str) -> Path:
+    if TEMPLATE_OVERRIDE is not None and (TEMPLATE_OVERRIDE / f"{room_id}.lvl.json").exists():
+        return TEMPLATE_OVERRIDE / f"{room_id}.lvl.json"
+    return ROOT / "levels/temple" / f"{room_id}.lvl.json"
+
+
+def template_pairs(room_id: str, flip: int, budget: float = 240.0) -> dict | None:
     """Resultados level_lab por par de sockets (cache). None se template ausente."""
     key = (room_id, flip)
     if key in _template_cache:
         return _template_cache[key]
-    p = ROOT / "levels/temple" / f"{room_id}.lvl.json"
+    p = template_path(room_id)
     if not p.exists():
         _template_cache[key] = None
         return None
@@ -109,7 +116,8 @@ def template_pairs(room_id: str, flip: int, budget: float = 20.0) -> dict | None
         res = {"check": errs, "pairs": {}}
     else:
         sr = solve_level(lv, budget)
-        res = {"check": [], "status": sr["status"], "pairs": {(x["entry"], x["exit"]): x for x in sr.get("pairs", [])}}
+        res = {"check": [], "status": sr["status"], "pairs": {(x["entry"], x["exit"]): x for x in sr.get("pairs", [])},
+               "sockets": sorted(data.get("sockets", {}))}
     _template_cache[key] = res
     return res
 
@@ -207,7 +215,7 @@ def validate_layout(lay: dict, bp: dict, check_rooms: bool = True) -> list[str]:
     for r in rooms:
         if r == "T06":
             continue
-        p = ROOT / "levels/temple" / f"{r}.lvl.json"
+        p = template_path(r)
         if p.exists():
             d = read_json(p)
             if any(e.get("params", {}).get("item") == "insignia" for e in d["entities"]):
@@ -233,10 +241,20 @@ def validate_layout(lay: dict, bp: dict, check_rooms: bool = True) -> list[str]:
                 pr = tp["pairs"].get((entry, ex))
                 if not pr or pr["status"] != "PASS" or pr.get("return") != "PASS":
                     errs.append(f"{r} flip={rooms[r]['flip']} {entry}->{ex} não resolvível ({pr and pr['status']}/{pr and pr.get('return')})")
+            if rooms[r].get("exit"):  # sala final: entrada -> portal/saída do templo
+                pr = tp["pairs"].get((entry, "EXIT"))
+                if not pr or pr["status"] != "PASS":
+                    errs.append(f"{r} flip={rooms[r]['flip']} {entry}->saída {rooms[r]['exit']} não resolvível ({pr and pr['status']})")
         for opt, inf in lay.get("optional", {}).items():
             tp = template_pairs(opt, rooms[opt]["flip"])
-            if tp and (tp["check"] or tp.get("status") != "PASS"):
-                errs.append(f"opcional {opt} não resolvível/retornável")
+            if tp is None:
+                continue
+            side_in = OPPOSITE[inf["side"]]
+            pr = tp["pairs"].get((side_in, "goal+return"))
+            if tp["check"] or not pr or pr["status"] != "PASS":
+                errs.append(f"opcional {opt} flip={rooms[opt]['flip']} entrada {side_in}: objetivo+retorno não resolvível ({pr and pr['status']})")
+            if side_in not in (tp.get("sockets") or {side_in: 1}):
+                errs.append(f"opcional {opt} sem socket {side_in}")
     return errs
 
 
@@ -248,6 +266,7 @@ def main(argv=None) -> int:
     v = sub.add_parser("validate"); v.add_argument("--count", type=int, default=200); v.add_argument("--start-seed", type=int, default=0)
     v.add_argument("--blueprint", default="data/dungeon_blueprint.json"); v.add_argument("--out")
     v.add_argument("--regressions", default="tests/routes/dungeon_regressions.json"); v.add_argument("--no-rooms", action="store_true")
+    v.add_argument("--templates", default=None, help="diretório cujos T0x.lvl.json substituem os de levels/temple")
     try:
         a = ap.parse_args(argv)
     except SystemExit as e:
@@ -269,6 +288,12 @@ def main(argv=None) -> int:
             print("FAIL: " + "; ".join(errs), file=sys.stderr)
             return 1
         return 0
+    global TEMPLATE_OVERRIDE
+    if getattr(a, "templates", None):
+        TEMPLATE_OVERRIDE = Path(a.templates) if Path(a.templates).is_absolute() else ROOT / a.templates
+        if not TEMPLATE_OVERRIDE.is_dir():
+            print(f"ERROR: --templates {a.templates} não é diretório", file=sys.stderr)
+            return 2
     if a.count < 1:
         print("ERROR: --count deve ser >= 1 (execução com 0 seeds não é evidência)", file=sys.stderr)
         return 2
@@ -303,6 +328,7 @@ def main(argv=None) -> int:
               "room_solvability": "checked" if rooms_checked else "NOT_RUN (templates ausentes em levels/temple)",
               "templates": {f"{k[0]}{'_flip' if k[1] else ''}": (v if v is None else {"status": v.get("status"), "check": v["check"]})
                             for k, v in sorted(_template_cache.items())},
+              "template_override": rel(TEMPLATE_OVERRIDE) if TEMPLATE_OVERRIDE else None,
               "env": env_info(), "status": "FAIL" if failures else "PASS"}
     if a.out:
         write_json(ROOT / a.out if not Path(a.out).is_absolute() else a.out, report)

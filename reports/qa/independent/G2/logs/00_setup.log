@@ -1,0 +1,9 @@
+## 2026-12-12T18:16:22Z cópia limpa: git archive 47e002a -> tmp/clean
+$ .venv/bin/python tools/asset_sync.py sync
+PASS sync: 18 arquivos, 0 alterados
+exit=0
+$ timeout 300 godot --headless --path game --import
+exit=0
+loading_editor_layout: begin: Loading editor steps: 5
+	loading_editor_layout: step 0: Loading editor layout...
+loading_editor_layout: end

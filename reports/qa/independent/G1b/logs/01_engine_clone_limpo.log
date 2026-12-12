@@ -1,0 +1,51 @@
+# cópia limpa git archive 47e002a, sem game/.godot: ls: cannot access 'game/.godot': No such file or directory
+=== $ timeout 900 tools/godot_test.sh (esperado exit=0) [18:18:12]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+=== exit=0 esperado=0 -> OK
+
+# R2 sonda crua (comando antigo, sem --import) em cópia limpa separada tmp/clean_raw
+=== $ timeout 120 godot --headless --path . -- --test (esperado exit=124) [18:18:23]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Identifier "DungeonGen" not declared in the current scope.
+          at: GDScript::reload (res://systems/game_state.gd:26)
+SCRIPT ERROR: Parse Error: Identifier "DungeonGen" not declared in the current scope.
+          at: GDScript::reload (res://systems/game_state.gd:99)
+ERROR: Failed to load script "res://systems/game_state.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://systems/game_state.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not find type "World" in the current scope.
+          at: GDScript::reload (res://scenes/main.gd:19)
+SCRIPT ERROR: Parse Error: Could not find type "Hud" in the current scope.
+          at: GDScript::reload (res://scenes/main.gd:21)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "t" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scenes/main.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "World" not declared in the current scope.
+          at: GDScript::reload (res://scenes/main.gd:121)
+SCRIPT ERROR: Parse Error: Identifier "InputSource" not declared in the current scope.
+          at: GDScript::reload (res://scenes/main.gd:140)
+SCRIPT ERROR: Parse Error: Identifier "Hud" not declared in the current scope.
+          at: GDScript::reload (res://scenes/main.gd:142)
+ERROR: Failed to load script "res://scenes/main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+=== exit=124 esperado=124 -> OK
+
+=== $ timeout 300 tools/godot_test.sh --only nao_existe_xyz (esperado exit=1) [18:20:23]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+TESTS NOT_RUN: 0 testes selecionados (--only 'nao_existe_xyz')
+=== exit=1 esperado=1 -> OK
+

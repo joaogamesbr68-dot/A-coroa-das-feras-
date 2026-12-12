@@ -1,0 +1,105 @@
+{
+  "generator_version": "dungeon_forge/1",
+  "count": 200,
+  "start_seed": 0,
+  "failures": [],
+  "distinct_layouts": 200,
+  "orders": {
+    "T01 T07 T04 T02 T05 T06": 11,
+    "T01 T04 T07 T02 T05 T06": 18,
+    "T01 T04 T02 T03 T05 T06": 23,
+    "T01 T04 T03 T02 T05 T06": 17,
+    "T01 T03 T04 T02 T05 T06": 9,
+    "T01 T02 T04 T03 T05 T06": 21,
+    "T01 T02 T07 T04 T05 T06": 16,
+    "T01 T02 T04 T07 T05 T06": 17,
+    "T01 T04 T02 T07 T05 T06": 18,
+    "T01 T02 T03 T04 T05 T06": 23,
+    "T01 T07 T02 T04 T05 T06": 15,
+    "T01 T03 T02 T04 T05 T06": 12
+  },
+  "alternatives": {
+    "T07": 95,
+    "T03": 105
+  },
+  "optional_hosts": {
+    "T02": 63,
+    "T07": 36,
+    "T04": 69,
+    "T03": 32
+  },
+  "room_solvability": "checked",
+  "templates": {
+    "T01": {
+      "status": "PASS",
+      "check": []
+    },
+    "T01_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T02": {
+      "status": "PASS",
+      "check": []
+    },
+    "T02_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T03": {
+      "status": "PASS",
+      "check": []
+    },
+    "T03_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T04": {
+      "status": "PASS",
+      "check": []
+    },
+    "T04_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T05": {
+      "status": "PASS",
+      "check": []
+    },
+    "T05_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T06": {
+      "status": "PASS",
+      "check": []
+    },
+    "T06_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T07": {
+      "status": "PASS",
+      "check": []
+    },
+    "T07_flip": {
+      "status": "PASS",
+      "check": []
+    },
+    "T08": {
+      "status": "PASS",
+      "check": []
+    },
+    "T08_flip": {
+      "status": "PASS",
+      "check": []
+    }
+  },
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "status": "PASS",
+  "scope": "estrutural+salas"
+}

@@ -1,0 +1,17 @@
+$ .venv/bin/python tools/combat_lab.py scenarios --out _qa_regen/combat
+PASS 14 cenários de combate em _qa_regen/combat
+exit=0
+IGUAL combo_edge.replay.json
+IGUAL combo_hits.replay.json
+IGUAL death_respawn.replay.json
+IGUAL hold_no_repeat.replay.json
+IGUAL out_of_reach.replay.json
+IGUAL power_cooldown.replay.json
+IGUAL power_locked.replay.json
+IGUAL root_boss.replay.json
+IGUAL root_minor.replay.json
+IGUAL single_hit.replay.json
+IGUAL spikes_dodge_iframes.replay.json
+IGUAL spikes_dodge_late.replay.json
+IGUAL spikes_walk.replay.json
+IGUAL whiff_back.replay.json

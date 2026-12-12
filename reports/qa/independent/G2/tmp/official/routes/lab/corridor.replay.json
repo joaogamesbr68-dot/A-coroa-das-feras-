@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "scenario": "corridor",
+  "start": {
+    "level": "LAB01",
+    "entry": "spawn_combat",
+    "seed": 1,
+    "flags": []
+  },
+  "frames": [
+    [
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      33,
+      0,
+      0,
+      0
+    ],
+    [
+      73,
+      0,
+      -100,
+      0
+    ],
+    [
+      143,
+      0,
+      0,
+      0
+    ],
+    [
+      153,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expect": {
+    "area": "LAB01"
+  }
+}

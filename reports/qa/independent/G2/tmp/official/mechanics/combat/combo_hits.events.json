@@ -1,0 +1,22 @@
+[
+ {
+  "area": "LAB01",
+  "entry": "spawn_dummy",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "dmg": 1,
+  "ev": "hit",
+  "hp": 999,
+  "target": "dummy_a",
+  "tick": 16
+ },
+ {
+  "dmg": 2,
+  "ev": "hit",
+  "hp": 999,
+  "target": "dummy_a",
+  "tick": 33
+ }
+]

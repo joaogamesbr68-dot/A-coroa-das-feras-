@@ -1,0 +1,61 @@
+{
+  "tool": "route_engine",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "results": [
+    {
+      "level": "POS_ENEMY_REACHABLE",
+      "status": "NOT_RUN",
+      "reason": "rota depende de combate suposto (autopiloto de combate: G4)"
+    },
+    {
+      "level": "NEG_QB_PLATE_ADJ_DOOR",
+      "route_len": 6,
+      "solver_states": 4,
+      "autopilot": "AUTOPILOT FAIL ticks=329 area=NEG_QB_PLATE_ADJ_DOOR ação 4 'move_E' não concluiu em 240 ticks (jogador em (3, 2))",
+      "autopilot_exit": 1,
+      "status": "FAIL",
+      "reason": "rota do solver não reproduz no engine"
+    },
+    {
+      "level": "NEG_QB_EXIT_ROOMCLEAR_FLAG",
+      "route_len": 5,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT FAIL ticks=216 area=NEG_QB_EXIT_ROOMCLEAR_FLAG rota terminou sem disparar saída (célula (5, 2))",
+      "autopilot_exit": 1,
+      "status": "FAIL",
+      "reason": "rota do solver não reproduz no engine"
+    },
+    {
+      "level": "NEG_QB_PORTAL_FLAG_NOLATCH",
+      "route_len": 7,
+      "solver_states": 3,
+      "autopilot": "AUTOPILOT FAIL ticks=244 area=NEG_QB_PORTAL_FLAG_NOLATCH rota terminou sem disparar saída (célula (5, 3))",
+      "autopilot_exit": 1,
+      "status": "FAIL",
+      "reason": "rota do solver não reproduz no engine"
+    },
+    {
+      "level": "NEG_QB_BRIDGE_ROOMCLEAR_NONE",
+      "route_len": 4,
+      "solver_states": 1,
+      "autopilot": "AUTOPILOT FAIL ticks=285 area=NEG_QB_BRIDGE_ROOMCLEAR_NONE ação 2 'move_E' não concluiu em 240 ticks (jogador em (3, 2))",
+      "autopilot_exit": 1,
+      "status": "FAIL",
+      "reason": "rota do solver não reproduz no engine"
+    },
+    {
+      "level": "NEG_QB_FLYER_WALLED",
+      "status": "NOT_RUN",
+      "reason": "rota depende de combate suposto (autopiloto de combate: G4)"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "pass": 0
+  },
+  "status": "FAIL"
+}

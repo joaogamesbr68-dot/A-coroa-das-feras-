@@ -1,0 +1,108 @@
+{
+ "id": "T06",
+ "title": "Santuário da Cerva",
+ "function": "boss",
+ "challenges": [
+  "guardian"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "cerva",
+   "type": "boss",
+   "x": 14,
+   "y": 7,
+   "params": {
+    "kind": "cerva",
+    "safe_radius": 4
+   }
+  },
+  {
+   "id": "portal_b01",
+   "type": "portal",
+   "x": 14,
+   "y": 4,
+   "params": {
+    "to": "B01",
+    "entry": "temple_portal",
+    "cells": [
+     [
+      15,
+      4
+     ]
+    ]
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "R": "pilar/rocha"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "Arena octogonal (cantos chanfrados) com quatro pilares de cobertura a meia distância — abrigo das linhas de raízes e obstáculo para a investida. Sockets de entrada fecham durante o combate (arena). Após a libertação: Insígnia (cena), portal ao bosque B01 no norte.",
+ "difficulty": 4,
+ "grid": [
+  "##############..##############",
+  "#####....................#####",
+  "####......................####",
+  "###........................###",
+  "##.....RR............RR.....##",
+  "##.....RR............RR.....##",
+  "#............................#",
+  "..............................",
+  "..............................",
+  "..............................",
+  "#............................#",
+  "##.....RR............RR.....##",
+  "##.....RR............RR.....##",
+  "###........................###",
+  "####......................####",
+  "#####....................#####",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "boss"
+ }
+}

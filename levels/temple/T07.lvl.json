@@ -1,0 +1,111 @@
+{
+ "id": "T07",
+ "title": "Sala alternativa de raízes",
+ "function": "combine",
+ "challenges": [
+  "mixed_encounter"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "moth_a",
+   "type": "enemy",
+   "x": 9,
+   "y": 5,
+   "params": {
+    "kind": "moth",
+    "flyer": true
+   }
+  },
+  {
+   "id": "moth_b",
+   "type": "enemy",
+   "x": 20,
+   "y": 11,
+   "params": {
+    "kind": "moth",
+    "flyer": true
+   }
+  },
+  {
+   "id": "guardian_a",
+   "type": "enemy",
+   "x": 14,
+   "y": 8,
+   "params": {
+    "kind": "stone_guardian"
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "T": "raízes (sólido)"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "Alternativa a T03 (mesma função 'combine'): raízes criam três faixas e abrigos contra os esporos das mariposas; o guardião de pedra ocupa o centro e exige atacar pelas costas/flancos após o golpe. Sockets trancados até limpar.",
+ "difficulty": 3,
+ "grid": [
+  "##############..##############",
+  "#............................#",
+  "#.....TT..............TT.....#",
+  "#....TTT.....T..T.....TTT....#",
+  "#.....T......TTTT......T.....#",
+  "#.............TT.............#",
+  "#............................#",
+  "..............................",
+  "......TT..............TT......",
+  "......TT..............TT......",
+  "#............................#",
+  "#.............TT.............#",
+  "#.....T......TTTT......T.....#",
+  "#....TTT.....T..T.....TTT....#",
+  "#.....TT..............TT.....#",
+  "#............................#",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "enemies"
+ }
+}

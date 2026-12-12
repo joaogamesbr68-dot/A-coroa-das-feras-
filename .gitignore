@@ -12,3 +12,7 @@ references/BRV01/downloads/
 references/BRV01/local_images/
 references/BRV01/baixadas/
 reports/qa/*.tmp
+# cópias temporárias criadas por revisores independentes (clones limpos e variantes de imagens de referência)
+reports/qa/independent/*/tmp/clean/
+reports/qa/independent/*/tmp/clean_raw/
+reports/qa/independent/*/tmp/r5/

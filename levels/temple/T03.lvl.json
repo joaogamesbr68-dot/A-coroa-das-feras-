@@ -1,0 +1,249 @@
+{
+ "id": "T03",
+ "title": "Galeria de espinhos",
+ "function": "combine",
+ "challenges": [
+  "mixed_encounter"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "boar_a",
+   "type": "enemy",
+   "x": 10,
+   "y": 6,
+   "params": {
+    "kind": "boar"
+   }
+  },
+  {
+   "id": "boar_b",
+   "type": "enemy",
+   "x": 19,
+   "y": 10,
+   "params": {
+    "kind": "boar"
+   }
+  },
+  {
+   "id": "sprout_a",
+   "type": "enemy",
+   "x": 20,
+   "y": 2,
+   "params": {
+    "kind": "sprout"
+   }
+  },
+  {
+   "id": "spike_00",
+   "type": "hazard",
+   "x": 7,
+   "y": 4,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_01",
+   "type": "hazard",
+   "x": 8,
+   "y": 4,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_02",
+   "type": "hazard",
+   "x": 21,
+   "y": 4,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_03",
+   "type": "hazard",
+   "x": 22,
+   "y": 4,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_04",
+   "type": "hazard",
+   "x": 7,
+   "y": 12,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_05",
+   "type": "hazard",
+   "x": 8,
+   "y": 12,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_06",
+   "type": "hazard",
+   "x": 21,
+   "y": 12,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_07",
+   "type": "hazard",
+   "x": 22,
+   "y": 12,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_08",
+   "type": "hazard",
+   "x": 6,
+   "y": 7,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_09",
+   "type": "hazard",
+   "x": 6,
+   "y": 8,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_10",
+   "type": "hazard",
+   "x": 6,
+   "y": 9,
+   "params": {
+    "period": 120,
+    "offset": 0
+   }
+  },
+  {
+   "id": "spike_11",
+   "type": "hazard",
+   "x": 23,
+   "y": 7,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_12",
+   "type": "hazard",
+   "x": 23,
+   "y": 8,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  },
+  {
+   "id": "spike_13",
+   "type": "hazard",
+   "x": 23,
+   "y": 9,
+   "params": {
+    "period": 120,
+    "offset": 60
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "R": "pilar/rocha"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "Galeria: nave central (linhas 5–11) entre duas paredes baixas com aberturas; as aberturas intermediárias e duas faixas da nave têm espinhos temporizados (período 2 s, fases alternadas). Dois javalis investem na nave, um broto salta no corredor norte. Eixos N–S (colunas 13–16) e externos sempre livres. Sockets trancados até limpar a sala.",
+ "difficulty": 3,
+ "grid": [
+  "##############..##############",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#..RRRR..RRRR....RRRR..RRRR..#",
+  "#............................#",
+  "#............................#",
+  "..............................",
+  "..............................",
+  "..............................",
+  "#............................#",
+  "#............................#",
+  "#..RRRR..RRRR....RRRR..RRRR..#",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "enemies"
+ }
+}

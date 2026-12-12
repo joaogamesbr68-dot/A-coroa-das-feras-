@@ -1,0 +1,32 @@
+{
+  "level": "NEG_QB_FLYER_WALLED",
+  "states": 2,
+  "elapsed_s": 0.0,
+  "model": "region-normalized/2",
+  "route": [
+    "assume_defeat_enemies",
+    "move_S",
+    "move_E",
+    "move_E",
+    "move_S",
+    "move_S",
+    "move_E",
+    "move_E",
+    "move_E",
+    "move_E"
+  ],
+  "route_len": 10,
+  "assumptions": [
+    "combate vencível (validar por replay em engine)"
+  ],
+  "route_verified": true,
+  "status": "PASS",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

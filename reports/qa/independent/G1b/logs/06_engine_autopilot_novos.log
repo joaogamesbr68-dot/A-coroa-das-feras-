@@ -1,0 +1,48 @@
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level POS_QB_PORTAL_NONE --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/POS_QB_PORTAL_NONE.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/POS_QB_PORTAL_NONE.events.json (esperado exit=0) [18:24:02]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT PASS ticks=100 area=POS_QB_PORTAL_NONE saída -> END_FIXTURE após 4 ações
+=== exit=0 esperado=0 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_PLATE_ADJ_DOOR --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_PLATE_ADJ_DOOR.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_PLATE_ADJ_DOOR.events.json (esperado exit=1) [18:24:05]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=329 area=NEG_QB_PLATE_ADJ_DOOR ação 4 'move_E' não concluiu em 240 ticks (jogador em (3, 2))
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_EXIT_ROOMCLEAR_FLAG --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_EXIT_ROOMCLEAR_FLAG.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_EXIT_ROOMCLEAR_FLAG.events.json (esperado exit=1) [18:24:11]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=216 area=NEG_QB_EXIT_ROOMCLEAR_FLAG rota terminou sem disparar saída (célula (5, 2))
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_BRIDGE_ROOMCLEAR_NONE --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_BRIDGE_ROOMCLEAR_NONE.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_BRIDGE_ROOMCLEAR_NONE.events.json (esperado exit=1) [18:24:15]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=285 area=NEG_QB_BRIDGE_ROOMCLEAR_NONE ação 2 'move_E' não concluiu em 240 ticks (jogador em (3, 2))
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_PORTAL_FLAG_NOLATCH --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_PORTAL_FLAG_NOLATCH.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_PORTAL_FLAG_NOLATCH.events.json (esperado exit=1) [18:24:20]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=244 area=NEG_QB_PORTAL_FLAG_NOLATCH rota terminou sem disparar saída (célula (5, 3))
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_FLYER_WALLED --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_FLYER_WALLED.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_FLYER_WALLED.events.json (esperado exit=1) [18:24:25]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=1 area=NEG_QB_FLYER_WALLED combate suposto: autopiloto de combate ainda não implementado
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level POS_QB_KEY_DOOR --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/POS_QB_KEY_DOOR.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/POS_QB_KEY_DOOR.events.json (esperado exit=0) [18:24:26]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT PASS ticks=210 area=POS_QB_KEY_DOOR saída -> END_FIXTURE após 9 ações
+=== exit=0 esperado=0 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QB_KEY_2CELL_DOOR --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_KEY_2CELL_DOOR.manual.route.json --events /home/user/acf/reports/qa/independent/G1b/tmp/routes/NEG_QB_KEY_2CELL_DOOR.events.json (esperado exit=1) [18:24:31]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT PASS ticks=143 area=NEG_QB_KEY_2CELL_DOOR saída -> END_FIXTURE após 6 ações
+=== exit=0 esperado=1 -> DIVERGENTE
+

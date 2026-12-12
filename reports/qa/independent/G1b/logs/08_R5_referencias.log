@@ -1,0 +1,60 @@
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rgba (esperado exit=1) [18:27:11]
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rgba: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rgba/a.png: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+=== exit=1 esperado=1 -> OK
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_jpeg (esperado exit=1) [18:27:11]
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_jpeg: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_jpeg/a.jpg: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+=== exit=1 esperado=1 -> OK
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_gray (esperado exit=1) [18:27:12]
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_gray: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_gray/a.png: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+=== exit=1 esperado=1 -> OK
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_bright (esperado exit=1) [18:27:13]
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_bright: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_bright/a.png: perceptualmente igual a references/CA/CA01.png (dHash dist 6) — referência proibida em runtime
+=== exit=1 esperado=1 -> OK
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_flipv (esperado exit=1) [18:27:14]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_flipv: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+## recortes/rotação/atlas sem sidecar: fora da cobertura declarada (risco aceito G5)
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop90 (esperado exit=1) [18:27:15]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop90: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop75 (esperado exit=1) [18:27:15]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop75: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop50 (esperado exit=1) [18:27:16]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop50: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rot90 (esperado exit=1) [18:27:17]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rot90: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ .venv/bin/python tools/asset_forge.py verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_atlas_nosidecar (esperado exit=1) [18:27:18]
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_atlas_nosidecar: 1 imagens, 0 problemas
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ .venv/bin/python tools/asset_forge.py atlas /home/user/acf/reports/qa/independent/G1b/tmp/r5/atlas_src/m.json --out /home/user/acf/reports/qa/independent/G1b/tmp/r5/atlas_out (esperado exit=1) [18:27:18]
+FAIL: quadro f0 (/home/user/acf/reports/qa/independent/G1b/tmp/r5/atlas_src/half.png) é perceptualmente references/CA/CA01.png (dist 0)
+=== exit=1 esperado=1 -> OK
+
+ls: cannot access '/home/user/acf/reports/qa/independent/G1b/tmp/r5/atlas_out': No such file or directory
+## asset_sync verify com CA02 re-encodada RGBA em game/assets (cópia limpa)
+=== $ .venv/bin/python tools/asset_sync.py verify (esperado exit=1) [18:27:19]
+FAIL verify: 18 arquivos, 1 problemas
+  - referência em runtime (perceptual, dist 0 de references/CA/CA02.png): game/assets/x.png
+=== exit=1 esperado=1 -> OK
+
+=== $ .venv/bin/python tools/asset_sync.py verify (esperado exit=0) [18:27:20]
+PASS verify: 18 arquivos, 0 problemas
+=== exit=0 esperado=0 -> OK
+

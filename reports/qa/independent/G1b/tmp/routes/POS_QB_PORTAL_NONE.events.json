@@ -1,0 +1,14 @@
+[
+ {
+  "area": "POS_QB_PORTAL_NONE",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "transition",
+  "from": "POS_QB_PORTAL_NONE",
+  "tick": 99,
+  "to": "END_FIXTURE"
+ }
+]

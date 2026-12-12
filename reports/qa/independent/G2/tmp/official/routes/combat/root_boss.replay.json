@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "scenario": "root_boss",
+  "start": {
+    "level": "LAB01",
+    "entry": "spawn_boss",
+    "seed": 1,
+    "flags": [
+      "insignia"
+    ]
+  },
+  "frames": [
+    [
+      0,
+      100,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      0,
+      8
+    ],
+    [
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      60,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expect": {
+    "area": "LAB01"
+  }
+}

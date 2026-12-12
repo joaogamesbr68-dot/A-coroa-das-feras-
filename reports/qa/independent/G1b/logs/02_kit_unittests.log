@@ -1,0 +1,65 @@
+=== $ .venv/bin/python tools/kit.py validate (esperado exit=0) [18:20:37]
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 18 JSON contracts validated
+=== exit=0 esperado=0 -> OK
+
+=== $ .venv/bin/python tools/kit.py challenges lint (esperado exit=0) [18:20:38]
+PASS: 8 challenges, no missing prerequisites or cycles
+=== exit=0 esperado=0 -> OK
+
+=== $ .venv/bin/python tools/kit.py task check (esperado exit=0) [18:20:38]
+PASS: 0 active tasks, no path collisions
+=== exit=0 esperado=0 -> OK
+
+=== $ timeout 600 .venv/bin/python -m unittest discover -s tests/tools -v (esperado exit=0) [18:20:38]
+test_bad_schema (test_bootstrap.Bootstrap.test_bad_schema) ... ok
+test_challenges (test_bootstrap.Bootstrap.test_challenges) ... PASS: 8 challenges, no missing prerequisites or cycles
+ok
+test_seed_concepts_distinct (test_bootstrap.Bootstrap.test_seed_concepts_distinct) ... ok
+test_structure (test_bootstrap.Bootstrap.test_structure) ... PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 18 JSON contracts validated
+ok
+test_task_overlap (test_bootstrap.Bootstrap.test_task_overlap) ... ok
+test_reject_reference (test_g1_tools.AssetForge.test_reject_reference) ... ok
+test_render_deterministic (test_g1_tools.AssetForge.test_render_deterministic) ... ok
+test_bad_blueprint_detected (test_g1_tools.DungeonForge.test_bad_blueprint_detected) ... ok
+test_constraints_200 (test_g1_tools.DungeonForge.test_constraints_200) ... ok
+test_non_reciprocal_detected (test_g1_tools.DungeonForge.test_non_reciprocal_detected) ... ok
+test_prng_reference_values (test_g1_tools.DungeonForge.test_prng_reference_values) ... ok
+test_same_seed_same_output (test_g1_tools.DungeonForge.test_same_seed_same_output) ... ok
+test_budget_inconclusive (test_g1_tools.LevelLab.test_budget_inconclusive) ... ok
+test_fix01_pass (test_g1_tools.LevelLab.test_fix01_pass) ... ok
+test_help_and_usage (test_g1_tools.LevelLab.test_help_and_usage) ... ok
+test_negatives_fail (test_g1_tools.LevelLab.test_negatives_fail) ... ok
+test_preview_png (test_g1_tools.LevelLab.test_preview_png) ... ok
+test_replay_route (test_g1_tools.LevelLab.test_replay_route) ... ok
+test_reset_makes_block_safe (test_g1_tools.LevelLab.test_reset_makes_block_safe) ... ok
+test_negatives (test_g1_tools.WorldValidator.test_negatives) ... ok
+test_real_graph (test_g1_tools.WorldValidator.test_real_graph) ... ok
+test_dungeon_count_zero (test_g1b_regressions.EmptyAndMalformed.test_dungeon_count_zero) ... ok
+test_dungeon_output_is_explicit_about_scope (test_g1b_regressions.EmptyAndMalformed.test_dungeon_output_is_explicit_about_scope) ... ok
+test_level_missing_fields_is_fail_not_usage (test_g1b_regressions.EmptyAndMalformed.test_level_missing_fields_is_fail_not_usage) ... ok
+test_replay_all_empty_is_not_pass (test_g1b_regressions.EmptyAndMalformed.test_replay_all_empty_is_not_pass) ... ok
+test_svg_malformed_and_empty_render (test_g1b_regressions.EmptyAndMalformed.test_svg_malformed_and_empty_render) ... ok
+test_verify_missing_and_empty_dir (test_g1b_regressions.EmptyAndMalformed.test_verify_missing_and_empty_dir) ... ok
+test_world_malformed (test_g1b_regressions.EmptyAndMalformed.test_world_malformed) ... ok
+test_distinct_images_do_not_match (test_g1b_regressions.ReferenceGuard.test_distinct_images_do_not_match) ... ok
+test_variants_match (test_g1b_regressions.ReferenceGuard.test_variants_match) ... ok
+test_verify_and_atlas_reject (test_g1b_regressions.ReferenceGuard.test_verify_and_atlas_reject) ... ok
+test_B1_exit_requires (test_g1b_regressions.SolverSemantics.test_B1_exit_requires) ... ok
+test_B2_door_cells (test_g1b_regressions.SolverSemantics.test_B2_door_cells) ... ok
+test_B3_plate_without_latch (test_g1b_regressions.SolverSemantics.test_B3_plate_without_latch) ... ok
+test_R1_combat_guard_and_stdout (test_g1b_regressions.SolverSemantics.test_R1_combat_guard_and_stdout) ... ok
+test_R3_scale_bounded_and_honest (test_g1b_regressions.SolverSemantics.test_R3_scale_bounded_and_honest) ... ok
+test_flag_typo (test_g1b_regressions.SolverSemantics.test_flag_typo) ... ok
+test_old_regressions_unchanged (test_g1b_regressions.SolverSemantics.test_old_regressions_unchanged) ... ok
+test_route_is_verified_in_concrete_model (test_g1b_regressions.SolverSemantics.test_route_is_verified_in_concrete_model) ... ok
+test_orphan_and_reencoded_reference (test_g1b_regressions.SyncOrphans.test_orphan_and_reencoded_reference) ... ok
+test_insignia_only_at_liberation (test_g1b_regressions.WorldRules.test_insignia_only_at_liberation) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 19.642s
+
+OK
+=== exit=0 esperado=0 -> OK
+

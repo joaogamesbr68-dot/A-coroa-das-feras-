@@ -1,0 +1,16 @@
+{
+  "level": "NEG_QB_BLOCK_WATER",
+  "states": 9,
+  "elapsed_s": 0.0,
+  "model": "region-normalized/2",
+  "status": "FAIL",
+  "reason": "objetivo inalcançável a partir do spawn",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

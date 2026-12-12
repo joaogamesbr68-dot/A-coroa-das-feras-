@@ -1,0 +1,39 @@
+=== $ .venv/bin/python tools/asset_sync.py verify (esperado exit=0) [18:23:47]
+PASS verify: 18 arquivos, 0 problemas
+=== exit=0 esperado=0 -> OK
+
+=== $ .venv/bin/python tools/asset_sync.py sync (esperado exit=0) [18:23:47]
+PASS sync: 18 arquivos, 0 alterados
+=== exit=0 esperado=0 -> OK
+
+=== $ .venv/bin/python tools/asset_sync.py sync (esperado exit=0) [18:23:48]
+PASS sync: 18 arquivos, 0 alterados
+=== exit=0 esperado=0 -> OK
+
+=== $ .venv/bin/python tools/asset_sync.py verify (esperado exit=0) [18:23:48]
+PASS verify: 18 arquivos, 0 problemas
+=== exit=0 esperado=0 -> OK
+
+## copia as fixtures QA para game/levels/fixtures (somente na cópia) -> verify deve acusar órfãos (R13)
+=== $ .venv/bin/python tools/asset_sync.py verify (esperado exit=1) [18:23:48]
+FAIL verify: 18 arquivos, 18 problemas
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_BLOCK_WATER.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_BRIDGE_LEVER_FAR.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_BRIDGE_ROOMCLEAR_NONE.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_EXIT_ROOMCLEAR_FLAG.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_FLYER_WALLED.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_KEY_2CELL_DOOR.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_PLATE_ADJ_DOOR.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_PORTAL_FLAG_NOLATCH.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_ROOT_GATE.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/NEG_QB_SOCKET_SINGLE.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/POS_QB_KEY_DOOR.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/POS_QB_PORTAL_NONE.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R57_EXIT_REQ.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R57b_EXIT_REQ_POCKET.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R58_PLATE_NOLATCH.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R59_DOOR_CELLS_V.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R60_ENEMY_WALLED.lvl.json
+  - órfão sem fonte (remova ou crie a fonte): game/levels/fixtures/QB_R60b_ENEMY_WATER.lvl.json
+=== exit=1 esperado=1 -> OK
+

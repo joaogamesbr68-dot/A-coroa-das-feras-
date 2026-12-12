@@ -1,0 +1,53 @@
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_PLATE_ADJ_DOOR.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_PLATE_ADJ_DOOR.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_PLATE_ADJ_DOOR states=4 route_len=6
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_EXIT_ROOMCLEAR_FLAG.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_EXIT_ROOMCLEAR_FLAG.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_EXIT_ROOMCLEAR_FLAG states=2 route_len=5
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_BRIDGE_ROOMCLEAR_NONE.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_BRIDGE_ROOMCLEAR_NONE.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_BRIDGE_ROOMCLEAR_NONE states=1 route_len=4
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_FLYER_WALLED.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_FLYER_WALLED.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_FLYER_WALLED states=2 route_len=10
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_PORTAL_FLAG_NOLATCH.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_PORTAL_FLAG_NOLATCH.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_PORTAL_FLAG_NOLATCH states=3 route_len=7
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_SOCKET_SINGLE.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_SOCKET_SINGLE.json (esperado exit=1) [18:23:26]
+PASS NEG_QB_SOCKET_SINGLE states=- route_len=-
+=== exit=0 esperado=1 -> DIVERGENTE
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_KEY_2CELL_DOOR.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_KEY_2CELL_DOOR.json (esperado exit=1) [18:23:27]
+FAIL NEG_QB_KEY_2CELL_DOOR states=1 route_len=- objetivo inalcançável a partir do spawn
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_BLOCK_WATER.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_BLOCK_WATER.json (esperado exit=1) [18:23:27]
+FAIL NEG_QB_BLOCK_WATER states=9 route_len=- objetivo inalcançável a partir do spawn
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_BRIDGE_LEVER_FAR.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_BRIDGE_LEVER_FAR.json (esperado exit=1) [18:23:27]
+FAIL NEG_QB_BRIDGE_LEVER_FAR states=1 route_len=- objetivo inalcançável a partir do spawn
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_ROOT_GATE.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_NEG_QB_ROOT_GATE.json (esperado exit=1) [18:23:27]
+FAIL NEG_QB_ROOT_GATE states=1 route_len=- objetivo inalcançável a partir do spawn
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/POS_QB_PORTAL_NONE.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_POS_QB_PORTAL_NONE.json (esperado exit=0) [18:23:27]
+PASS POS_QB_PORTAL_NONE states=1 route_len=5
+=== exit=0 esperado=0 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/POS_QB_KEY_DOOR.lvl.json --budget 30 --out /home/user/acf/reports/qa/independent/G1b/tmp/solve_POS_QB_KEY_DOOR.json (esperado exit=0) [18:23:27]
+PASS POS_QB_KEY_DOOR states=3 route_len=10
+=== exit=0 esperado=0 -> OK
+
+=== $ timeout 120 .venv/bin/python tools/level_lab.py solve /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_ROOT_GATE.lvl.json --budget 30 --assume-items insignia (esperado exit=0) [18:23:27]
+PASS NEG_QB_ROOT_GATE states=2 route_len=5
+=== exit=0 esperado=0 -> OK
+

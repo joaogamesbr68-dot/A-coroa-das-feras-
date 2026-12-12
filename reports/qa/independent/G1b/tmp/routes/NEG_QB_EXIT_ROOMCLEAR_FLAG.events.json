@@ -1,0 +1,19 @@
+[
+ {
+  "area": "NEG_QB_EXIT_ROOMCLEAR_FLAG",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "lever",
+  "id": "lever",
+  "tick": 55
+ },
+ {
+  "ev": "interact",
+  "id": "lever",
+  "tick": 55,
+  "type": "lever"
+ }
+]

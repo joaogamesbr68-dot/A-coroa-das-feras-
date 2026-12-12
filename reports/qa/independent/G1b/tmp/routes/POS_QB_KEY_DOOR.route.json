@@ -1,0 +1,1 @@
+{"level": "POS_QB_KEY_DOOR", "route": ["move_E", "move_N", "move_S", "move_E", "interact_E:door", "move_S", "move_E", "move_E", "move_E", "move_E"]}

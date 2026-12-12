@@ -1,0 +1,27 @@
+{
+  "level": "NEG_QB_PORTAL_FLAG_NOLATCH",
+  "states": 3,
+  "elapsed_s": 0.0,
+  "model": "region-normalized/2",
+  "route": [
+    "move_E",
+    "move_E",
+    "move_N",
+    "move_S",
+    "move_S",
+    "move_E",
+    "move_E"
+  ],
+  "route_len": 7,
+  "assumptions": [],
+  "route_verified": true,
+  "status": "PASS",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

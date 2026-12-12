@@ -1,0 +1,33 @@
+=== $ timeout 1200 .venv/bin/python tools/route_engine.py examples/FIX01.lvl.json tests/fixtures/levels/POS_EXIT_REQUIRES.lvl.json tests/fixtures/levels/POS_PLATE_BLOCK.lvl.json tests/fixtures/levels/POS_BLOCK_RESET.lvl.json tests/fixtures/levels/POS_POCKET_2BLOCKS.lvl.json --out /home/user/acf/reports/qa/independent/G1b/tmp/engine_routes_qa.json --keep reports/qa_g1b_engine_routes (esperado exit=0) [18:24:51]
+PASS FIX01: AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0
+PASS POS_EXIT_REQUIRES: AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0
+PASS POS_PLATE_BLOCK: AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações | REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0
+PASS POS_BLOCK_RESET: AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações | REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0
+PASS POS_POCKET_2BLOCKS: AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações | REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0
+PASS route_engine 5/5 -> /home/user/acf/reports/qa/independent/G1b/tmp/engine_routes_qa.json
+=== exit=0 esperado=0 -> OK
+
+## contraprova (rotas do solver antigo) 
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QA_PLATE_NOLATCH --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/clean/reports/level_validation/engine_routes/NEG_QA_PLATE_NOLATCH.oldsolver.route.json (esperado exit=1) [18:26:11]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=351 area=NEG_QA_PLATE_NOLATCH ação 5 'move_S' não concluiu em 240 ticks (jogador em (5, 2))
+=== exit=1 esperado=1 -> OK
+
+=== $ timeout 180 godot --headless --path game --audio-driver Dummy -- --level NEG_QA_DOOR_CELLS --autopilot --route /home/user/acf/reports/qa/independent/G1b/tmp/clean/reports/level_validation/engine_routes/NEG_QA_DOOR_CELLS.oldsolver.route.json (esperado exit=1) [18:26:17]
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+AUTOPILOT FAIL ticks=329 area=NEG_QA_DOOR_CELLS ação 4 'move_S' não concluiu em 240 ticks (jogador em (4, 2))
+=== exit=1 esperado=1 -> OK
+
+## route_engine sobre fixture com combate e sobre as novas fixtures QA (falsos PASS do solver)
+=== $ timeout 1200 .venv/bin/python tools/route_engine.py tests/fixtures/levels/POS_ENEMY_REACHABLE.lvl.json /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_PLATE_ADJ_DOOR.lvl.json /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_EXIT_ROOMCLEAR_FLAG.lvl.json /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_PORTAL_FLAG_NOLATCH.lvl.json /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_BRIDGE_ROOMCLEAR_NONE.lvl.json /home/user/acf/reports/qa/independent/G1b/fixtures/NEG_QB_FLYER_WALLED.lvl.json --out /home/user/acf/reports/qa/independent/G1b/tmp/engine_routes_qa_neg.json --keep reports/qa_g1b_engine_routes (esperado exit=1) [18:26:23]
+NOT_RUN POS_ENEMY_REACHABLE:  |  rota depende de combate suposto (autopiloto de combate: G4)
+FAIL NEG_QB_PLATE_ADJ_DOOR: AUTOPILOT FAIL ticks=329 area=NEG_QB_PLATE_ADJ_DOOR ação 4 'move_E' não concluiu em 240 ticks (jogador em (3, 2)) |  rota do solver não reproduz no engine
+FAIL NEG_QB_EXIT_ROOMCLEAR_FLAG: AUTOPILOT FAIL ticks=216 area=NEG_QB_EXIT_ROOMCLEAR_FLAG rota terminou sem disparar saída (célula (5, 2)) |  rota do solver não reproduz no engine
+FAIL NEG_QB_PORTAL_FLAG_NOLATCH: AUTOPILOT FAIL ticks=244 area=NEG_QB_PORTAL_FLAG_NOLATCH rota terminou sem disparar saída (célula (5, 3)) |  rota do solver não reproduz no engine
+FAIL NEG_QB_BRIDGE_ROOMCLEAR_NONE: AUTOPILOT FAIL ticks=285 area=NEG_QB_BRIDGE_ROOMCLEAR_NONE ação 2 'move_E' não concluiu em 240 ticks (jogador em (3, 2)) |  rota do solver não reproduz no engine
+NOT_RUN NEG_QB_FLYER_WALLED:  |  rota depende de combate suposto (autopiloto de combate: G4)
+FAIL route_engine 0/6 -> /home/user/acf/reports/qa/independent/G1b/tmp/engine_routes_qa_neg.json
+=== exit=1 esperado=1 -> OK
+

@@ -728,43 +728,61 @@ def _run_concrete(m: Model, st, route):
     return st
 
 
+def _worse(a: str, b: str) -> str:
+    rank = {"PASS": 0, "INCONCLUSIVE": 1, "FAIL": 2}
+    return a if rank.get(a, 2) >= rank.get(b, 2) else b
+
+
 def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=(), max_states: int = 1_000_000) -> dict:
-    """Resolve nível; com sockets, testa todos os pares entrada->saída e retorno."""
+    """Resolve nível. Com sockets (salas do templo), testa:
+    - todo par socket A -> socket B (exige room_clear se a sala tem clear != none) e o retorno B -> A;
+    - se houver saída/portal: cada socket -> saída (portal exige room_clear);
+    - se houver `goal` (sala opcional sem saída própria): de cada socket, cumprir as flags e voltar ao socket."""
     sockets = lv.data.get("sockets")
     if not sockets:
         return solve(lv, budget, assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
     results = []
     status = "PASS"
     assumptions: set = set()
-    per = max(1.0, budget / max(1, len(sockets) ** 2))
+    need = lv.data.get("clear", {}).get("type", "none") != "none"
+    goal = lv.data.get("goal")
+    has_exit = bool(_exit_goals(lv))
+    n = len(sockets)
+    n_solves = n * (n - 1) * 2 + (n if goal else 0) + (n if has_exit else 0)
+    per = max(1.0, budget / max(1, n_solves))
+    kw = dict(assume_items=assume_items, max_states=max_states)
     for a, ca in sockets.items():
         for b, cb in sockets.items():
             if a == b:
                 continue
-            need = lv.data.get("clear", {}).get("type", "none") != "none"
-            r = solve(lv, per, start=tuple(ca), goal_cells={tuple(cb)}, need_clear=need,
-                      assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
-            back = solve(lv, per, start=tuple(cb), goal_cells={tuple(ca)}, assume_items=assume_items,
-                         assume_flags=tuple(assume_flags) + ("room_clear",), check_dead=False, max_states=max_states)
+            r = solve(lv, per, start=tuple(ca), goal_cells={tuple(cb)}, need_clear=need, assume_flags=assume_flags, **kw)
+            back = solve(lv, per, start=tuple(cb), goal_cells={tuple(ca)},
+                         assume_flags=tuple(assume_flags) + ("room_clear",), check_dead=False, **kw)
             assumptions |= set(r.get("assumptions", []))
             item = {"entry": a, "exit": b, "status": r["status"], "return": back["status"], "route_len": r.get("route_len")}
             if r["status"] != "PASS":
                 item["reason"] = r.get("reason")
             results.append(item)
-            for s in (r["status"], back["status"]):
-                if s == "INCONCLUSIVE" and status == "PASS":
-                    status = "INCONCLUSIVE"
-                elif s == "FAIL":
-                    status = "FAIL"
-    goal = lv.data.get("goal")  # salas sem saída extra (ex.: segredo) exigem flag e retorno
+            status = _worse(_worse(status, r["status"]), back["status"])
+    if has_exit:
+        for a, ca in sockets.items():
+            r = solve(lv, per, start=tuple(ca), need_clear=need, assume_flags=assume_flags, **kw)
+            assumptions |= set(r.get("assumptions", []))
+            item = {"entry": a, "exit": "EXIT", "status": r["status"], "route_len": r.get("route_len")}
+            if r["status"] != "PASS":
+                item["reason"] = r.get("reason")
+            results.append(item)
+            status = _worse(status, r["status"])
     if goal:
-        sk = next(iter(sockets.values()))
-        r = solve(lv, budget / 2, start=tuple(sk), goal_cells={tuple(sk)}, goal_flags=tuple(goal.get("flags", [])),
-                  assume_items=assume_items, assume_flags=assume_flags, max_states=max_states)
-        assumptions |= set(r.get("assumptions", []))
-        results.append({"entry": "any", "exit": "goal+return", "status": r["status"], "reason": r.get("reason")})
-        if r["status"] != "PASS":
-            status = r["status"] if status in ("PASS", "INCONCLUSIVE") and r["status"] == "FAIL" else (r["status"] if status == "PASS" else status)
+        for a, ca in sockets.items():
+            r = solve(lv, per, start=tuple(ca), goal_cells={tuple(ca)}, goal_flags=tuple(goal.get("flags", [])),
+                      assume_flags=assume_flags, **kw)
+            assumptions |= set(r.get("assumptions", []))
+            item = {"entry": a, "exit": "goal+return", "status": r["status"], "route_len": r.get("route_len")}
+            if r["status"] != "PASS":
+                item["reason"] = r.get("reason")
+            results.append(item)
+            status = _worse(status, r["status"])
     return {"level": lv.id, "status": status, "pairs": results, "assumptions": sorted(assumptions)}
 
 

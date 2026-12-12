@@ -1,0 +1,25 @@
+{
+  "level": "NEG_QB_EXIT_ROOMCLEAR_FLAG",
+  "states": 2,
+  "elapsed_s": 0.0,
+  "model": "region-normalized/2",
+  "route": [
+    "move_E",
+    "move_E",
+    "interact_N:lever",
+    "move_E",
+    "move_E"
+  ],
+  "route_len": 5,
+  "assumptions": [],
+  "route_verified": true,
+  "status": "PASS",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

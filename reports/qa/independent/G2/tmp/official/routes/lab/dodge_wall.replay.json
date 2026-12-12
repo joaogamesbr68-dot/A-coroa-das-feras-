@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "scenario": "dodge_wall",
+  "start": {
+    "level": "LAB01",
+    "entry": "spawn",
+    "seed": 1,
+    "flags": []
+  },
+  "frames": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      -100,
+      2
+    ],
+    [
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      60,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expect": {
+    "area": "LAB01"
+  }
+}
