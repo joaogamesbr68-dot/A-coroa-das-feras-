@@ -1,0 +1,61 @@
+{
+ "task_id": "REV-G3",
+ "objective": "Revisão fria de design do G3 em sessão separada, sem autoria: grafo do mundo, 8 templates do templo, ordem por seed e curva, catálogo de desafios e de inimigos. Julgar clareza, uma ideia por sala, ensino pelo design, ritmo, justiça dos encontros, coerência com GDD/brief e escopo VS01.",
+ "project_id": "ACF",
+ "assigned_to": "validador-de-fases (revisão fria de design, sessão separada; skills level-composition-pacing, core-loop-design)",
+ "inputs": {
+  "commit": "a9bd300",
+  "world": "data/world_graph.json",
+  "blueprint": "data/dungeon_blueprint.json",
+  "templates": "levels/temple/T01–T08.lvl.json",
+  "challenges": "data/challenges/",
+  "enemies": "data/enemies/ + data/encounter_rules.json",
+  "plan": "docs/level_plan.md",
+  "sheets": "reports/level_validation/temple/temple_templates{,_flip}.png",
+  "evidence": [
+   "reports/level_validation/temple/solve/temple_solve.log",
+   "reports/level_validation/dungeon_200_rooms.log",
+   "reports/level_validation/enemy_catalog_lint.json",
+   "reports/level_validation/challenges_check.json"
+  ],
+  "brief": [
+   "docs/project_brief.json",
+   "docs/GDD.md",
+   "docs/production_plan.md",
+   "docs/decisions.md"
+  ]
+ },
+ "constraints": {
+  "editable_paths": [
+   "reports/level_validation/G3_revisao_fria"
+  ],
+  "forbidden_paths": [
+   "tools",
+   "game",
+   "levels",
+   "data",
+   "docs",
+   "tests",
+   "art",
+   "examples",
+   "schemas"
+  ],
+  "max_iterations": 1
+ },
+ "acceptance": [
+  "cada template avaliado (função, ideia única, leitura, risco) com evidência aberta",
+  "ordem por seed e curva de intensidade avaliadas com os números do dungeon_forge",
+  "catálogo de inimigos avaliado quanto a justiça e papéis distintos",
+  "achados classificados (bloqueante G3 / recomendação G4 / nota)",
+  "veredito PASS/FAIL do G3 justificado"
+ ],
+ "outputs": [
+  "reports/level_validation/G3_revisao_fria/review.md"
+ ],
+ "depends_on": [],
+ "status": "in_progress",
+ "evidence": [],
+ "decision_refs": [
+  "docs/decisions.md"
+ ]
+}

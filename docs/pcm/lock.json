@@ -15,8 +15,8 @@
     "game"
   ],
   "claimed_at": "2026-12-12T22:20:56Z",
-  "heartbeat_at": "2026-12-12T22:30:34Z",
-  "expires_at": "2026-12-13T06:30:34Z",
+  "heartbeat_at": "2026-12-12T22:30:53Z",
+  "expires_at": "2026-12-13T06:30:53Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -95,9 +95,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "G3: level_plan (mundo, templates medidos, ordem por seed e curva de intensidade, inimigos, ritmo), decisões e TOOLS_SPEC"
+    },
+    {
+      "at": "2026-12-12T22:30:53Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "G3: contrato REV-G3 (revisão fria de design independente)"
     }
   ],
-  "last_checkpoint": "G3: level_plan (mundo, templates medidos, ordem por seed e curva de intensidade, inimigos, ritmo), decisões e TOOLS_SPEC",
+  "last_checkpoint": "G3: contrato REV-G3 (revisão fria de design independente)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
