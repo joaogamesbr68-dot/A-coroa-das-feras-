@@ -1,0 +1,30 @@
+[
+ {
+  "area": "POS_QC_EXIT_ROOMCLEAR_FLAG",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "lever",
+  "id": "lever",
+  "tick": 55
+ },
+ {
+  "ev": "interact",
+  "id": "lever",
+  "tick": 55,
+  "type": "lever"
+ },
+ {
+  "area": "POS_QC_EXIT_ROOMCLEAR_FLAG",
+  "ev": "room_clear",
+  "tick": 55
+ },
+ {
+  "ev": "transition",
+  "from": "POS_QC_EXIT_ROOMCLEAR_FLAG",
+  "tick": 122,
+  "to": "END_FIXTURE"
+ }
+]

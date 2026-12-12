@@ -1,0 +1,81 @@
+{
+  "id": "POS_QC_PLATE_ADJ_DOOR",
+  "title": "G1c D1: placa sem trava encostada na porta; a porta não fecha sobre o herói",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 8,
+    "h": 5
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      512,
+      320
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 2,
+      "params": {}
+    },
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 4,
+      "y": 2,
+      "params": {
+        "sets": "p",
+        "by": "any",
+        "latch": false
+      }
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 5,
+      "y": 2,
+      "params": {
+        "requires": "p"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 6,
+      "y": 2,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D1: placa sem trava encostada na porta; a porta não fecha sobre o herói",
+  "difficulty": 1,
+  "grid": [
+    "########",
+    "#....#.#",
+    "#......#",
+    "#....#.#",
+    "########"
+  ]
+}

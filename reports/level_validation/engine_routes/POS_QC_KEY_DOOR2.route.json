@@ -1,0 +1,1 @@
+{"level": "tests/fixtures/levels/POS_QC_KEY_DOOR2.lvl.json", "route": ["move_S", "move_E", "move_S", "move_N", "move_N", "move_E", "move_E", "interact_E:door", "move_S", "move_E", "move_E", "move_E", "move_E"]}

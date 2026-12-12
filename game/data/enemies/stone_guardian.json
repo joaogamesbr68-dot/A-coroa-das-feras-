@@ -1,0 +1,72 @@
+{
+  "id": "stone_guardian",
+  "name": "Guardião de pedra",
+  "tier": "elite",
+  "role": "tanque blindado: ensina a atacar pelo flanco ou depois do golpe",
+  "movement": "ground",
+  "hp": 6,
+  "collider_px": [
+    56,
+    48
+  ],
+  "contact_damage": 0,
+  "knock_resist": 0.9,
+  "speeds_px_s": {
+    "patrol": 40,
+    "chase": 60
+  },
+  "perception": {
+    "aggro_tiles": 5,
+    "leash_tiles": 8,
+    "requires_los": true
+  },
+  "aggression_cost": 2,
+  "fsm": [
+    "guard",
+    "alert",
+    "approach",
+    "telegraph",
+    "attack",
+    "vulnerable",
+    "recover"
+  ],
+  "attacks": [
+    {
+      "id": "slam",
+      "shape": "circle",
+      "telegraph_frames": 45,
+      "active_frames": 8,
+      "recover_frames": 20,
+      "cooldown_frames": 120,
+      "damage": 1,
+      "radius_px": 96,
+      "vulnerable_frames": 50,
+      "avoid": [
+        "retreat",
+        "dodge_through"
+      ]
+    }
+  ],
+  "armor": {
+    "front_arc_deg": 120,
+    "deflect_damage": 0,
+    "deflect_push_px": 24,
+    "open_during": [
+      "vulnerable"
+    ]
+  },
+  "rootable": false,
+  "defeat": "dissipa",
+  "cues": {
+    "silhouette": "bloco alto com escudo frontal",
+    "telegraph_visual": "ergue os braços; anel de rachaduras no chão (raio 1,5 tile)",
+    "telegraph_audio": "rangido de pedra"
+  },
+  "used_in": [
+    "T07"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Frente blindada (120°): golpe frontal ricocheteia sem dano. Após o slam fica 50 q vulnerável por todos os lados."
+  ]
+}

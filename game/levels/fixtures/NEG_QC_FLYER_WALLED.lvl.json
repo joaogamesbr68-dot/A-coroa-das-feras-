@@ -1,0 +1,85 @@
+{
+  "id": "NEG_QC_FLYER_WALLED",
+  "title": "G1c D5: mariposa voadora em câmara murada; combate não pode ser suposto",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 11,
+    "h": 7
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      704,
+      448
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 1,
+      "params": {}
+    },
+    {
+      "id": "moth",
+      "type": "enemy",
+      "x": 8,
+      "y": 1,
+      "params": {
+        "kind": "moth",
+        "flyer": true
+      }
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 3,
+      "y": 4,
+      "params": {
+        "requires": "room_clear"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 7,
+      "y": 5,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D5: mariposa voadora em câmara murada; combate não pode ser suposto",
+  "difficulty": 1,
+  "grid": [
+    "###########",
+    "#.....#...#",
+    "#.....#.~.#",
+    "#.....#...#",
+    "###.#######",
+    "###.....###",
+    "###########"
+  ],
+  "clear": {
+    "type": "enemies"
+  }
+}

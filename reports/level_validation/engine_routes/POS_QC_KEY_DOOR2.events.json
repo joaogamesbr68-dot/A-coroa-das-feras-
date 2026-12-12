@@ -1,0 +1,31 @@
+[
+ {
+  "area": "POS_QC_KEY_DOOR2",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "key",
+  "id": "key",
+  "tick": 54
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 164,
+  "type": "door"
+ },
+ {
+  "ev": "interact",
+  "id": "door",
+  "tick": 164,
+  "type": "door"
+ },
+ {
+  "ev": "transition",
+  "from": "POS_QC_KEY_DOOR2",
+  "tick": 275,
+  "to": "END_FIXTURE"
+ }
+]

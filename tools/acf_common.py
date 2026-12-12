@@ -115,8 +115,9 @@ class Level:
 
 # ------------------------------------------------------------------ guarda perceptual de referências
 # Detecta concept art / referência em runtime mesmo re-encodada, convertida (RGB->RGBA), redimensionada
-# ou espelhada: dHash 16x16 (256 bits) sobre luminância composta em fundo neutro. Recortes parciais
-# dentro de imagens maiores NÃO são cobertos aqui (atlas: cada quadro é checado; arte: auditoria G5).
+# em qualquer das 8 simetrias, recortada (90/75/50%) ou colada numa janela de 1/2 ou 1/3 do candidato:
+# dHash 16x16 (256 bits) sobre luminância composta em fundo neutro (G1c). Limite conhecido: recortes menores que
+# 50% da referência, colagem em janela fora da grade 1/2–1/3 e alterações de cor/estilo (auditoria humana G5).
 REF_IMAGE_DIRS = ("references/CA", "references/BRV01")
 DHASH_MAX_DIST = 40  # de 256 bits; re-encode/resize ficam < 10, imagens distintas > 90 (ver testes)
 
@@ -145,13 +146,63 @@ def hamming(a: int, b: int) -> int:
 
 _REF_CACHE: list | None = None
 
+# G1c (D8/D9): a guarda cobre as 8 simetrias do quadrado (espelhos H/V, rotações 90/180/270 e transposições),
+# recortes da referência (centro 90% e 75%; janelas de 50% numa grade 3x3) e, no candidato, janelas de 1/2 e
+# 1/3 (referência colada dentro de atlas sem sidecar). Janelas quase uniformes (desvio de luminância < MIN_STD)
+# não entram: dois planos chapados teriam dHash parecido sem serem cópia.
+MIN_STD = 8.0
+_DIHEDRAL = ("identidade", "espelho H", "espelho V", "rot90", "rot180", "rot270", "transposta", "transversa")
+
+
+def _dihedral(im):
+    from PIL import Image
+    T = Image.Transpose
+    ops = (None, T.FLIP_LEFT_RIGHT, T.FLIP_TOP_BOTTOM, T.ROTATE_90, T.ROTATE_180, T.ROTATE_270, T.TRANSPOSE, T.TRANSVERSE)
+    for name, op in zip(_DIHEDRAL, ops):
+        yield name, (im if op is None else im.transpose(op))
+
+
+def _windows(w: int, h: int, ref: bool) -> list[tuple[str, tuple[int, int, int, int]]]:
+    out = [("inteira", (0, 0, w, h))]
+    if ref:
+        for f in (0.9, 0.75):
+            cw, ch = int(w * f), int(h * f)
+            x, y = (w - cw) // 2, (h - ch) // 2
+            out.append((f"centro {int(f * 100)}%", (x, y, x + cw, y + ch)))
+        cw, ch = w // 2, h // 2
+        for i in range(3):
+            for j in range(3):
+                x, y = i * (w - cw) // 2, j * (h - ch) // 2
+                out.append((f"janela 50% ({i},{j})", (x, y, x + cw, y + ch)))
+    elif w >= 96 and h >= 96:
+        for k in (2, 3):
+            cw, ch = w // k, h // k
+            steps = 2 * k - 1  # passo de meia janela
+            for i in range(steps):
+                for j in range(steps):
+                    x, y = i * (w - cw) // max(1, steps - 1), j * (h - ch) // max(1, steps - 1)
+                    out.append((f"janela 1/{k} ({i},{j})", (x, y, x + cw, y + ch)))
+    return out
+
+
+def _lum_std(im) -> float:
+    from PIL import ImageStat
+    from PIL import Image
+    g = im
+    if g.mode in ("RGBA", "LA", "P"):
+        g = g.convert("RGBA")
+        bg = Image.new("RGBA", g.size, (128, 128, 128, 255))
+        bg.alpha_composite(g)
+        g = bg
+    return ImageStat.Stat(g.convert("L").resize((64, 64))).stddev[0]
+
 
 def reference_fingerprints() -> list[tuple[str, int]]:
-    """(caminho, dhash) de toda imagem em references/CA e references/BRV01 (+ espelhadas)."""
+    """(rótulo, dhash) de toda imagem em references/CA e references/BRV01: 8 simetrias x recortes."""
     global _REF_CACHE
     if _REF_CACHE is not None:
         return _REF_CACHE
-    from PIL import Image, ImageOps
+    from PIL import Image
     out = []
     for d in REF_IMAGE_DIRS:
         base = ROOT / d
@@ -159,22 +210,35 @@ def reference_fingerprints() -> list[tuple[str, int]]:
             continue
         for p in sorted(base.rglob("*")):
             if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
-                with Image.open(p) as im:
-                    im.load()
-                    out.append((rel(p), dhash(im)))
-                    out.append((rel(p) + " (espelhada)", dhash(ImageOps.mirror(im.convert("RGBA")))))
+                with Image.open(p) as im0:
+                    im0.load()
+                    im0 = im0.convert("RGBA")
+                    if max(im0.size) > 1024:  # os hashes usam 17x16: reduzir antes acelera sem mudar o resultado útil
+                        im0.thumbnail((1024, 1024), Image.LANCZOS)
+                    for wname, (x0, y0, x1, y1) in _windows(im0.width, im0.height, ref=True):
+                        crop = im0.crop((x0, y0, x1, y1))
+                        if _lum_std(crop) < MIN_STD:
+                            continue
+                        for tname, tim in _dihedral(crop):
+                            out.append((f"{rel(p)} [{tname}, {wname}]", dhash(tim)))
     _REF_CACHE = out
     return out
 
 
 def reference_match(img) -> tuple[str, int] | None:
-    """Retorna (referência, distância) se a imagem for perceptualmente uma referência."""
-    h = dhash(img)
+    """Retorna (referência, distância) se a imagem — ou uma janela dela — for perceptualmente uma referência."""
     best = None
-    for name, rh in reference_fingerprints():
-        dist = hamming(h, rh)
-        if dist <= DHASH_MAX_DIST and (best is None or dist < best[1]):
-            best = (name, dist)
+    refs = reference_fingerprints()
+    im = img.convert("RGBA") if img.mode not in ("RGBA", "RGB", "L") else img
+    for wname, box in _windows(im.width, im.height, ref=False):
+        crop = im if wname == "inteira" else im.crop(box)
+        if wname != "inteira" and _lum_std(crop) < MIN_STD:
+            continue
+        h = dhash(crop)
+        for name, rh in refs:
+            dist = hamming(h, rh)
+            if dist <= DHASH_MAX_DIST and (best is None or dist < best[1]):
+                best = (name + ("" if wname == "inteira" else f" <- candidato {wname}"), dist)
     return best
 
 

@@ -40,6 +40,8 @@ func setup(p_world: World, p_room: Room, d: Dictionary) -> void:
 		active = room.has_flag(str(params.get("sets", "")))
 	if kind == "chest":
 		active = room.has_flag("opened:" + eid)
+	if kind == "key":
+		active = room.has_flag("picked:" + eid)
 	if kind == "plate":
 		active = room.has_flag(str(params.get("sets", ""))) and bool(params.get("latch", true))
 	queue_redraw()
@@ -58,6 +60,9 @@ func gate_should_open() -> bool:
 		"door":
 			if params.get("open", false):
 				return true
+			if params.has("requires_item"):
+				## G1c (D7): porta de item só abre depois de destrancada (flag door:<id>), como no solver.
+				return room.has_flag("door:" + eid)
 			var req := str(params.get("requires", ""))
 			if req == "room_clear":
 				return room.is_clear()
@@ -86,6 +91,9 @@ func _refresh_gate(force: bool = false) -> void:
 	var should := gate_should_open()
 	if should == active and not force:
 		return
+	if not force and active and not should and _player_overlaps_cells():
+		## G1c (D1): o portão não fecha sobre o herói; fecha no primeiro tick em que ele sair das células.
+		return
 	var was := active
 	active = should
 	solid_object = not active
@@ -97,6 +105,30 @@ func _refresh_gate(force: bool = false) -> void:
 	if not force and active and not was:
 		world.on_gate_opened(self)
 	queue_redraw()
+
+func _player_overlaps_cells() -> bool:
+	var p := world.player
+	if p == null or not p.alive:
+		return false
+	var T := float(Room.TILE)
+	var box := Rect2(p.px - p.hx, p.py - p.hy, p.hx * 2.0, p.hy * 2.0)
+	for c: Vector2i in _gate_cells():
+		if box.intersects(Rect2(c.x * T, c.y * T, T, T)):
+			return true
+	return false
+
+## Chaves desta sala ainda não usadas: chaves pegas menos portas de chave destrancadas (estado derivado das flags).
+func room_keys_available() -> int:
+	var n := 0
+	for e: Entity in room.entities:
+		if not (e is WorldObject):
+			continue
+		var w := e as WorldObject
+		if w.kind == "key" and room.has_flag("picked:" + w.eid):
+			n += 1
+		elif w.kind == "door" and str(w.params.get("requires_item", "")) == "key" and room.has_flag("door:" + w.eid):
+			n -= 1
+	return n
 
 ## --------------------------------------------------------------- tick
 func tick() -> void:
@@ -110,7 +142,18 @@ func tick() -> void:
 			_tick_plate()
 		"hazard":
 			_tick_hazard()
+		"key":
+			_tick_key()
 	if anim % 4 == 0 and kind in ["checkpoint", "seal", "portal", "lever", "plate", "chest"]:
+		queue_redraw()
+
+func _tick_key() -> void:
+	if active or world.player == null or not world.player.alive:
+		return
+	if room.cell_at(Vector2(world.player.px, world.player.py)) == cell:
+		active = true
+		room.set_flag("picked:" + eid)
+		world.on_key(self)
 		queue_redraw()
 
 func _tick_plate() -> void:
@@ -208,6 +251,8 @@ func can_interact() -> bool:
 			return not room.has_flag(str(params.get("sets", "")))
 		"root_gate":
 			return not active
+		"door":
+			return params.has("requires_item") and not active
 	return false
 
 func interact_prompt() -> String:
@@ -220,6 +265,7 @@ func interact_prompt() -> String:
 		"reset": return "Reiniciar blocos"
 		"seal": return "Tocar o selo"
 		"root_gate": return "Examinar"
+		"door": return "Destrancar"
 	return ""
 
 func interact(by: Entity) -> bool:
@@ -258,6 +304,8 @@ func interact(by: Entity) -> bool:
 			world.on_seal(self)
 			queue_redraw()
 			return true
+		"door":
+			return _try_unlock_door()
 		"root_gate":
 			if GameState.has_insignia():
 				open_root_gate()
@@ -265,6 +313,24 @@ func interact(by: Entity) -> bool:
 				world.show_text(str(params.get("locked_text", "Raízes corrompidas e espinhosas fecham a passagem. Algum poder da floresta poderia acalmá-las.")))
 			return true
 	return false
+
+## G1c (D7): mesma semântica do solver — a chave da sala é consumida ao destrancar; outro item
+## (ex.: de baú) é exigido como flag global item:<nome> (o solver o consome: mais conservador).
+func _try_unlock_door() -> bool:
+	if active:
+		return false
+	var item := str(params.get("requires_item", ""))
+	var ok := false
+	if item == "key":
+		ok = room_keys_available() > 0
+	elif item != "":
+		ok = GameState.has_flag("item:" + item)
+	if not ok:
+		world.show_text(str(params.get("locked_text", "Trancada. Precisa de uma chave." if item == "key" else "Trancada.")))
+		return true
+	room.set_flag("door:" + eid)
+	_refresh_gate()
+	return true
 
 func open_root_gate() -> void:
 	room.set_flag("gate:" + eid)
@@ -298,6 +364,15 @@ func _draw() -> void:
 		"door":
 			if not active:
 				_draw_cells_rect(COL.leather, ink)
+				if params.has("requires_item"):
+					draw_circle(Vector2(0, -6), 8, COL.loot)
+					draw_rect(Rect2(-4, -2, 8, 14), COL.loot)
+		"key":
+			if not active:
+				draw_circle(Vector2(-8, 0), 10, COL.loot)
+				draw_circle(Vector2(-8, 0), 10, ink, false, 2.0)
+				draw_rect(Rect2(0, -3, 22, 6), COL.loot)
+				draw_rect(Rect2(14, 3, 4, 7), COL.loot)
 		"socket_door":
 			if not active:
 				var side := str(params.get("side", "S"))

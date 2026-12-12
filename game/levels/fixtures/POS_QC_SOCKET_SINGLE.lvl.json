@@ -1,0 +1,55 @@
+{
+  "id": "POS_QC_SOCKET_SINGLE",
+  "title": "G1c D6: 1 socket sem armadilha; entrar e voltar",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 8,
+    "h": 5
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      512,
+      320
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 4,
+      "y": 3,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D6: 1 socket sem armadilha; entrar e voltar",
+  "difficulty": 1,
+  "grid": [
+    "########",
+    "#......#",
+    "#......#",
+    "####.###",
+    "####..##"
+  ],
+  "sockets": {
+    "S": [
+      4,
+      4
+    ]
+  }
+}

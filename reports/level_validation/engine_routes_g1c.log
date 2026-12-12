@@ -1,0 +1,37 @@
+# G1c — prova na engine (D1–D4, D7) — 2026-12-12T22:37:15Z — commit d273bc5
+4.4.1.stable.official.49a5bc7b6
+$ .venv/bin/python tools/asset_sync.py sync
+PASS sync: 42 arquivos, 0 alterados
+$ .venv/bin/python tools/route_engine.py <10 positivas> --out reports/level_validation/engine_routes_g1c.json
+PASS FIX01: AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0
+PASS POS_EXIT_REQUIRES: AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0
+PASS POS_PLATE_BLOCK: AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações | REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0
+PASS POS_BLOCK_RESET: AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações | REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0
+PASS POS_POCKET_2BLOCKS: AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações | REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0
+PASS POS_QC_KEY_DOOR2: AUTOPILOT PASS ticks=276 area=POS_QC_KEY_DOOR2 saída -> END_FIXTURE após 12 ações | REPLAY PASS ticks=277 area=POS_QC_KEY_DOOR2 hp=5 deaths=0
+PASS POS_QC_PLATE_ADJ_DOOR: AUTOPILOT PASS ticks=143 area=POS_QC_PLATE_ADJ_DOOR saída -> END_FIXTURE após 6 ações | REPLAY PASS ticks=144 area=POS_QC_PLATE_ADJ_DOOR hp=5 deaths=0
+PASS POS_QC_EXIT_ROOMCLEAR_FLAG: AUTOPILOT PASS ticks=123 area=POS_QC_EXIT_ROOMCLEAR_FLAG saída -> END_FIXTURE após 5 ações | REPLAY PASS ticks=124 area=POS_QC_EXIT_ROOMCLEAR_FLAG hp=5 deaths=0
+PASS POS_QC_BRIDGE_ROOMCLEAR_NONE: AUTOPILOT PASS ticks=100 area=POS_QC_BRIDGE_ROOMCLEAR_NONE saída -> END_FIXTURE após 4 ações | REPLAY PASS ticks=101 area=POS_QC_BRIDGE_ROOMCLEAR_NONE hp=5 deaths=0
+PASS POS_QC_PORTAL_FLAG_NOLATCH: AUTOPILOT PASS ticks=142 area=POS_QC_PORTAL_FLAG_NOLATCH saída -> END_FIXTURE após 6 ações | REPLAY PASS ticks=143 area=POS_QC_PORTAL_FLAG_NOLATCH hp=5 deaths=0
+PASS route_engine 10/10 -> reports/level_validation/engine_routes_g1c.json
+exit=0 (esperado 0)
+$ godot -- --level NEG_QC_KEY_DOOR2_BEHIND --autopilot --route tests/routes/g1c/NEG_QC_KEY_DOOR2_BEHIND.manual.route.json
+AUTOPILOT FAIL ticks=307 area=NEG_QC_KEY_DOOR2_BEHIND ação 3 'move_E' não concluiu em 240 ticks (jogador em (4, 2))
+exit=1 (esperado 1: porta trancada sem chave)
+## contraprova na engine ANTIGA (commit d273bc5)
+$ [antiga] godot -- --level POS_QC_PLATE_ADJ_DOOR --autopilot --route reports/level_validation/engine_routes/POS_QC_PLATE_ADJ_DOOR.route.json
+AUTOPILOT FAIL ticks=351 area=POS_QC_PLATE_ADJ_DOOR ação 5 'move_E' não concluiu em 240 ticks (jogador em (4, 2))
+exit=1 (esperado 1: defeito D1–D4 presente)
+$ [antiga] godot -- --level POS_QC_EXIT_ROOMCLEAR_FLAG --autopilot --route reports/level_validation/engine_routes/POS_QC_EXIT_ROOMCLEAR_FLAG.route.json
+AUTOPILOT FAIL ticks=240 area=POS_QC_EXIT_ROOMCLEAR_FLAG rota terminou sem disparar saída (célula (6, 2))
+exit=1 (esperado 1: defeito D1–D4 presente)
+$ [antiga] godot -- --level POS_QC_BRIDGE_ROOMCLEAR_NONE --autopilot --route reports/level_validation/engine_routes/POS_QC_BRIDGE_ROOMCLEAR_NONE.route.json
+AUTOPILOT FAIL ticks=307 area=POS_QC_BRIDGE_ROOMCLEAR_NONE ação 3 'move_E' não concluiu em 240 ticks (jogador em (4, 2))
+exit=1 (esperado 1: defeito D1–D4 presente)
+$ [antiga] godot -- --level POS_QC_PORTAL_FLAG_NOLATCH --autopilot --route reports/level_validation/engine_routes/POS_QC_PORTAL_FLAG_NOLATCH.route.json
+AUTOPILOT FAIL ticks=244 area=POS_QC_PORTAL_FLAG_NOLATCH rota terminou sem disparar saída (célula (5, 1))
+exit=1 (esperado 1: defeito D1–D4 presente)
+$ [antiga] godot -- --level NEG_QC_KEY_DOOR2_BEHIND --autopilot --route tests/routes/g1c/NEG_QC_KEY_DOOR2_BEHIND.manual.route.json
+AUTOPILOT PASS ticks=208 area=NEG_QC_KEY_DOOR2_BEHIND saída -> END_FIXTURE após 9 ações
+exit=0 (esperado 0: defeito D7 presente)
+PASS g1c_engine_proof

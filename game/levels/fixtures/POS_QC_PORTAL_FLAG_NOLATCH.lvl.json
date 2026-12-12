@@ -1,0 +1,85 @@
+{
+  "id": "POS_QC_PORTAL_FLAG_NOLATCH",
+  "title": "G1c D4: clear por placa sem trava (by any) trava room_clear; portal funciona depois",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 10,
+    "h": 5
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      640,
+      320
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 2,
+      "params": {}
+    },
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 3,
+      "y": 3,
+      "params": {
+        "sets": "p",
+        "by": "any",
+        "latch": false
+      }
+    },
+    {
+      "id": "portal",
+      "type": "portal",
+      "x": 5,
+      "y": 1,
+      "params": {
+        "to": "END_FIXTURE"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 8,
+      "y": 1,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D4: clear por placa sem trava (by any) trava room_clear; portal funciona depois",
+  "difficulty": 1,
+  "grid": [
+    "##########",
+    "#......#.#",
+    "#......###",
+    "#......#.#",
+    "##########"
+  ],
+  "clear": {
+    "type": "flag",
+    "flag": "p"
+  }
+}

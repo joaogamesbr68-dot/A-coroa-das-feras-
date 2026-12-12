@@ -212,7 +212,18 @@ func _update_camera() -> void:
 		flash_t -= 1
 
 func _update_room_clear() -> void:
-	if room.clear_type == "enemies" and not room.has_flag("room_clear"):
+	## G1c (D2–D4): room_clear é uma flag TRAVADA para todos os tipos de clear, como no solver.
+	## none: travada já no primeiro tick; flag: travada na primeira vez que a flag de clear vale
+	## (mesmo que depois a placa sem trava solte); enemies/boss: como antes.
+	if room.clear_type == "none" and not room.has_flag("room_clear"):
+		room.set_flag("room_clear")
+	elif room.clear_type == "flag" and not room.has_flag("room_clear"):
+		if room.has_flag(room.clear_flag):
+			room.set_flag("room_clear")
+			_log("room_clear", {"area": current_area})
+			Sfx.play("door_open")
+			toast.emit("Passagem liberada")
+	elif room.clear_type == "enemies" and not room.has_flag("room_clear"):
 		if room.living_enemies().is_empty():
 			room.set_flag("room_clear")
 			_log("room_clear", {"area": current_area})
@@ -420,6 +431,11 @@ func on_lever(l: WorldObject) -> void:
 
 func on_reset(_r: WorldObject) -> void:
 	Sfx.play("reset")
+
+func on_key(k: WorldObject) -> void:
+	Sfx.play("chest")
+	toast.emit("Chave")
+	_log("key", {"id": k.eid})
 
 func on_seal(s: WorldObject) -> void:
 	Sfx.play("seal")

@@ -1,0 +1,24 @@
+[
+ {
+  "area": "POS_QC_PORTAL_FLAG_NOLATCH",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 54
+ },
+ {
+  "area": "POS_QC_PORTAL_FLAG_NOLATCH",
+  "ev": "room_clear",
+  "tick": 54
+ },
+ {
+  "ev": "transition",
+  "from": "POS_QC_PORTAL_FLAG_NOLATCH",
+  "tick": 141,
+  "to": "END_FIXTURE"
+ }
+]

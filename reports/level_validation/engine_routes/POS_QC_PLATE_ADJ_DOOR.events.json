@@ -1,0 +1,25 @@
+[
+ {
+  "area": "POS_QC_PLATE_ADJ_DOOR",
+  "entry": "spawn",
+  "ev": "enter",
+  "tick": 0
+ },
+ {
+  "ev": "plate",
+  "id": "plate",
+  "tick": 98
+ },
+ {
+  "ev": "gate_open",
+  "id": "door",
+  "tick": 98,
+  "type": "door"
+ },
+ {
+  "ev": "transition",
+  "from": "POS_QC_PLATE_ADJ_DOOR",
+  "tick": 142,
+  "to": "END_FIXTURE"
+ }
+]

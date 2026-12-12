@@ -95,6 +95,7 @@
       "check": []
     }
   },
+  "template_override": null,
   "env": {
     "tools_version": "1.0.0",
     "python": "3.13.18",

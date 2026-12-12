@@ -20,7 +20,8 @@ def plan(target: Path, manifest: Path | None) -> list[tuple[Path, Path]]:
         pairs.append((p, target / "levels" / p.relative_to(ROOT / "levels")))
     # fixtures positivas de navegação: rodam no engine (tools/route_engine.py); excluídas do export
     for p in sorted(list((ROOT / "tests/fixtures/levels").glob("POS_*.lvl.json")) +
-                    list((ROOT / "tests/fixtures/levels").glob("NEG_QA_*.lvl.json"))):
+                    list((ROOT / "tests/fixtures/levels").glob("NEG_QA_*.lvl.json")) +
+                    list((ROOT / "tests/fixtures/levels").glob("NEG_QC_*.lvl.json"))):
         pairs.append((p, target / "levels/fixtures" / p.name))
     if (ROOT / "examples/FIX01.lvl.json").exists():
         pairs.append((ROOT / "examples/FIX01.lvl.json", target / "levels/fixtures/FIX01.lvl.json"))

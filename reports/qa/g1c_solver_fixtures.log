@@ -1,0 +1,34 @@
+# G1c — solver nas fixtures de regressão (esperado: POS exit 0, NEG exit 1) — 2026-12-12T22:45:49Z
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QC_FLYER_WALLED.lvl.json --budget 20
+FAIL NEG_QC_FLYER_WALLED states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1 esperado=1 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QC_KEY_DOOR2_BEHIND.lvl.json --budget 20
+FAIL NEG_QC_KEY_DOOR2_BEHIND states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1 esperado=1 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/NEG_QC_SOCKET_SINGLE.lvl.json --budget 20
+FAIL NEG_QC_SOCKET_SINGLE states=- route_len=-
+  S->S (volta): FAIL return=- softlock: estado alcançável sem rota ao objetivo
+exit=1 esperado=1 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_BRIDGE_ROOMCLEAR_NONE.lvl.json --budget 20
+PASS POS_QC_BRIDGE_ROOMCLEAR_NONE states=1 route_len=5
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_EXIT_ROOMCLEAR_FLAG.lvl.json --budget 20
+PASS POS_QC_EXIT_ROOMCLEAR_FLAG states=2 route_len=6
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_FLYER_OVER_WATER.lvl.json --budget 20
+PASS POS_QC_FLYER_OVER_WATER states=2 route_len=11
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_KEY_DOOR2.lvl.json --budget 20
+PASS POS_QC_KEY_DOOR2 states=3 route_len=13
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_PLATE_ADJ_DOOR.lvl.json --budget 20
+PASS POS_QC_PLATE_ADJ_DOOR states=4 route_len=7
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_PORTAL_FLAG_NOLATCH.lvl.json --budget 20
+PASS POS_QC_PORTAL_FLAG_NOLATCH states=3 route_len=7
+exit=0 esperado=0 OK
+$ .venv/bin/python tools/level_lab.py solve tests/fixtures/levels/POS_QC_SOCKET_SINGLE.lvl.json --budget 20
+PASS POS_QC_SOCKET_SINGLE states=- route_len=-
+  S->S (volta): PASS return=-
+exit=0 esperado=0 OK

@@ -1,0 +1,91 @@
+# G1c — testes unitários das ferramentas — 2026-12-12T22:45:12Z — base d273bc5 + árvore G1c
+$ .venv/bin/python -m unittest discover -s tests/tools -v
+test_bad_schema (test_bootstrap.Bootstrap.test_bad_schema) ... ok
+test_challenges (test_bootstrap.Bootstrap.test_challenges) ... PASS: 8 challenges, no missing prerequisites or cycles
+ok
+test_seed_concepts_distinct (test_bootstrap.Bootstrap.test_seed_concepts_distinct) ... ok
+test_structure (test_bootstrap.Bootstrap.test_structure) ... PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 36 JSON contracts validated
+ok
+test_task_overlap (test_bootstrap.Bootstrap.test_task_overlap) ... ok
+test_boss_needs_two_phases_and_liberation (test_enemy_catalog.EnemyCatalogTest.test_boss_needs_two_phases_and_liberation) ... ok
+test_dodge_through_requires_short_active (test_enemy_catalog.EnemyCatalogTest.test_dodge_through_requires_short_active) ... ok
+test_enemy_near_entrance_fails (test_enemy_catalog.EnemyCatalogTest.test_enemy_near_entrance_fails) ... ok
+test_fast_chase_fails (test_enemy_catalog.EnemyCatalogTest.test_fast_chase_fails) ... ok
+test_real_catalog_passes (test_enemy_catalog.EnemyCatalogTest.test_real_catalog_passes) ... WARN boar_core: used_in declara M01, sala ainda não construída
+PASS enemy_catalog lint: 6 fichas, 7 inimigos em 3 salas, 1 aviso(s)
+ok
+test_root_on_boss_fails (test_enemy_catalog.EnemyCatalogTest.test_root_on_boss_fails) ... ok
+test_schema_violation_fails (test_enemy_catalog.EnemyCatalogTest.test_schema_violation_fails) ... ok
+test_short_telegraph_fails (test_enemy_catalog.EnemyCatalogTest.test_short_telegraph_fails) ... ok
+test_unavoidable_stomp_fails (test_enemy_catalog.EnemyCatalogTest.test_unavoidable_stomp_fails) ... ok
+test_unknown_kind_in_level_fails (test_enemy_catalog.EnemyCatalogTest.test_unknown_kind_in_level_fails) ... ok
+test_usage_error_exit_2 (test_enemy_catalog.EnemyCatalogTest.test_usage_error_exit_2) ... erro de uso: --enemies não existe: /tmp/tmpz5lxnsa8/nada
+ok
+test_used_in_must_be_reciprocal (test_enemy_catalog.EnemyCatalogTest.test_used_in_must_be_reciprocal) ... ok
+test_reject_reference (test_g1_tools.AssetForge.test_reject_reference) ... ok
+test_render_deterministic (test_g1_tools.AssetForge.test_render_deterministic) ... ok
+test_bad_blueprint_detected (test_g1_tools.DungeonForge.test_bad_blueprint_detected) ... ok
+test_constraints_200 (test_g1_tools.DungeonForge.test_constraints_200) ... ok
+test_non_reciprocal_detected (test_g1_tools.DungeonForge.test_non_reciprocal_detected) ... ok
+test_prng_reference_values (test_g1_tools.DungeonForge.test_prng_reference_values) ... ok
+test_same_seed_same_output (test_g1_tools.DungeonForge.test_same_seed_same_output) ... ok
+test_budget_inconclusive (test_g1_tools.LevelLab.test_budget_inconclusive) ... ok
+test_fix01_pass (test_g1_tools.LevelLab.test_fix01_pass) ... ok
+test_help_and_usage (test_g1_tools.LevelLab.test_help_and_usage) ... ok
+test_negatives_fail (test_g1_tools.LevelLab.test_negatives_fail) ... ok
+test_preview_png (test_g1_tools.LevelLab.test_preview_png) ... ok
+test_replay_route (test_g1_tools.LevelLab.test_replay_route) ... ok
+test_reset_makes_block_safe (test_g1_tools.LevelLab.test_reset_makes_block_safe) ... ok
+test_negatives (test_g1_tools.WorldValidator.test_negatives) ... ok
+test_real_graph (test_g1_tools.WorldValidator.test_real_graph) ... ok
+test_dungeon_count_zero (test_g1b_regressions.EmptyAndMalformed.test_dungeon_count_zero) ... ok
+test_dungeon_output_is_explicit_about_scope (test_g1b_regressions.EmptyAndMalformed.test_dungeon_output_is_explicit_about_scope) ... ok
+test_level_missing_fields_is_fail_not_usage (test_g1b_regressions.EmptyAndMalformed.test_level_missing_fields_is_fail_not_usage) ... ok
+test_replay_all_empty_is_not_pass (test_g1b_regressions.EmptyAndMalformed.test_replay_all_empty_is_not_pass) ... ok
+test_svg_malformed_and_empty_render (test_g1b_regressions.EmptyAndMalformed.test_svg_malformed_and_empty_render) ... ok
+test_verify_missing_and_empty_dir (test_g1b_regressions.EmptyAndMalformed.test_verify_missing_and_empty_dir) ... ok
+test_world_malformed (test_g1b_regressions.EmptyAndMalformed.test_world_malformed) ... ok
+test_distinct_images_do_not_match (test_g1b_regressions.ReferenceGuard.test_distinct_images_do_not_match) ... ok
+test_variants_match (test_g1b_regressions.ReferenceGuard.test_variants_match) ... ok
+test_verify_and_atlas_reject (test_g1b_regressions.ReferenceGuard.test_verify_and_atlas_reject) ... ok
+test_B1_exit_requires (test_g1b_regressions.SolverSemantics.test_B1_exit_requires) ... ok
+test_B2_door_cells (test_g1b_regressions.SolverSemantics.test_B2_door_cells) ... ok
+test_B3_plate_without_latch (test_g1b_regressions.SolverSemantics.test_B3_plate_without_latch) ... ok
+test_R1_combat_guard_and_stdout (test_g1b_regressions.SolverSemantics.test_R1_combat_guard_and_stdout) ... ok
+test_R3_scale_bounded_and_honest (test_g1b_regressions.SolverSemantics.test_R3_scale_bounded_and_honest) ... ok
+test_flag_typo (test_g1b_regressions.SolverSemantics.test_flag_typo) ... ok
+test_old_regressions_unchanged (test_g1b_regressions.SolverSemantics.test_old_regressions_unchanged) ... ok
+test_route_is_verified_in_concrete_model (test_g1b_regressions.SolverSemantics.test_route_is_verified_in_concrete_model) ... ok
+test_orphan_and_reencoded_reference (test_g1b_regressions.SyncOrphans.test_orphan_and_reencoded_reference) ... ok
+test_insignia_only_at_liberation (test_g1b_regressions.WorldRules.test_insignia_only_at_liberation) ... ok
+test_no_false_positive (test_g1c_regressions.G1cGuard.test_no_false_positive) ... ok
+test_variants_detected (test_g1c_regressions.G1cGuard.test_variants_detected) ... ok
+test_D1_to_D4_solver_agrees_with_fixed_engine (test_g1c_regressions.G1cSolver.test_D1_to_D4_solver_agrees_with_fixed_engine) ... ok
+test_D5_flyer_from_enemy_catalog (test_g1c_regressions.G1cSolver.test_D5_flyer_from_enemy_catalog) ... ok
+test_D5_walled_flyer_cannot_be_assumed (test_g1c_regressions.G1cSolver.test_D5_walled_flyer_cannot_be_assumed) ... ok
+test_D6_no_verifiable_pair_fails (test_g1c_regressions.G1cSolver.test_D6_no_verifiable_pair_fails) ... ok
+test_D6_single_socket_is_not_vacuous (test_g1c_regressions.G1cSolver.test_D6_single_socket_is_not_vacuous) ... ok
+test_D7_key_door_two_cells (test_g1c_regressions.G1cSolver.test_D7_key_door_two_cells) ... ok
+test_engine_semantics_present (test_g1c_regressions.G1cSolver.test_engine_semantics_present)
+Guarda estática: as correções de engine (D1–D4, D7) não podem ser removidas em silêncio. ... ok
+test_future_room_only_when_planned (test_level_metrics.LevelMetricsTest.test_future_room_only_when_planned) ... ok
+test_measure_is_deterministic_and_known (test_level_metrics.LevelMetricsTest.test_measure_is_deterministic_and_known) ... ok
+test_real_catalog_passes (test_level_metrics.LevelMetricsTest.test_real_catalog_passes) ... PASS level_metrics challenges: 8 desafios coerentes com 8 salas (rooms recíprocos, geometria medida igual ao template)
+ok
+test_rooms_must_be_reciprocal (test_level_metrics.LevelMetricsTest.test_rooms_must_be_reciprocal) ... ok
+test_template_drift_is_caught (test_level_metrics.LevelMetricsTest.test_template_drift_is_caught) ... ok
+test_unknown_challenge_in_level (test_level_metrics.LevelMetricsTest.test_unknown_challenge_in_level) ... ok
+test_usage_error (test_level_metrics.LevelMetricsTest.test_usage_error) ... erro de uso: --levels não é diretório
+ok
+test_lock_semantics (test_pcm_g3.PcmLock.test_lock_semantics) ... ok
+test_state_and_lock_files (test_pcm_g3.PcmLock.test_state_and_lock_files) ... ok
+test_verify_detects_leaks (test_pcm_g3.PcmLock.test_verify_detects_leaks) ... ok
+test_eight_templates_check_and_sockets (test_pcm_g3.TempleTemplates.test_eight_templates_check_and_sockets) ... ok
+test_enemies_far_from_entries (test_pcm_g3.TempleTemplates.test_enemies_far_from_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 31.196s
+
+OK
+exit=0

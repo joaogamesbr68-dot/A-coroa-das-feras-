@@ -1,0 +1,115 @@
+{
+  "tool": "route_engine",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "results": [
+    {
+      "level": "FIX01",
+      "route_len": 5,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT PASS ticks=101 area=FIX01 saída -> END_FIXTURE após 4 ações",
+      "autopilot_exit": 0,
+      "ticks": 101,
+      "replay": "REPLAY PASS ticks=102 area=FIX01 hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_EXIT_REQUIRES",
+      "route_len": 5,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT PASS ticks=101 area=POS_EXIT_REQUIRES saída -> END_FIXTURE após 4 ações",
+      "autopilot_exit": 0,
+      "ticks": 101,
+      "replay": "REPLAY PASS ticks=102 area=POS_EXIT_REQUIRES hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_PLATE_BLOCK",
+      "route_len": 9,
+      "solver_states": 9,
+      "autopilot": "AUTOPILOT PASS ticks=199 area=POS_PLATE_BLOCK saída -> END_FIXTURE após 8 ações",
+      "autopilot_exit": 0,
+      "ticks": 199,
+      "replay": "REPLAY PASS ticks=200 area=POS_PLATE_BLOCK hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_BLOCK_RESET",
+      "route_len": 8,
+      "solver_states": 40,
+      "autopilot": "AUTOPILOT PASS ticks=201 area=POS_BLOCK_RESET saída -> END_FIXTURE após 7 ações",
+      "autopilot_exit": 0,
+      "ticks": 201,
+      "replay": "REPLAY PASS ticks=202 area=POS_BLOCK_RESET hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_POCKET_2BLOCKS",
+      "route_len": 69,
+      "solver_states": 6161,
+      "autopilot": "AUTOPILOT PASS ticks=1544 area=POS_POCKET_2BLOCKS saída -> END_FIXTURE após 68 ações",
+      "autopilot_exit": 0,
+      "ticks": 1544,
+      "replay": "REPLAY PASS ticks=1545 area=POS_POCKET_2BLOCKS hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_QC_KEY_DOOR2",
+      "route_len": 13,
+      "solver_states": 3,
+      "autopilot": "AUTOPILOT PASS ticks=276 area=POS_QC_KEY_DOOR2 saída -> END_FIXTURE após 12 ações",
+      "autopilot_exit": 0,
+      "ticks": 276,
+      "replay": "REPLAY PASS ticks=277 area=POS_QC_KEY_DOOR2 hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_QC_PLATE_ADJ_DOOR",
+      "route_len": 7,
+      "solver_states": 4,
+      "autopilot": "AUTOPILOT PASS ticks=143 area=POS_QC_PLATE_ADJ_DOOR saída -> END_FIXTURE após 6 ações",
+      "autopilot_exit": 0,
+      "ticks": 143,
+      "replay": "REPLAY PASS ticks=144 area=POS_QC_PLATE_ADJ_DOOR hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_QC_EXIT_ROOMCLEAR_FLAG",
+      "route_len": 6,
+      "solver_states": 2,
+      "autopilot": "AUTOPILOT PASS ticks=123 area=POS_QC_EXIT_ROOMCLEAR_FLAG saída -> END_FIXTURE após 5 ações",
+      "autopilot_exit": 0,
+      "ticks": 123,
+      "replay": "REPLAY PASS ticks=124 area=POS_QC_EXIT_ROOMCLEAR_FLAG hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_QC_BRIDGE_ROOMCLEAR_NONE",
+      "route_len": 5,
+      "solver_states": 1,
+      "autopilot": "AUTOPILOT PASS ticks=100 area=POS_QC_BRIDGE_ROOMCLEAR_NONE saída -> END_FIXTURE após 4 ações",
+      "autopilot_exit": 0,
+      "ticks": 100,
+      "replay": "REPLAY PASS ticks=101 area=POS_QC_BRIDGE_ROOMCLEAR_NONE hp=5 deaths=0 ",
+      "status": "PASS"
+    },
+    {
+      "level": "POS_QC_PORTAL_FLAG_NOLATCH",
+      "route_len": 7,
+      "solver_states": 3,
+      "autopilot": "AUTOPILOT PASS ticks=142 area=POS_QC_PORTAL_FLAG_NOLATCH saída -> END_FIXTURE após 6 ações",
+      "autopilot_exit": 0,
+      "ticks": 142,
+      "replay": "REPLAY PASS ticks=143 area=POS_QC_PORTAL_FLAG_NOLATCH hp=5 deaths=0 ",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "pass": 10
+  },
+  "status": "PASS"
+}

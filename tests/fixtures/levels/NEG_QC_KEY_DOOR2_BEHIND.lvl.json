@@ -1,0 +1,88 @@
+{
+  "id": "NEG_QC_KEY_DOOR2_BEHIND",
+  "title": "G1c D7: chave atrás da própria porta de 2 células",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 10,
+    "h": 6
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      640,
+      384
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 2,
+      "params": {}
+    },
+    {
+      "id": "key",
+      "type": "key",
+      "x": 7,
+      "y": 1,
+      "params": {}
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 5,
+      "y": 2,
+      "params": {
+        "requires_item": "key",
+        "cells": [
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 8,
+      "y": 3,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D7: chave atrás da própria porta de 2 células",
+  "difficulty": 1,
+  "grid": [
+    "##########",
+    "#....#...#",
+    "#........#",
+    "#........#",
+    "#....#...#",
+    "##########"
+  ]
+}

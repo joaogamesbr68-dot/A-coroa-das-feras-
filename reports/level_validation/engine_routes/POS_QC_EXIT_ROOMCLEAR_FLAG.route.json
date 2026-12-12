@@ -1,0 +1,1 @@
+{"level": "tests/fixtures/levels/POS_QC_EXIT_ROOMCLEAR_FLAG.lvl.json", "route": ["move_E", "move_E", "interact_S:lever", "move_E", "move_E", "move_E"]}

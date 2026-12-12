@@ -176,7 +176,8 @@ func is_clear() -> bool:
 		"none":
 			return true
 		"flag":
-			return has_flag(clear_flag)
+			## G1c (D4): travado — vale a flag room_clear (setada na 1ª vez) ou a própria flag de clear.
+			return has_flag("room_clear") or has_flag(clear_flag)
 		_:
 			return has_flag("room_clear")
 

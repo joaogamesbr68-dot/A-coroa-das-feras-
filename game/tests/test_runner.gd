@@ -138,6 +138,70 @@ func test_lever_opens_door() -> void:
 	check("lever_opens_door", door.active and not w.room.blocked(4, 2), "door.active=%s" % door.active)
 	w.queue_free()
 
+## ------------------------------------------------------------------ G1c (achados D1–D4, D7 da QA-G1b)
+func _g1c_world(level: String) -> World:
+	var w := World.new()
+	add_child(w)
+	GameState.reset_new_game(1)
+	w.start_at(level, "spawn")
+	return w
+
+func _put_player(w: World, c: Vector2i) -> void:
+	w.player.px = c.x * Room.TILE + Room.TILE * 0.5
+	w.player.py = c.y * Room.TILE + Room.TILE * 0.5
+
+func test_g1c_key_door_two_cells() -> void:
+	var w := _g1c_world("POS_QC_KEY_DOOR2")
+	var door: WorldObject = w.room.by_id["door"]
+	var key: WorldObject = w.room.by_id["key"]
+	door.tick()
+	var closed_both := w.room.blocked(5, 2) and w.room.blocked(5, 3) and not door.active
+	door.interact(w.player)  ## sem chave: continua trancada
+	door.tick()
+	var still_closed := not door.active and w.room.blocked(5, 3)
+	_put_player(w, Vector2i(key.cell.x, key.cell.y))
+	key.tick()
+	var picked := key.active and door.room_keys_available() == 1
+	door.interact(w.player)
+	door.tick()
+	var opened := door.active and not w.room.blocked(5, 2) and not w.room.blocked(5, 3) and door.room_keys_available() == 0
+	check("g1c_key_door_two_cells", closed_both and still_closed and picked and opened,
+		"fechada=%s sem_chave=%s pegou=%s abriu=%s" % [closed_both, still_closed, picked, opened])
+	w.queue_free()
+
+func test_g1c_room_clear_latches_flag() -> void:
+	var w := _g1c_world("POS_QC_PORTAL_FLAG_NOLATCH")
+	var before := not w.room.is_clear()
+	w.room.set_flag("p")
+	w._update_room_clear()
+	w.room.clear_flag_local("p")  ## placa sem trava soltou
+	var latched := w.room.has_flag("room_clear") and w.room.is_clear()
+	check("g1c_room_clear_latches_flag", before and latched, "antes_limpa=%s travou=%s" % [not before, latched])
+	w.queue_free()
+
+func test_g1c_room_clear_none() -> void:
+	var w := _g1c_world("POS_QC_BRIDGE_ROOMCLEAR_NONE")
+	w._update_room_clear()
+	var ok := w.room.has_flag("room_clear") and w.room.bridge_active(Vector2i(5, 2))
+	check("g1c_room_clear_none", ok, "room_clear=%s ponte=%s" % [w.room.has_flag("room_clear"), w.room.bridge_active(Vector2i(5, 2))])
+	w.queue_free()
+
+func test_g1c_door_waits_for_player() -> void:
+	var w := _g1c_world("POS_QC_PLATE_ADJ_DOOR")
+	var door: WorldObject = w.room.by_id["door"]
+	w.room.set_flag("p")
+	door.tick()
+	var open1 := door.active
+	_put_player(w, Vector2i(5, 2))  ## herói dentro da porta
+	w.room.clear_flag_local("p")
+	door.tick()
+	var waits := door.active and not w.room.blocked(5, 2)
+	_put_player(w, Vector2i(6, 2))  ## saiu
+	door.tick()
+	var closes := not door.active and w.room.blocked(5, 2)
+	check("g1c_door_waits_for_player", open1 and waits and closes, "abriu=%s esperou=%s fechou=%s" % [open1, waits, closes])
+	w.queue_free()
+
 func test_save_roundtrip_and_backup() -> void:
 	GameState.save_path = "user://test_save.json"
 	GameState.delete_save()

@@ -1,0 +1,67 @@
+{
+  "id": "boar",
+  "name": "Javali do bosque",
+  "tier": "basic",
+  "role": "investidor: pune quem fica parado na linha",
+  "movement": "ground",
+  "hp": 3,
+  "collider_px": [
+    48,
+    32
+  ],
+  "contact_damage": 0,
+  "knock_resist": 0.3,
+  "speeds_px_s": {
+    "patrol": 90,
+    "chase": 0,
+    "turn_deg_s": 360
+  },
+  "perception": {
+    "aggro_tiles": 6,
+    "leash_tiles": 10,
+    "requires_los": true
+  },
+  "aggression_cost": 1,
+  "fsm": [
+    "patrol",
+    "alert",
+    "telegraph",
+    "attack",
+    "stunned",
+    "recover"
+  ],
+  "attacks": [
+    {
+      "id": "charge",
+      "shape": "line",
+      "telegraph_frames": 36,
+      "active_frames": 52,
+      "recover_frames": 40,
+      "cooldown_frames": 90,
+      "damage": 1,
+      "reach_px": 448,
+      "width_px": 48,
+      "speed_px_s": 520,
+      "vulnerable_frames": 60,
+      "avoid": [
+        "sidestep",
+        "dodge"
+      ]
+    }
+  ],
+  "rootable": true,
+  "defeat": "dissipa",
+  "cues": {
+    "silhouette": "massa baixa e larga, presas claras",
+    "telegraph_visual": "raspa a pata, poeira e linha de investida no chão; direção travada no quadro 30",
+    "telegraph_audio": "bufo grave crescente"
+  },
+  "used_in": [
+    "T03"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Bate na parede: atordoado 60 q (vulnerable_frames). Sem parede: recover 40 q.",
+    "Dano só nos quadros ativos (contact_damage 0 fora do ataque)."
+  ]
+}

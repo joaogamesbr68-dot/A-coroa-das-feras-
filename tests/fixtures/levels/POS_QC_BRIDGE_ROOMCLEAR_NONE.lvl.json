@@ -1,0 +1,79 @@
+{
+  "id": "POS_QC_BRIDGE_ROOMCLEAR_NONE",
+  "title": "G1c D3: sala sem clear (none); ponte requer room_clear",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 8,
+    "h": 5
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      512,
+      320
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 2,
+      "params": {}
+    },
+    {
+      "id": "bridge",
+      "type": "bridge",
+      "x": 5,
+      "y": 2,
+      "params": {
+        "requires": "room_clear",
+        "cells": [
+          [
+            5,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 6,
+      "y": 2,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "parede",
+    ".": "piso",
+    "~": "água"
+  },
+  "art_layer": "greybox",
+  "intended_route_notes": "G1c D3: sala sem clear (none); ponte requer room_clear",
+  "difficulty": 1,
+  "grid": [
+    "########",
+    "#....~.#",
+    "#....~.#",
+    "#....~.#",
+    "########"
+  ],
+  "clear": {
+    "type": "none"
+  }
+}

@@ -12,3 +12,9 @@ Registre ao fechar cada gate: observação, evidência, commit, alcance (ACF/ger
 | L7 | Objetos planos com z_index abaixo do chão ficam invisíveis — teste lógico passa, captura denuncia. | reports/mechanics/captures/g2_lab01_layers.png | Godot 2D | Abrir capturas reais em todo gate. Verificado. |
 | L8 | Salas com funções diferentes podem nascer geometricamente iguais; `redundancy` só compara a mesma função. | reports/level_validation/temple/temple_templates.png (antes/depois de T03/T06) | ACF | Abrir a prancha de todos os templates juntos; considerar comparação entre funções. Verificado visualmente. |
 | L9 | Revisor independente longo pode morrer por limite de uso (HTTP 429) e perder o parecer; só sobrou o que estava em disco. | reports/qa/independent/G1b/logs, G2/ | geral | Revisores gravam evidência parcial por etapa; o checkpoint registra o estado; retomada por nova revisão. |
+
+## L10 — Sentinela vazia em checagem de requisito (G1c)
+`room.has_flag("")` devolve verdadeiro (requisito vazio = sem requisito). Uma `door` só com `requires_item` caía nesse caminho e ficava **sempre aberta**: a engine nunca implementou chave, e o teste positivo de chave passava pelo motivo errado. Regra: todo tipo de requisito novo precisa de um negativo **na engine** (rota que não deve passar), não só no solver. Verificado por `tools/g1c_engine_proof.sh --old <rev>`.
+
+## L11 — Caminho de código não exercitado esconde erro trivial (G1c)
+`level_lab.is_flyer` usava `json` sem importar; só os testes com `kind` sem `params.flyer` exercitaram o ramo e pegaram o `NameError` antes de chegar ao dungeon_forge. Regra: cada ramo novo do solver ganha um teste unitário direto, além das fixtures de ponta a ponta.

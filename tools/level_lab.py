@@ -431,6 +431,52 @@ class Model:
         w = self.lv.w
         return frozenset((i % w, i // w) for i in range(len(lab)) if lab[i] == L)
 
+    def is_flyer(self, e: dict) -> bool:
+        if e.get("params", {}).get("flyer"):
+            return True
+        kind = e.get("params", {}).get("kind")
+        spec = ROOT / "data" / "enemies" / f"{kind}.json"
+        if kind and spec.is_file():
+            try:
+                return read_json(spec).get("movement") == "flyer"
+            except (OSError, ValueError):
+                return False
+        return False
+
+    def air_passable(self, x: int, y: int, eff: frozenset, blocks: tuple) -> bool:
+        lv = self.lv
+        if not lv.in_bounds(x, y) or lv.static_solid(x, y) or (x, y) in blocks:
+            return False
+        for e in self.objs.get((x, y), []):
+            t = e["type"]
+            if t in SOLID_OBJECTS:
+                return False
+            if t == "door" and not self.door_open(e, eff):
+                return False
+            if t == "root_gate" and f"gate:{e['id']}" not in eff:
+                return False
+            if t == "prop" and e.get("params", {}).get("solid"):
+                return False
+        return True
+
+    def flyer_reaches(self, e: dict, near: set, eff: frozenset, blocks: tuple) -> bool:
+        start = (e["x"], e["y"])
+        if start in near:
+            return True
+        seen = {start}
+        stack = [start]
+        while stack:
+            cx, cy = stack.pop()
+            for dx, dy in DIRS.values():
+                n = (cx + dx, cy + dy)
+                if n in seen or not self.air_passable(n[0], n[1], eff, blocks):
+                    continue
+                if n in near:
+                    return True
+                seen.add(n)
+                stack.append(n)
+        return False
+
     def can_assume_combat(self, st) -> bool:
         """Combate só pode ser suposto se TODOS os inimigos são alcançáveis: andantes na região do
         jogador (ou vizinhos a ela); voadores (params.flyer) vêm até o jogador."""
@@ -444,8 +490,15 @@ class Model:
         for cx, cy in reg:
             for dx, dy in DIRS.values():
                 near.add((cx + dx, cy + dy))
+        eff_now = None
         for e in self.enemies:
-            if e.get("params", {}).get("flyer"):
+            if self.is_flyer(e):
+                # G1c (D5): voador atravessa água e espinhos, mas não paredes nem objetos sólidos;
+                # só é alcançável se o espaço aéreo dele encosta na região do jogador.
+                if eff_now is None:
+                    eff_now = self.eff(flags, (x, y), blocks)
+                if not self.flyer_reaches(e, near, eff_now, blocks):
+                    return False
                 continue
             if (e["x"], e["y"]) not in near:
                 # o inimigo pode estar numa região conectada à do jogador por chão livre (ele persegue)
@@ -748,7 +801,8 @@ def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=(), max_
     goal = lv.data.get("goal")
     has_exit = bool(_exit_goals(lv))
     n = len(sockets)
-    n_solves = n * (n - 1) * 2 + (n if goal else 0) + (n if has_exit else 0)
+    single = n == 1 and not goal
+    n_solves = n * (n - 1) * 2 + (n if goal else 0) + (n if has_exit else 0) + (n if single else 0)
     per = max(1.0, budget / max(1, n_solves))
     kw = dict(assume_items=assume_items, max_states=max_states)
     for a, ca in sockets.items():
@@ -773,6 +827,18 @@ def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=(), max_
                 item["reason"] = r.get("reason")
             results.append(item)
             status = _worse(status, r["status"])
+    if single:
+        # G1c (D6): sala de 1 socket sem objetivo não gera par; verifica entrar, cumprir o clear e VOLTAR
+        # pelo mesmo socket, com análise de beco sem saída (bloco que tranca a volta = FAIL).
+        for a, ca in sockets.items():
+            r = solve(lv, per, start=tuple(ca), goal_cells={tuple(ca)}, need_clear=need, assume_flags=assume_flags,
+                      **kw)
+            assumptions |= set(r.get("assumptions", []))
+            item = {"entry": a, "exit": a + " (volta)", "status": r["status"], "route_len": r.get("route_len")}
+            if r["status"] != "PASS":
+                item["reason"] = r.get("reason")
+            results.append(item)
+            status = _worse(status, r["status"])
     if goal:
         for a, ca in sockets.items():
             r = solve(lv, per, start=tuple(ca), goal_cells={tuple(ca)}, goal_flags=tuple(goal.get("flags", [])),
@@ -783,6 +849,10 @@ def solve_level(lv: Level, budget: float, assume_items=(), assume_flags=(), max_
                 item["reason"] = r.get("reason")
             results.append(item)
             status = _worse(status, r["status"])
+    if not results:
+        # nenhuma verificação gerada = nada provado (lição L3: 0 itens nunca é PASS)
+        return {"level": lv.id, "status": "FAIL", "pairs": [], "assumptions": [],
+                "reason": "nenhum par socket/saída/objetivo verificável (PASS vazio proibido)"}
     return {"level": lv.id, "status": status, "pairs": results, "assumptions": sorted(assumptions)}
 
 

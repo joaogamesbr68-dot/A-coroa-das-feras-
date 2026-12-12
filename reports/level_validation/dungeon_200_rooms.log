@@ -1,1 +1,3 @@
+$ .venv/bin/python tools/dungeon_forge.py validate --count 200 --start-seed 0 --out reports/level_validation/dungeon_200_rooms.json  # após G1c, 2026-12-12T22:42:27Z
 PASS [estrutural+salas]: 200/200 seeds aprovadas (0 reprovadas); layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=checked
+exit=0

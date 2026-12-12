@@ -1,6 +1,13 @@
-# level_lab solve dos 8 templates do templo — 2026-12-12T22:28:20Z — commit 3fae3f6
+# level_lab solve dos 8 templates do templo (após G1c) — 2026-12-12T22:41:14Z — base commit d273bc5 + árvore G1c
 Python 3.13.18
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T01.lvl.json --budget 240 --out reports/level_validation/temple/solve/T01.json
+PASS T01 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
@@ -9,6 +16,13 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T01.lvl.json --budget 
   W->E: PASS return=PASS
 exit=0 tempo=0s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T02.lvl.json --budget 240 --out reports/level_validation/temple/solve/T02.json
+PASS T02 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
@@ -17,14 +31,29 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T02.lvl.json --budget 
   W->E: PASS return=PASS
 exit=0 tempo=52s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T03.lvl.json --budget 240 --out reports/level_validation/temple/solve/T03.json
+PASS T03 states=- route_len=-
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
   W->N: PASS return=PASS
   W->S: PASS return=PASS
   W->E: PASS return=PASS
-exit=0 tempo=0s
+exit=0 tempo=1s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T04.lvl.json --budget 240 --out reports/level_validation/temple/solve/T04.json
+PASS T04 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
@@ -33,6 +62,13 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T04.lvl.json --budget 
   W->E: PASS return=PASS
 exit=0 tempo=0s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T05.lvl.json --budget 240 --out reports/level_validation/temple/solve/T05.json
+PASS T05 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
@@ -41,6 +77,18 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T05.lvl.json --budget 
   W->E: PASS return=PASS
 exit=0 tempo=0s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T06.lvl.json --budget 240 --out reports/level_validation/temple/solve/T06.json
+PASS T06 states=- route_len=-
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->N: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->N: PASS return=PASS
   W->S: PASS return=PASS
   W->E: PASS return=PASS
   N->EXIT: PASS return=-
@@ -49,6 +97,14 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T06.lvl.json --budget 
   W->EXIT: PASS return=-
 exit=0 tempo=0s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T07.lvl.json --budget 240 --out reports/level_validation/temple/solve/T07.json
+PASS T07 states=- route_len=-
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
   E->N: PASS return=PASS
   E->S: PASS return=PASS
   E->W: PASS return=PASS
@@ -57,10 +113,14 @@ $ .venv/bin/python tools/level_lab.py solve levels/temple/T07.lvl.json --budget 
   W->E: PASS return=PASS
 exit=0 tempo=0s
 $ .venv/bin/python tools/level_lab.py solve levels/temple/T08.lvl.json --budget 240 --out reports/level_validation/temple/solve/T08.json
+PASS T08 states=- route_len=-
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->S: PASS return=PASS
   E->W: PASS return=PASS
   W->S: PASS return=PASS
   W->E: PASS return=PASS
   S->goal+return: PASS return=-
   E->goal+return: PASS return=-
   W->goal+return: PASS return=-
-exit=0 tempo=1s
+exit=0 tempo=0s

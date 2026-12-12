@@ -60,7 +60,7 @@
   ],
   "status": "HIPOTESE",
   "notes": [
-    "Voadora: atravessa água, espinhos e raízes baixas; paredes a bloqueiam.",
+    "Voadora: atravessa água e espinhos; paredes, raízes (T) e objetos sólidos a bloqueiam (mesma regra do solver, FORMAT.md G1c).",
     "Esporo some ao tocar parede ou após 8 tiles. Telegrafia 40 q da hipótese inicial reduzida a 36 q pela regra de inimigo básico (0,3–0,6 s)."
   ]
 }

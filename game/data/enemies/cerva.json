@@ -1,0 +1,128 @@
+{
+  "id": "cerva",
+  "name": "Cerva Guardiã",
+  "tier": "boss",
+  "role": "chefe do templo: três padrões, duas fases, libertação",
+  "movement": "ground",
+  "hp": 24,
+  "collider_px": [
+    96,
+    80
+  ],
+  "contact_damage": 0,
+  "knock_resist": 1.0,
+  "speeds_px_s": {
+    "patrol": 0,
+    "chase": 90
+  },
+  "perception": {
+    "aggro_tiles": 99,
+    "leash_tiles": 99,
+    "requires_los": false
+  },
+  "aggression_cost": 2,
+  "fsm": [
+    "intro",
+    "choose",
+    "telegraph",
+    "attack",
+    "pause",
+    "phase_shift",
+    "liberated"
+  ],
+  "attacks": [
+    {
+      "id": "charge",
+      "shape": "line",
+      "telegraph_frames": 45,
+      "active_frames": 48,
+      "recover_frames": 36,
+      "cooldown_frames": 0,
+      "damage": 1,
+      "reach_px": 960,
+      "width_px": 80,
+      "speed_px_s": 640,
+      "vulnerable_frames": 40,
+      "avoid": [
+        "sidestep",
+        "dodge"
+      ]
+    },
+    {
+      "id": "stomp",
+      "shape": "circle",
+      "telegraph_frames": 40,
+      "active_frames": 6,
+      "recover_frames": 30,
+      "cooldown_frames": 0,
+      "damage": 1,
+      "radius_px": 192,
+      "avoid": [
+        "dodge",
+        "dodge_through"
+      ]
+    },
+    {
+      "id": "root_lines",
+      "shape": "lines",
+      "telegraph_frames": 50,
+      "active_frames": 20,
+      "recover_frames": 30,
+      "cooldown_frames": 0,
+      "damage": 1,
+      "width_px": 64,
+      "count": 3,
+      "safe_gap_tiles": 2,
+      "avoid": [
+        "safe_lane",
+        "sidestep"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "hp_from": 24,
+      "attacks": [
+        "charge",
+        "stomp",
+        "root_lines"
+      ],
+      "pause_frames": [
+        70,
+        90
+      ]
+    },
+    {
+      "index": 2,
+      "hp_from": 12,
+      "attacks": [
+        "charge",
+        "stomp",
+        "root_lines"
+      ],
+      "pause_frames": [
+        50,
+        50
+      ],
+      "transition_frames": 90
+    }
+  ],
+  "rootable": false,
+  "defeat": "liberate",
+  "cues": {
+    "silhouette": "cerva alta, galhada luminosa (CA05)",
+    "telegraph_visual": "cabeça baixa + linha no chão; ergue-se + anel crescente; rachaduras magenta",
+    "telegraph_audio": "sopro grave; batida de casco; estalo de raízes"
+  },
+  "used_in": [
+    "T06"
+  ],
+  "status": "HIPOTESE",
+  "notes": [
+    "Fase 2 (12 HP): pausas caem para 50 q e as linhas de raízes vêm em dobro (count 6), mantendo faixas seguras de 2 tiles.",
+    "Derrota = libertação (cena curta): T06:room_clear, @cerva_libertada, Insígnia; resultado persistente.",
+    "Na transição (90 q) fica invulnerável e não ataca.",
+    "Pisão: do centro do raio (192 px) não dá para sair só andando em 40 q; exige esquiva (para fora ou através, ativo 6 q <= 12 i-frames). Ensina a esquiva sob pressão."
+  ]
+}

@@ -1,0 +1,1 @@
+{"level": "tests/fixtures/levels/POS_QC_PORTAL_FLAG_NOLATCH.lvl.json", "route": ["move_E", "move_E", "move_S", "move_N", "move_N", "move_E", "move_E"]}
