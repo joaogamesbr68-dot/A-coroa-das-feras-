@@ -1,0 +1,82 @@
+{
+  "id": "FIX01",
+  "title": "Alavanca de teste",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 7,
+    "h": 5
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      448,
+      320
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 2,
+      "params": {}
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 2,
+      "y": 1,
+      "params": {
+        "sets": "opened"
+      }
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 4,
+      "y": 2,
+      "params": {
+        "requires": "opened"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 5,
+      "y": 2,
+      "params": {}
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    ".": "floor",
+    "S": "spawn",
+    "L": "lever",
+    "D": "door",
+    "E": "exit"
+  },
+  "art_layer": "fixture",
+  "intended_route_notes": "Use alavanca antes da porta; parede separa os lados.",
+  "difficulty": 1,
+  "grid": [
+    "#######",
+    "#.L##.#",
+    "#S..DE#",
+    "#...#.#",
+    "#######"
+  ]
+}

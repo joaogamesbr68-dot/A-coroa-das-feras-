@@ -70,5 +70,14 @@
     "T08 opcional e retornável",
     "T06 final; sem Insígnia pré-chefe",
     "portas recíprocas com conectores compatíveis"
+  ],
+  "shuffle_range": [
+    1,
+    3
+  ],
+  "generator": "dungeon_forge/1 (ver tools/dungeon_forge.py)",
+  "room_size_tiles": [
+    30,
+    17
   ]
 }

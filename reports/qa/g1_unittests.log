@@ -1,0 +1,29 @@
+test_bad_schema (test_bootstrap.Bootstrap.test_bad_schema) ... ok
+test_challenges (test_bootstrap.Bootstrap.test_challenges) ... PASS: 8 challenges, no missing prerequisites or cycles
+ok
+test_seed_concepts_distinct (test_bootstrap.Bootstrap.test_seed_concepts_distinct) ... ok
+test_structure (test_bootstrap.Bootstrap.test_structure) ... PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 15 JSON contracts validated
+ok
+test_task_overlap (test_bootstrap.Bootstrap.test_task_overlap) ... ok
+test_reject_reference (test_g1_tools.AssetForge.test_reject_reference) ... ok
+test_render_deterministic (test_g1_tools.AssetForge.test_render_deterministic) ... ok
+test_bad_blueprint_detected (test_g1_tools.DungeonForge.test_bad_blueprint_detected) ... ok
+test_constraints_200 (test_g1_tools.DungeonForge.test_constraints_200) ... ok
+test_non_reciprocal_detected (test_g1_tools.DungeonForge.test_non_reciprocal_detected) ... ok
+test_prng_reference_values (test_g1_tools.DungeonForge.test_prng_reference_values) ... ok
+test_same_seed_same_output (test_g1_tools.DungeonForge.test_same_seed_same_output) ... ok
+test_budget_inconclusive (test_g1_tools.LevelLab.test_budget_inconclusive) ... ok
+test_fix01_pass (test_g1_tools.LevelLab.test_fix01_pass) ... ok
+test_help_and_usage (test_g1_tools.LevelLab.test_help_and_usage) ... ok
+test_negatives_fail (test_g1_tools.LevelLab.test_negatives_fail) ... ok
+test_preview_png (test_g1_tools.LevelLab.test_preview_png) ... ok
+test_replay_route (test_g1_tools.LevelLab.test_replay_route) ... ok
+test_reset_makes_block_safe (test_g1_tools.LevelLab.test_reset_makes_block_safe) ... ok
+test_negatives (test_g1_tools.WorldValidator.test_negatives) ... ok
+test_real_graph (test_g1_tools.WorldValidator.test_real_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.895s
+
+OK

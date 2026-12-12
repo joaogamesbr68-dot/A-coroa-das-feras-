@@ -1,0 +1,61 @@
+## G1 evidências — 2026-12-12T17:25:48Z commit-base 4c57008
+$ python tools/level_lab.py check examples/FIX01.lvl.json levels/lab/FIX01.lvl.json
+PASS FIX01 (examples/FIX01.lvl.json)
+PASS FIX01 (levels/lab/FIX01.lvl.json)
+exit=0
+$ python tools/level_lab.py solve examples/FIX01.lvl.json --budget 10
+PASS FIX01 states=18 route_len=5
+exit=0
+$ python tools/level_lab.py solve tests/fixtures/levels/NEG_NO_EXIT.lvl.json
+FAIL check:
+  - nenhuma saída (exits vazio e sem sockets)
+exit=1
+$ python tools/level_lab.py solve tests/fixtures/levels/NEG_SPAWN_DANGER.lvl.json
+FAIL check:
+  - spawn perigoso: enemy boar a 1 tiles (mín 5)
+exit=1
+$ python tools/level_lab.py solve tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json
+FAIL NEG_KEY_BEHIND_DOOR states=6 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+$ python tools/level_lab.py solve tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json
+FAIL NEG_BLOCK_SOFTLOCK states=883 route_len=8 softlock: estado alcançável sem rota ao objetivo
+exit=1
+$ python tools/level_lab.py solve tests/fixtures/levels/POS_BLOCK_RESET.lvl.json
+PASS POS_BLOCK_RESET states=801 route_len=8
+exit=0
+$ python tools/level_lab.py preview examples/FIX01.lvl.json --out reports/level_validation/FIX01_preview.png
+PASS preview reports/level_validation/FIX01_preview.png
+exit=0
+$ python tools/dungeon_forge.py validate --count 200 --start-seed 0 --out reports/level_validation/dungeon_200_g1.json
+PASS: 200/200 seeds; layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=NOT_RUN (templates ausentes em levels/temple)
+exit=0
+$ python tools/dungeon_forge.py validate --count 200 --blueprint tests/fixtures/dungeon/BAD_shuffle_T05.json --no-rooms
+  seed 1: ['T05 não está imediatamente antes de T06']
+  seed 2: ['T05 não está imediatamente antes de T06']
+  seed 3: ['T05 não está imediatamente antes de T06']
+  seed 5: ['T05 não está imediatamente antes de T06']
+exit=1
+$ python tools/world_validator.py check data/world_graph.json --out reports/level_validation/world.json
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+exit=0
+$ python tools/world_validator.py check tests/fixtures/world/NEG_circular.json
+  FAIL no_circular_requirement
+  PASS return_to_start
+  FAIL save_reload_keeps_victory
+  FAIL reward_node_reachable_without_reward
+exit=1
+$ python tools/asset_forge.py render tests/fixtures/art/blob.svg --out out/test/blob.png
+PASS render out/test/blob.png sha256=8122bb376455
+exit=0
+$ python tools/asset_forge.py render references/CA/README.md --out out/test/x.png
+FAIL: referência não pode ser fonte de runtime: references/CA/README.md
+exit=1
+$ python tools/asset_sync.py sync
+PASS sync: 5 arquivos, 0 alterados
+exit=0
+$ python tools/asset_sync.py verify
+PASS verify: 5 arquivos, 0 problemas
+exit=0

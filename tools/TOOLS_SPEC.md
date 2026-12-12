@@ -15,3 +15,15 @@ Python local, paths relativos à raiz, `--help`, exit 0 sucesso, 1 falha de vali
 | replay_runner.gd | godot --headless --path game -- --replay R --level L --trace CSV | saída não zero se rota falha; trace por tick; replay com vitória e save real; smoke isolado não basta |
 ## Dados e limites
 Solver usa estado (posição, flags, chaves, blocos) e colisor conservador. Separar prova de navegação de validação de combate por replay e humano; não converter timeouts em PASS. Negative fixtures: saída ausente, spawn perigoso, chave atrás da própria porta, bloco irreversível sem reset. Dungeon 200 seeds inclui variantes T03/T07 e T08. Art pipeline: SVG/JSON parametrizado com texturas determinísticas, render local validado (Cairo/Pillow/alternativa disponível), fontes editáveis; não depender de download para gerar assets. QA visual compara capturas de jogo aos conceitos, não similaridade de pixels. Para ferramentas de engine ausentes, registrar NOT_RUN/BLOCKED e comandos reais necessários. Prioridade: G1 kit/level/seed/asset básico; G2 movement/combat/replay; G4 world/loader; G5 arte avançada/QA; G6 áudio.
+
+## Estado de implementação (atualizado pelo orquestrador)
+| CLI | Estado | Evidência |
+|---|---|---|
+| level_lab.py check/solve/preview/replay/replay-all/redundancy | IMPLEMENTADO G1 | reports/qa/g1_cli.log; tests/tools/test_g1_tools.py |
+| dungeon_forge.py generate/validate (+ dungeon_parity.py) | IMPLEMENTADO G1 | reports/level_validation/dungeon_200_g1.json; paridade Godot 200/200 |
+| world_validator.py check | IMPLEMENTADO G1 | reports/level_validation/world.json |
+| asset_forge.py render/build/atlas/verify | IMPLEMENTADO G1 (terrain/preview no G5) | reports/qa/g1_cli.log |
+| asset_sync.py sync/verify | IMPLEMENTADO G1 | idempotente (2ª execução 0 alterados) |
+| movement_lab.py, combat_lab.py, replay (engine) | G2 | — |
+| animation_lab.py, visual_qa.py | G5 | — |
+| sfxforge.py | G6 | — |

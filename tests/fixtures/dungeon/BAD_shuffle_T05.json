@@ -1,0 +1,83 @@
+{
+  "seed_policy": "seed salvo por campanha; layout persistido; versão do gerador no save",
+  "mandatory": [
+    "T01",
+    "T02",
+    [
+      "T03",
+      "T07"
+    ],
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "optional": [
+    "T08"
+  ],
+  "rooms": [
+    {
+      "id": "T01",
+      "title": "Vestíbulo",
+      "function": "teach",
+      "challenge": "switch_intro"
+    },
+    {
+      "id": "T02",
+      "title": "Câmara de pressão",
+      "function": "reinforce",
+      "challenge": "block_plate"
+    },
+    {
+      "id": "T03",
+      "title": "Galeria de espinhos",
+      "function": "combine",
+      "challenge": "mixed_encounter"
+    },
+    {
+      "id": "T04",
+      "title": "Ponte do santuário",
+      "function": "twist",
+      "challenge": "switch_bridge"
+    },
+    {
+      "id": "T05",
+      "title": "Recanto de repouso",
+      "function": "rest",
+      "challenge": "checkpoint"
+    },
+    {
+      "id": "T06",
+      "title": "Santuário da Cerva",
+      "function": "boss",
+      "challenge": "guardian"
+    },
+    {
+      "id": "T07",
+      "title": "Sala alternativa de raízes",
+      "function": "combine",
+      "challenge": "mixed_encounter"
+    },
+    {
+      "id": "T08",
+      "title": "Câmara de oferendas",
+      "function": "secret",
+      "challenge": "optional_chest"
+    }
+  ],
+  "constraints": [
+    "T05 imediatamente antes de T06",
+    "T01 antes de T02/T04",
+    "T08 opcional e retornável",
+    "T06 final; sem Insígnia pré-chefe",
+    "portas recíprocas com conectores compatíveis"
+  ],
+  "shuffle_range": [
+    1,
+    4
+  ],
+  "generator": "dungeon_forge/1 (ver tools/dungeon_forge.py)",
+  "room_size_tiles": [
+    30,
+    17
+  ]
+}

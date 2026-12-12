@@ -44,5 +44,16 @@
     }
   ],
   "reward_at": "T06",
-  "completion": "P01 aberto após libertar Cerva"
+  "completion": "P01 aberto após libertar Cerva",
+  "start": "V01",
+  "goal": "P01",
+  "final_reward": "insignia_passagem",
+  "grants": {
+    "M01": [
+      "miniboss_clear"
+    ],
+    "TEMPLE": [
+      "insignia_passagem"
+    ]
+  }
 }

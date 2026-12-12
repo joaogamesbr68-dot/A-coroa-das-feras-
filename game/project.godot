@@ -1,0 +1,48 @@
+; Engine configuration file.
+; A Coroa das Feras — VS01 (Godot 4.4.1, GDScript tipado)
+
+config_version=5
+
+[application]
+
+config/name="A Coroa das Feras"
+config/description="VS01 — Bosque da Raiz Alta e Templo da Cerva de Musgo"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/bg_color=Color(0.16, 0.24, 0.33, 1)
+boot_splash/show_image=false
+config/icon=""
+
+[autoload]
+
+Settings="*res://systems/settings.gd"
+GameState="*res://systems/game_state.gd"
+Sfx="*res://audio/sfx_player.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/inferred_declaration=0
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=8
+common/physics_jitter_fix=0.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.16, 0.24, 0.33, 1)
+2d/snap/snap_2d_transforms_to_pixel=false

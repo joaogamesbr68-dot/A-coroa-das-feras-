@@ -1,0 +1,113 @@
+"""Utilidades compartilhadas pelas CLIs ACF (níveis, PRNG, I/O determinístico).
+
+O PRNG xorshift32 aqui é espelhado bit a bit em game/systems/rng.gd para paridade
+Python <-> Godot (dungeon_forge e replays).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import platform
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS_VERSION = "1.0.0"
+
+SOLID_CHARS = {"#", "T", "R", "W", "H"}  # parede, mata/árvores, rocha, muro, casa
+WATER_CHARS = {"~"}
+DIRS = {"N": (0, -1), "S": (0, 1), "W": (-1, 0), "E": (1, 0)}
+OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
+
+
+def read_json(p: Path | str) -> Any:
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def write_json(p: Path | str, data: Any) -> None:
+    p = Path(p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+
+
+def stable_hash(data: Any) -> str:
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def env_info() -> dict:
+    return {"tools_version": TOOLS_VERSION, "python": platform.python_version(), "platform": sys.platform}
+
+
+def rel(p: Path | str) -> str:
+    p = Path(p).resolve()
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
+class XorShift32:
+    """PRNG determinístico (Marsaglia xorshift32). Espelhado em game/systems/rng.gd."""
+
+    def __init__(self, seed: int):
+        s = (int(seed) * 2654435761 + 0x9E3779B9) & 0xFFFFFFFF
+        self.state = s if s != 0 else 0x6D2B79F5
+
+    def next_u32(self) -> int:
+        x = self.state
+        x ^= (x << 13) & 0xFFFFFFFF
+        x ^= x >> 17
+        x ^= (x << 5) & 0xFFFFFFFF
+        self.state = x & 0xFFFFFFFF
+        return self.state
+
+    def randi(self, n: int) -> int:
+        if n <= 0:
+            raise ValueError("n must be > 0")
+        return self.next_u32() % n
+
+    def shuffle(self, items: list) -> list:
+        # Fisher-Yates determinístico (mesma ordem de chamadas no GDScript)
+        for i in range(len(items) - 1, 0, -1):
+            j = self.randi(i + 1)
+            items[i], items[j] = items[j], items[i]
+        return items
+
+
+class Level:
+    """Leitura de .lvl.json (schema J5) com acesso por célula."""
+
+    def __init__(self, data: dict, path: str = "<mem>"):
+        self.data = data
+        self.path = path
+        self.id = data["id"]
+        self.w = data["size_tiles"]["w"]
+        self.h = data["size_tiles"]["h"]
+        self.grid = data["grid"]
+        self.entities = data["entities"]
+        self.by_id = {e["id"]: e for e in self.entities}
+        legend = data.get("legend", {})
+        self.solid_chars = set(SOLID_CHARS) | {k for k, v in legend.items() if v in ("solid", "wall", "tree", "rock", "house")}
+        self.water_chars = set(WATER_CHARS) | {k for k, v in legend.items() if v == "water"}
+
+    @classmethod
+    def load(cls, path: Path | str) -> "Level":
+        return cls(read_json(path), rel(path))
+
+    def in_bounds(self, x: int, y: int) -> bool:
+        return 0 <= x < self.w and 0 <= y < self.h
+
+    def ch(self, x: int, y: int) -> str:
+        return self.grid[y][x]
+
+    def static_solid(self, x: int, y: int) -> bool:
+        if not self.in_bounds(x, y):
+            return True
+        return self.ch(x, y) in self.solid_chars
+
+    def is_water(self, x: int, y: int) -> bool:
+        return self.in_bounds(x, y) and self.ch(x, y) in self.water_chars
+
+    def ents(self, *types: str) -> list[dict]:
+        return [e for e in self.entities if e["type"] in types]

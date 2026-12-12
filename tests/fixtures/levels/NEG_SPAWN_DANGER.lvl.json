@@ -1,0 +1,75 @@
+{
+  "id": "NEG_SPAWN_DANGER",
+  "title": "Spawn perigoso",
+  "function": "teach",
+  "challenges": [
+    "switch_intro"
+  ],
+  "size_tiles": {
+    "w": 7,
+    "h": 4
+  },
+  "tile_px": 64,
+  "camera": {
+    "mode": "fixed",
+    "limits": [
+      0,
+      0,
+      448,
+      256
+    ]
+  },
+  "spawn": "spawn",
+  "exits": [
+    {
+      "id": "exit",
+      "to": "END_FIXTURE"
+    }
+  ],
+  "checkpoints": [],
+  "entities": [
+    {
+      "id": "spawn",
+      "type": "spawn",
+      "x": 1,
+      "y": 1,
+      "params": {}
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 5,
+      "y": 1,
+      "params": {}
+    },
+    {
+      "id": "boar",
+      "type": "enemy",
+      "x": 2,
+      "y": 2,
+      "params": {
+        "kind": "boar"
+      }
+    }
+  ],
+  "legend": {
+    "#": "solid",
+    ".": "floor",
+    "S": "spawn",
+    "E": "exit",
+    "D": "door",
+    "L": "lever",
+    "B": "block",
+    "P": "plate",
+    "K": "key"
+  },
+  "art_layer": "fixture",
+  "intended_route_notes": "Negativo: inimigo ao lado do spawn.",
+  "difficulty": 1,
+  "grid": [
+    "#######",
+    "#S...E#",
+    "#.....#",
+    "#######"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "start": "V01",
+  "goal": "P01",
+  "checks": {
+    "goal_blocked_before": true,
+    "goal_reachable_after": true,
+    "no_circular_requirement": true,
+    "return_to_start": true,
+    "save_reload_keeps_victory": true,
+    "reward_node_reachable_without_reward": true
+  },
+  "reachable_before": [
+    "B01",
+    "B02",
+    "M01",
+    "TEMPLE",
+    "V01"
+  ],
+  "reachable_after": [
+    "B01",
+    "B02",
+    "M01",
+    "P01",
+    "TEMPLE",
+    "V01"
+  ],
+  "flags_after": [
+    "insignia_passagem",
+    "miniboss_clear"
+  ],
+  "unreachable": [],
+  "grants_missing": [],
+  "no_return_from": [],
+  "status": "PASS",
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  }
+}

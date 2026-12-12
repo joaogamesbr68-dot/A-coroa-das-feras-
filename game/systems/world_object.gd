@@ -1,0 +1,387 @@
+class_name WorldObject
+extends Entity
+## Objetos de sala: saída, porta, porta de socket, alavanca, placa, bloco, reset, baú, checkpoint,
+## NPC, placa de texto, selo, portão de raízes, ponte, perigo, prop, portal.
+
+const COL := {
+	"ink": Color("#302A32"), "cream": Color("#F4E4BB"), "stone": Color("#A39488"), "stone_light": Color("#D9C7B4"),
+	"stone_dark": Color("#5E544B"), "leather": Color("#985D38"), "bark": Color("#7A4E3A"), "loot": Color("#EFC15A"),
+	"safe": Color("#70E4D8"), "danger": Color("#E53C9D"), "danger_dark": Color("#79335F"), "cape": Color("#356B58"),
+	"water": Color("#42B9BE"), "roof": Color("#C45D43"), "forest": Color("#355E55"), "moss": Color("#A9A83A"),
+}
+
+var active: bool = false      ## estado on/off (alavanca puxada, porta aberta, placa pressionada...)
+var origin: Vector2i
+var push_timer: int = 0
+var slide_from: Vector2 = Vector2.ZERO
+var slide_to: Vector2 = Vector2.ZERO
+var slide_t: int = 0
+var anim: int = 0
+var art: Node2D = null        ## nó de arte (G5); se nulo desenha greybox
+
+const SOLID_KINDS := ["lever", "reset", "chest", "checkpoint", "npc", "sign", "seal", "block", "statue"]
+
+func setup(p_world: World, p_room: Room, d: Dictionary) -> void:
+	super.setup(p_world, p_room, d)
+	origin = cell
+	team = 2
+	z_index = 0
+	match kind:
+		"plate", "exit", "spawn", "bridge", "hazard", "key", "portal":
+			z_index = -1
+		"socket_door":
+			_socket_offset()
+	solid_object = kind in SOLID_KINDS
+	if solid_object:
+		room.register_solid(self, cell)
+	if kind == "door" or kind == "root_gate" or kind == "socket_door":
+		_refresh_gate(true)
+	if kind == "lever":
+		active = room.has_flag(str(params.get("sets", "")))
+	if kind == "chest":
+		active = room.has_flag("opened:" + eid)
+	if kind == "plate":
+		active = room.has_flag(str(params.get("sets", ""))) and bool(params.get("latch", true))
+	queue_redraw()
+
+func _socket_offset() -> void:
+	var side := str(params.get("side", "S"))
+	match side:
+		"N", "S":
+			px = (cell.x + 1.0) * Room.TILE
+		_:
+			pass
+
+## --------------------------------------------------------------- portões
+func gate_should_open() -> bool:
+	match kind:
+		"door":
+			if params.get("open", false):
+				return true
+			var req := str(params.get("requires", ""))
+			if req == "room_clear":
+				return room.is_clear()
+			return room.has_flag(req)
+		"root_gate":
+			return room.has_flag("gate:" + eid)
+		"socket_door":
+			var st := str(params.get("state", "open"))
+			if st == "open":
+				return not world.arena_locked()
+			if st == "locked":
+				return room.is_clear()
+	return false
+
+func _gate_cells() -> Array[Vector2i]:
+	if kind == "socket_door":
+		return LevelLoader.socket_cells(room, str(params.get("side", "S")), cell)
+	var out: Array[Vector2i] = [cell]
+	for c: Array in params.get("cells", []):
+		var v := Vector2i(int(c[0]), int(c[1]))
+		if v != cell:
+			out.append(v)
+	return out
+
+func _refresh_gate(force: bool = false) -> void:
+	var should := gate_should_open()
+	if should == active and not force:
+		return
+	var was := active
+	active = should
+	solid_object = not active
+	for c: Vector2i in _gate_cells():
+		if solid_object:
+			room.register_solid(self, c)
+		else:
+			room.unregister_solid(c, self)
+	if not force and active and not was:
+		world.on_gate_opened(self)
+	queue_redraw()
+
+## --------------------------------------------------------------- tick
+func tick() -> void:
+	anim += 1
+	match kind:
+		"door", "root_gate", "socket_door":
+			_refresh_gate()
+		"block":
+			_tick_block()
+		"plate":
+			_tick_plate()
+		"hazard":
+			_tick_hazard()
+	if anim % 4 == 0 and kind in ["checkpoint", "seal", "portal", "lever", "plate", "chest"]:
+		queue_redraw()
+
+func _tick_plate() -> void:
+	var pressed := false
+	for e: Entity in room.entities:
+		if e is WorldObject and e.kind == "block" and e.cell == cell and e.slide_t == 0:
+			pressed = true
+	if str(params.get("by", "block")) == "any" and world.player and room.cell_at(Vector2(world.player.px, world.player.py)) == cell:
+		pressed = true
+	var latch := bool(params.get("latch", true))
+	var f := str(params.get("sets", ""))
+	if pressed and not active:
+		active = true
+		room.set_flag(f)
+		world.on_plate(self)
+		queue_redraw()
+	elif not pressed and active and not latch:
+		active = false
+		room.clear_flag_local(f)
+		queue_redraw()
+
+func _tick_block() -> void:
+	if slide_t > 0:
+		slide_t -= 1
+		var t := 1.0 - float(slide_t) / 12.0
+		px = lerpf(slide_from.x, slide_to.x, t)
+		py = lerpf(slide_from.y, slide_to.y, t)
+		return
+
+## chamado pelo jogador ao empurrar contra o bloco na direção dir (cardinal)
+func push(dir: Vector2i) -> bool:
+	if slide_t > 0:
+		return false
+	push_timer += 1
+	if push_timer < 10:
+		return false
+	push_timer = 0
+	var dest := cell + dir
+	if room.blocked(dest.x, dest.y) or room.static_kind(dest.x, dest.y) == Room.C_WATER:
+		return false
+	for e: Entity in room.entities:
+		if e is WorldObject and e.kind in ["hazard", "chest", "lever"] and e.cell == dest:
+			return false
+	room.unregister_solid(cell, self)
+	slide_from = Vector2(px, py)
+	cell = dest
+	room.register_solid(self, cell)
+	slide_to = room.cell_center(cell)
+	slide_t = 12
+	world.on_block_moved(self)
+	return true
+
+func reset_block() -> void:
+	if kind != "block":
+		return
+	room.unregister_solid(cell, self)
+	cell = origin
+	room.register_solid(self, cell)
+	px = room.cell_center(cell).x
+	py = room.cell_center(cell).y
+	slide_t = 0
+
+func _tick_hazard() -> void:
+	var period := int(params.get("period", 0))
+	if period > 0:
+		var phase := (world.tick_count + int(params.get("offset", 0))) % period
+		var up := phase < period / 2
+		if up != active:
+			active = up
+			queue_redraw()
+	else:
+		active = true
+	if active and world.player and world.player.alive:
+		var pc := room.cell_at(Vector2(world.player.px, world.player.py))
+		if pc == cell:
+			world.player.take_hit(1, Vector2(px, py), "hazard")
+
+func hazard_warning() -> bool:
+	var period := int(params.get("period", 0))
+	if period <= 0:
+		return false
+	var phase := (world.tick_count + int(params.get("offset", 0))) % period
+	return phase >= period - 30
+
+## --------------------------------------------------------------- interação
+func can_interact() -> bool:
+	match kind:
+		"lever":
+			return not active or bool(params.get("toggle", false))
+		"chest":
+			return not active
+		"checkpoint", "npc", "sign", "reset":
+			return true
+		"seal":
+			return not room.has_flag(str(params.get("sets", "")))
+		"root_gate":
+			return not active
+	return false
+
+func interact_prompt() -> String:
+	match kind:
+		"lever": return "Puxar"
+		"chest": return "Abrir"
+		"checkpoint": return "Descansar"
+		"npc": return "Conversar"
+		"sign": return "Ler"
+		"reset": return "Reiniciar blocos"
+		"seal": return "Tocar o selo"
+		"root_gate": return "Examinar"
+	return ""
+
+func interact(by: Entity) -> bool:
+	match kind:
+		"lever":
+			var f := str(params.get("sets", ""))
+			if bool(params.get("toggle", false)) and active:
+				active = false
+				room.clear_flag_local(f)
+			else:
+				active = true
+				room.set_flag(f)
+			world.on_lever(self)
+			queue_redraw()
+			return true
+		"chest":
+			active = true
+			room.set_flag("opened:" + eid)
+			world.on_chest(self, str(params.get("item", "")))
+			queue_redraw()
+			return true
+		"checkpoint":
+			world.on_checkpoint(self)
+			return true
+		"npc", "sign":
+			world.show_dialog(self)
+			return true
+		"reset":
+			for e: Entity in room.entities:
+				if e is WorldObject and e.kind == "block":
+					(e as WorldObject).reset_block()
+			world.on_reset(self)
+			return true
+		"seal":
+			room.set_flag(str(params.get("sets", "")))
+			world.on_seal(self)
+			queue_redraw()
+			return true
+		"root_gate":
+			if GameState.has_insignia():
+				open_root_gate()
+			else:
+				world.show_text(str(params.get("locked_text", "Raízes corrompidas e espinhosas fecham a passagem. Algum poder da floresta poderia acalmá-las.")))
+			return true
+	return false
+
+func open_root_gate() -> void:
+	room.set_flag("gate:" + eid)
+	if params.has("sets"):
+		room.set_flag(str(params["sets"]))
+	_refresh_gate()
+
+## --------------------------------------------------------------- visual greybox
+func _draw() -> void:
+	if art != null:
+		return
+	var T := float(Room.TILE)
+	var ink: Color = COL.ink
+	match kind:
+		"spawn", "exit":
+			pass
+		"door":
+			if not active:
+				_draw_cells_rect(COL.leather, ink)
+		"socket_door":
+			if not active:
+				var side := str(params.get("side", "S"))
+				var sz := Vector2(2 * T, T) if side in ["N", "S"] else Vector2(T, 3 * T)
+				var r := Rect2(-sz / 2.0, sz)
+				draw_rect(r, COL.stone_dark if params.get("state") == "open" else COL.danger_dark)
+				draw_rect(r, ink, false, 3.0)
+				draw_circle(Vector2.ZERO, 10, COL.safe if params.get("state") == "locked" else COL.stone)
+		"root_gate":
+			if not active:
+				_draw_cells_rect(COL.danger_dark, ink)
+				for i in range(5):
+					var a := i * 1.3
+					draw_line(Vector2(-26, -20 + i * 10), Vector2(26 * cos(a), 20 * sin(a)), COL.danger, 4)
+		"lever":
+			draw_rect(Rect2(-18, -10, 36, 20), COL.stone, true)
+			draw_rect(Rect2(-18, -10, 36, 20), ink, false, 2)
+			var ang := -0.7 if active else 0.7
+			draw_line(Vector2(0, 0), Vector2(sin(ang) * 26, -26), ink, 5)
+			draw_circle(Vector2(sin(ang) * 26, -26), 7, COL.loot)
+		"plate":
+			draw_rect(Rect2(-28, -28, 56, 56), COL.loot if active else COL.stone_dark)
+			draw_rect(Rect2(-28, -28, 56, 56), COL.loot, false, 3)
+		"block":
+			draw_rect(Rect2(-30, -46, 60, 60), COL.stone_light)
+			draw_rect(Rect2(-30, -46, 60, 60), ink, false, 3)
+			draw_rect(Rect2(-30, 2, 60, 12), COL.stone)
+		"reset":
+			draw_circle(Vector2(0, -12), 18, COL.stone_dark)
+			draw_arc(Vector2(0, -12), 10, 0.3, 5.5, 12, COL.safe, 3)
+		"chest":
+			draw_rect(Rect2(-26, -34, 52, 36), COL.leather if not active else COL.bark)
+			draw_rect(Rect2(-26, -34, 52, 36), ink, false, 3)
+			draw_rect(Rect2(-6, -22, 12, 10), COL.loot)
+		"checkpoint":
+			draw_rect(Rect2(-20, -60, 40, 64), COL.stone)
+			draw_rect(Rect2(-20, -60, 40, 64), ink, false, 3)
+			var pulse := 0.6 + 0.4 * sin(anim * 0.08)
+			draw_circle(Vector2(0, -36), 10, Color(COL.safe, pulse))
+		"npc":
+			draw_circle(Vector2(0, -60), 18, Color("#E9AB76"))
+			draw_rect(Rect2(-18, -44, 36, 44), Color(str(params.get("color", "#C45D43"))))
+			draw_rect(Rect2(-18, -44, 36, 44), ink, false, 2)
+		"sign":
+			draw_rect(Rect2(-22, -40, 44, 28), COL.leather)
+			draw_line(Vector2(0, -12), Vector2(0, 0), ink, 4)
+		"seal":
+			var lit := room.has_flag(str(params.get("sets", "")))
+			draw_circle(Vector2(0, -8), 26, COL.stone_dark)
+			draw_circle(Vector2(0, -8), 18, COL.safe if lit else Color(COL.safe, 0.3 + 0.2 * sin(anim * 0.1)))
+		"bridge":
+			for c: Array in params.get("cells", [[cell.x, cell.y]]):
+				var off := Vector2((int(c[0]) - cell.x) * T, (int(c[1]) - cell.y) * T)
+				if room.has_flag(str(params.get("requires", ""))):
+					draw_rect(Rect2(off - Vector2(T, T) / 2.0, Vector2(T, T)), COL.bark)
+					draw_rect(Rect2(off - Vector2(T, T) / 2.0, Vector2(T, T)), ink, false, 2)
+				else:
+					draw_rect(Rect2(off - Vector2(T, T) / 2.0 + Vector2(4, 24), Vector2(T - 8, 16)), Color(COL.bark, 0.35))
+		"hazard":
+			var c2: Color = COL.danger if active else (COL.danger_dark if hazard_warning() else Color(COL.danger_dark, 0.5))
+			for i in range(3):
+				for j in range(3):
+					var p := Vector2(-20 + i * 20, -20 + j * 20)
+					if active:
+						draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 6), p + Vector2(0, -10), p + Vector2(7, 6)]), c2)
+					else:
+						draw_circle(p, 4, c2)
+		"portal":
+			var pul := 0.5 + 0.5 * sin(anim * 0.1)
+			draw_circle(Vector2(0, -10), 34, Color(COL.safe, 0.35 + 0.3 * pul))
+			draw_arc(Vector2(0, -10), 34, 0, TAU, 32, COL.safe, 4)
+		"prop", "statue":
+			_draw_prop()
+
+func _draw_cells_rect(fill: Color, ink: Color) -> void:
+	var T := float(Room.TILE)
+	for c: Vector2i in _gate_cells():
+		var off := Vector2((c.x - cell.x) * T, (c.y - cell.y) * T)
+		draw_rect(Rect2(off - Vector2(T, T) / 2.0, Vector2(T, T)), fill)
+		draw_rect(Rect2(off - Vector2(T, T) / 2.0, Vector2(T, T)), ink, false, 3)
+
+func _draw_prop() -> void:
+	var t := str(params.get("art", "rock"))
+	var ink: Color = COL.ink
+	match t:
+		"tree":
+			draw_circle(Vector2(0, 0), 30, Color(0, 0, 0, 0.2))
+			draw_rect(Rect2(-12, -70, 24, 70), COL.bark)
+			draw_circle(Vector2(0, -120), 70, COL.forest)
+			draw_arc(Vector2(0, -120), 70, 0, TAU, 32, ink, 3)
+		"house":
+			var fw := float(params.get("fw", 4)) * 64.0
+			draw_rect(Rect2(-fw / 2, -150, fw, 150), COL.stone_light)
+			draw_rect(Rect2(-fw / 2 - 10, -230, fw + 20, 90), COL.roof)
+			draw_rect(Rect2(-fw / 2, -150, fw, 150), ink, false, 3)
+		"fountain":
+			draw_circle(Vector2(0, -10), 90, COL.stone)
+			draw_circle(Vector2(0, -10), 70, COL.water)
+		_:
+			draw_circle(Vector2(0, -16), 24, COL.stone)
+			draw_arc(Vector2(0, -16), 24, 0, TAU, 20, ink, 2)

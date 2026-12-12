@@ -11,3 +11,6 @@
 2026-12-12 | Orquestrador | Rasterização local via cairosvg 2.9.1 + Pillow 13 em venv (.venv, não versionado) | testado no preflight; alternativa Pillow puro.
 2026-12-12 | Orquestrador | Paleta v1.1 PROPOSTA (amostragem das CA): grama/musgo amarelo-oliva, pedra quente, +6 papéis | NEEDS_HUMAN_REVIEW; v1.0 no commit e3bb2cb; reverter = restaurar arquivo.
 2026-12-12 | Orquestrador | BRV01: download bloqueado pelo proxy (403); comparação direta NOT_RUN; não contornar | registro em reports/qa/brv01_download_report.json.
+2026-12-12 | Orquestrador | Simulação própria determinística (float64 em GDScript, colisão AABB×grade com sub-passos ≤16 px) em vez de CharacterBody2D | paridade exata com modelo Python e replays bit a bit; alternativa CharacterBody2D rejeitada (float32/ordem interna); reversível.
+2026-12-12 | Orquestrador | Salas do templo 30×17 tiles com sockets nos 4 lados; porta de saída trava até `room_clear`; layout por seed com caminho N/E/W (nunca S) e T08 lateral | garante portas recíprocas e ausência de sobreposição por construção; validado em 200 seeds.
+2026-12-12 | Orquestrador | Paridade PRNG xorshift32 + gerador Python/GDScript verificada (200/200 layouts idênticos) | evidência reports/qa/g1_engine_tests.log.
