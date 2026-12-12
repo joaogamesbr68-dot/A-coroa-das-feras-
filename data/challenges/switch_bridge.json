@@ -1,42 +1,80 @@
 {
   "id": "switch_bridge",
   "mechanics": [
-    "interagir"
+    "interagir",
+    "explorar"
   ],
   "category": "puzzle",
-  "teaching_goal": "ativar ponte, atravessar sem ficar preso",
+  "teaching_goal": "perceber que a alavanca muda a sala (ergue a ponte) e chegar ao selo na ilha",
   "prerequisites": [
     "switch_intro"
   ],
   "required_actions": [
-    "ativar ponte, atravessar sem ficar preso"
+    "contornar o fosso até lever_ponte (13 passos)",
+    "acionar a alavanca não alternável (ponte_erguida)",
+    "atravessar bridge_n até a ilha",
+    "ativar seal_santuario (35 passos com ponte)"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "Fosso em anel em volta de uma ilha central; a alavanca fica no anel externo, longe da ponte, e não pode ser desfeita (sem armadilha de alternância).",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 2,
+    "measured": {
+      "T04": {
+        "floor_tiles": 338,
+        "max_open_square": 7,
+        "objects": {
+          "bridge": 1,
+          "lever": 1,
+          "seal": 1
+        },
+        "enemies": {},
+        "steps_from_entry": {
+          "bridge_n": {
+            "bridges_down": 30,
+            "bridges_up": 30
+          },
+          "lever_ponte": {
+            "bridges_down": 13,
+            "bridges_up": 13
+          },
+          "seal_santuario": {
+            "bridges_down": null,
+            "bridges_up": 35
+          }
+        },
+        "water_tiles": 92
+      }
+    }
   },
   "margin": "comfortable",
   "risk": [
-    "softlock",
-    "oclusão"
+    "alavanca alternável prender o jogador na ilha (mitigado: toggle false; negativo NEG_T04_TOGGLE_TRAP)"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "ponte visível recolhida desde a entrada",
+    "corrente/cabo ligando alavanca e ponte",
+    "selo com brilho na ilha"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "ativar ponte, atravessar sem ficar preso",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "entrada segura no anel externo",
+  "exit_state": "flag selo_santuario; sockets destravados",
+  "checkpoint_policy": "sem perigo; nenhuma ação irreversível ruim",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "T01 (alavanca simples)",
+    "test": "T04: alavanca muda a geometria",
+    "mastery": "não usado na VS01"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS em todos os pares",
+    "selo inalcançável com ponte baixada (medido: steps_from_entry bridges_down = null)",
+    "negativo NEG_T04_TOGGLE_TRAP reprova"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T04"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve (pares socket→socket com retorno) — reports/level_validation/temple/solve/T04.json; dungeon_forge 200/200 — reports/level_validation/dungeon_200_rooms.log",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano"
+  }
 }

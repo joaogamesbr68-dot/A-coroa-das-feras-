@@ -4,37 +4,63 @@
     "interagir"
   ],
   "category": "puzzle",
-  "teaching_goal": "ativar alavanca e abrir porta",
+  "teaching_goal": "ver a alavanca da entrada, acioná-la e entender que ela abre as passagens da sala",
   "prerequisites": [],
   "required_actions": [
-    "ativar alavanca e abrir porta"
+    "andar 10 passos de tile da entrada sul até a alavanca",
+    "interagir com a alavanca (flag lever_vestibulo)",
+    "sair por um socket destravado"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "Alavanca no eixo da entrada sul, emoldurada por colunatas que guiam o olhar; nenhum perigo na sala; volta sempre livre.",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 2,
+    "measured": {
+      "T01": {
+        "floor_tiles": 398,
+        "max_open_square": 8,
+        "objects": {
+          "lever": 1
+        },
+        "enemies": {},
+        "steps_from_entry": {
+          "lever_vestibulo": {
+            "bridges_down": 10,
+            "bridges_up": 10
+          }
+        }
+      }
+    }
   },
   "margin": "comfortable",
   "risk": [
-    "softlock",
-    "oclusão"
+    "alavanca confundida com decoração",
+    "jogador não perceber que os sockets abriram"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "alavanca com contraste alto contra a laje",
+    "colunatas convergindo para a alavanca",
+    "som e brilho dos sockets ao destravar"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "ativar alavanca e abrir porta",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "entrada segura; nada a fazer além de olhar e andar",
+  "exit_state": "flag lever_vestibulo; sockets destravados (room_clear por flag)",
+  "checkpoint_policy": "sem checkpoint: falha impossível (sala sem perigo)",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "T01: alavanca isolada no eixo da entrada",
+    "test": "T04: alavanca fora do eixo que muda a geometria (ponte)",
+    "mastery": "alavanca combinada com selo e retorno (T04)"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS em todos os pares de sockets",
+    "alavanca visível da entrada sul (≤ 10 passos)",
+    "rota na engine sem debug (G4)"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T01"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve (pares socket→socket com retorno) — reports/level_validation/temple/solve/T01.json; dungeon_forge 200/200 — reports/level_validation/dungeon_200_rooms.log",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano"
+  }
 }

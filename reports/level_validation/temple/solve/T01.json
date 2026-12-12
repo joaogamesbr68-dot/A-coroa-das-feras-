@@ -1,0 +1,99 @@
+{
+  "level": "T01",
+  "status": "PASS",
+  "pairs": [
+    {
+      "entry": "N",
+      "exit": "S",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 19
+    },
+    {
+      "entry": "N",
+      "exit": "E",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 26
+    },
+    {
+      "entry": "N",
+      "exit": "W",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 25
+    },
+    {
+      "entry": "S",
+      "exit": "N",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 19
+    },
+    {
+      "entry": "S",
+      "exit": "E",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 28
+    },
+    {
+      "entry": "S",
+      "exit": "W",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 27
+    },
+    {
+      "entry": "E",
+      "exit": "N",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 26
+    },
+    {
+      "entry": "E",
+      "exit": "S",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 28
+    },
+    {
+      "entry": "E",
+      "exit": "W",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 34
+    },
+    {
+      "entry": "W",
+      "exit": "N",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 25
+    },
+    {
+      "entry": "W",
+      "exit": "S",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 27
+    },
+    {
+      "entry": "W",
+      "exit": "E",
+      "status": "PASS",
+      "return": "PASS",
+      "route_len": 34
+    }
+  ],
+  "assumptions": [],
+  "env": {
+    "tools_version": "1.0.0",
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "profile": "data/mechanics_profile.json",
+  "profile_source": "measured",
+  "mode": "topdown"
+}

@@ -15,8 +15,8 @@
     "game"
   ],
   "claimed_at": "2026-12-12T22:20:56Z",
-  "heartbeat_at": "2026-12-12T22:27:09Z",
-  "expires_at": "2026-12-13T06:27:09Z",
+  "heartbeat_at": "2026-12-12T22:29:34Z",
+  "expires_at": "2026-12-13T06:29:34Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -83,9 +83,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "G3: catálogo de inimigos (6 fichas-hipótese + regras de encontro) e enemy_catalog lint com fuga medida contra o herói; 12 testes"
+    },
+    {
+      "at": "2026-12-12T22:29:34Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "G3: catálogo de desafios concreto (salas, geometria medida, validação) + level_metrics; solve dos 8 templates versionado (8/8 exit 0)"
     }
   ],
-  "last_checkpoint": "G3: catálogo de inimigos (6 fichas-hipótese + regras de encontro) e enemy_catalog lint com fuga medida contra o herói; 12 testes",
+  "last_checkpoint": "G3: catálogo de desafios concreto (salas, geometria medida, validação) + level_metrics; solve dos 8 templates versionado (8/8 exit 0)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

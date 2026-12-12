@@ -6,37 +6,76 @@
     "libertar_guardia"
   ],
   "category": "boss",
-  "teaching_goal": "vencer dois estágios e libertar sem matar",
-  "prerequisites": [],
-  "required_actions": [
-    "vencer dois estágios e libertar sem matar"
+  "teaching_goal": "ler três padrões avisados em duas fases e libertar a Cerva, sem matá-la",
+  "prerequisites": [
+    "mixed_encounter"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "required_actions": [
+    "desviar da investida (lateral), do pisão (esquiva) e das linhas de raízes (faixa segura)",
+    "acertar nas janelas de recuperação",
+    "assistir à libertação; pegar a Insígnia",
+    "sair pelo portal_b01 até o bosque"
+  ],
+  "geometry_intent": "Arena octogonal com 4 pilares de cobertura parcial; quadrado livre de 12 tiles para manobra; portal ao norte só após a libertação.",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 3,
+    "measured": {
+      "T06": {
+        "floor_tiles": 370,
+        "max_open_square": 12,
+        "objects": {
+          "boss": 1,
+          "portal": 1
+        },
+        "enemies": {
+          "cerva": 1
+        },
+        "steps_from_entry": {
+          "cerva": {
+            "bridges_down": 8,
+            "bridges_up": 8
+          },
+          "portal_b01": {
+            "bridges_down": 11,
+            "bridges_up": 11
+          }
+        }
+      }
+    }
   },
-  "margin": "comfortable",
+  "margin": "challenge",
   "risk": [
-    "softlock",
-    "oclusão"
+    "pisão do centro exige esquiva (registrado em data/enemies/cerva.json)",
+    "pilar bloquear leitura da telegrafia",
+    "softlock se o portal não abrir (negativo NEG_T06_PORTAL_WALLED)"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "linha no chão na investida",
+    "anel crescente no pisão",
+    "rachaduras magenta nas linhas",
+    "barra de vida em 2 segmentos"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "vencer dois estágios e libertar sem matar",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "checkpoint T05 imediatamente antes; arena trava ao entrar",
+  "exit_state": "T06:room_clear, @cerva_libertada, Insígnia; portal_b01 aberto",
+  "checkpoint_policy": "morte volta a T05 com HP cheio; libertação é persistente",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "fase 1: três padrões com pausas 70–90 q",
+    "test": "fase 2: pausas 50 q, linhas em dobro",
+    "mastery": "Javali-Cerne (M01) antecipa a leitura de investida"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS com suposição de combate",
+    "enemy_catalog lint PASS (todo ataque evitável)",
+    "luta real na engine (G4) e playtest humano"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T06"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve (pares socket→socket com retorno) — reports/level_validation/temple/solve/T06.json; dungeon_forge 200/200 — reports/level_validation/dungeon_200_rooms.log",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano",
+    "combat": "SUPOSTO pelo solver (assume_defeat_enemies); validar na engine com inimigos reais no G4"
+  }
 }

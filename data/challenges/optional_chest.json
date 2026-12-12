@@ -5,37 +5,60 @@
     "interagir"
   ],
   "category": "secret",
-  "teaching_goal": "achar baú opcional",
+  "teaching_goal": "recompensar quem explora um socket lateral: baú de sementes douradas",
   "prerequisites": [],
   "required_actions": [
-    "achar baú opcional"
+    "entrar pela lateral (T08 só tem sockets S/E/W)",
+    "abrir chest_oferendas (12 passos)",
+    "voltar pelo mesmo socket"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "Câmara oval pequena (208 tiles de piso), baú ao fundo no eixo; nenhum perigo; retorno garantido.",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 2,
+    "measured": {
+      "T08": {
+        "floor_tiles": 208,
+        "max_open_square": 6,
+        "objects": {
+          "chest": 1
+        },
+        "enemies": {},
+        "steps_from_entry": {
+          "chest_oferendas": {
+            "bridges_down": 12,
+            "bridges_up": 12
+          }
+        }
+      }
+    }
   },
   "margin": "comfortable",
   "risk": [
-    "softlock",
-    "oclusão"
+    "sala opcional sem retorno (mitigado: goal+return no solver; negativo NEG_T08_CHEST_WALLED)"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "baú iluminado no eixo da entrada",
+    "socket lateral com marca discreta"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "achar baú opcional",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "opcional; acoplada a uma sala do caminho pelo seed",
+  "exit_state": "opened:chest_oferendas; item seeds (agricultor pode reagir no G4)",
+  "checkpoint_policy": "sem perigo",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "T08",
+    "test": "B02 (segredo do bosque, G4)",
+    "mastery": "—"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS objetivo+retorno",
+    "dungeon_forge: T08 retornável em 200/200"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T08"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve (pares socket→socket com retorno) — reports/level_validation/temple/solve/T08.json; dungeon_forge 200/200 — reports/level_validation/dungeon_200_rooms.log",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano"
+  }
 }

@@ -1,0 +1,280 @@
+{
+  "tool": "level_metrics",
+  "command": "challenges",
+  "result": "PASS",
+  "errors": [],
+  "challenges": {
+    "block_plate": {
+      "rooms": [
+        "T02"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "checkpoint": {
+      "rooms": [
+        "T05"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "guardian": {
+      "rooms": [
+        "T06"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "mixed_encounter": {
+      "rooms": [
+        "T03",
+        "T07"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "optional_chest": {
+      "rooms": [
+        "T08"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "root_gate": {
+      "rooms": [
+        "B01"
+      ],
+      "status": "PLANEJADO"
+    },
+    "switch_bridge": {
+      "rooms": [
+        "T04"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    },
+    "switch_intro": {
+      "rooms": [
+        "T01"
+      ],
+      "status": "TEMPLATE_VALIDADO"
+    }
+  },
+  "levels": {
+    "T01": {
+      "id": "T01",
+      "file": "levels/temple/T01.lvl.json",
+      "function": "teach",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 398,
+      "water_tiles": 0,
+      "hazard_tiles": 0,
+      "max_open_square": 8,
+      "objects": {
+        "lever": 1
+      },
+      "enemies": {},
+      "from": "socket S",
+      "steps_from_entry": {
+        "lever_vestibulo": {
+          "bridges_down": 10,
+          "bridges_up": 10
+        }
+      }
+    },
+    "T02": {
+      "id": "T02",
+      "file": "levels/temple/T02.lvl.json",
+      "function": "reinforce",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 386,
+      "water_tiles": 0,
+      "hazard_tiles": 0,
+      "max_open_square": 8,
+      "objects": {
+        "block": 2,
+        "plate": 1,
+        "reset": 2
+      },
+      "enemies": {},
+      "from": "socket S",
+      "steps_from_entry": {
+        "plate_main": {
+          "bridges_down": 26,
+          "bridges_up": 26
+        },
+        "reset_in": {
+          "bridges_down": 14,
+          "bridges_up": 14
+        },
+        "reset_out": {
+          "bridges_down": 9,
+          "bridges_up": 9
+        }
+      }
+    },
+    "T03": {
+      "id": "T03",
+      "file": "levels/temple/T03.lvl.json",
+      "function": "combine",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 398,
+      "water_tiles": 0,
+      "hazard_tiles": 14,
+      "max_open_square": 7,
+      "objects": {
+        "enemy": 3,
+        "hazard": 14
+      },
+      "enemies": {
+        "boar": 2,
+        "sprout": 1
+      },
+      "from": "socket S",
+      "steps_from_entry": {}
+    },
+    "T04": {
+      "id": "T04",
+      "file": "levels/temple/T04.lvl.json",
+      "function": "twist",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 338,
+      "water_tiles": 92,
+      "hazard_tiles": 0,
+      "max_open_square": 7,
+      "objects": {
+        "bridge": 1,
+        "lever": 1,
+        "seal": 1
+      },
+      "enemies": {},
+      "from": "socket S",
+      "steps_from_entry": {
+        "bridge_n": {
+          "bridges_down": 30,
+          "bridges_up": 30
+        },
+        "lever_ponte": {
+          "bridges_down": 13,
+          "bridges_up": 13
+        },
+        "seal_santuario": {
+          "bridges_down": null,
+          "bridges_up": 35
+        }
+      }
+    },
+    "T05": {
+      "id": "T05",
+      "file": "levels/temple/T05.lvl.json",
+      "function": "rest",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 402,
+      "water_tiles": 12,
+      "hazard_tiles": 0,
+      "max_open_square": 9,
+      "objects": {
+        "checkpoint": 1,
+        "sign": 1
+      },
+      "enemies": {},
+      "from": "socket S",
+      "steps_from_entry": {
+        "cp_recanto": {
+          "bridges_down": 7,
+          "bridges_up": 7
+        },
+        "sign_recanto": {
+          "bridges_down": 10,
+          "bridges_up": 10
+        }
+      }
+    },
+    "T06": {
+      "id": "T06",
+      "file": "levels/temple/T06.lvl.json",
+      "function": "boss",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 370,
+      "water_tiles": 0,
+      "hazard_tiles": 0,
+      "max_open_square": 12,
+      "objects": {
+        "boss": 1,
+        "portal": 1
+      },
+      "enemies": {
+        "cerva": 1
+      },
+      "from": "socket S",
+      "steps_from_entry": {
+        "cerva": {
+          "bridges_down": 8,
+          "bridges_up": 8
+        },
+        "portal_b01": {
+          "bridges_down": 11,
+          "bridges_up": 11
+        }
+      }
+    },
+    "T07": {
+      "id": "T07",
+      "file": "levels/temple/T07.lvl.json",
+      "function": "combine",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 382,
+      "water_tiles": 0,
+      "hazard_tiles": 0,
+      "max_open_square": 6,
+      "objects": {
+        "enemy": 3
+      },
+      "enemies": {
+        "moth": 2,
+        "stone_guardian": 1
+      },
+      "from": "socket S",
+      "steps_from_entry": {}
+    },
+    "T08": {
+      "id": "T08",
+      "file": "levels/temple/T08.lvl.json",
+      "function": "secret",
+      "size": [
+        30,
+        17
+      ],
+      "floor_tiles": 208,
+      "water_tiles": 0,
+      "hazard_tiles": 0,
+      "max_open_square": 6,
+      "objects": {
+        "chest": 1
+      },
+      "enemies": {},
+      "from": "socket S",
+      "steps_from_entry": {
+        "chest_oferendas": {
+          "bridges_down": 12,
+          "bridges_up": 12
+        }
+      }
+    }
+  }
+}

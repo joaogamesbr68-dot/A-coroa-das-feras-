@@ -4,14 +4,16 @@
     "insignia_passagem"
   ],
   "category": "gating",
-  "teaching_goal": "abrir portão do bosque após vitória",
+  "teaching_goal": "voltar ao bosque com a Insígnia e abrir o portão de raízes marcado (P01)",
   "prerequisites": [
     "guardian"
   ],
   "required_actions": [
-    "abrir portão do bosque após vitória"
+    "sair do templo pelo portal até B01",
+    "usar a Insígnia no portão de raízes (insignia_passagem)",
+    "atravessar até P01 (fim da VS01)"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "Portão de raízes visível desde a primeira passagem por B01 (promessa), trancado até a Insígnia.",
   "geometry_tiles": {
     "min_clearance": 2
   },
@@ -21,13 +23,12 @@
     "oclusão"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "raízes magenta com marca da Insígnia",
+    "o portão já aparece antes do templo"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "abrir portão do bosque após vitória",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "Insígnia obtida em T06",
+  "exit_state": "P01 aberto; VS01 concluída",
+  "checkpoint_policy": "vitória e Insígnia persistentes no save",
   "variants": {
     "intro": "isolado",
     "test": "com obstáculo",
@@ -38,5 +39,12 @@
     "feedback claro",
     "negativo detectado"
   ],
-  "status": "PLANEJADO"
+  "status": "PLANEJADO",
+  "rooms": [
+    "B01"
+  ],
+  "validation": {
+    "navigation": "world_validator PASS no grafo (reports/level_validation/world.json); sala B01 a construir no G4",
+    "engine_route": "NOT_RUN — G4"
+  }
 }

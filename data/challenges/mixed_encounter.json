@@ -5,37 +5,78 @@
     "esquivar"
   ],
   "category": "combat",
-  "teaching_goal": "vencer inimigos distintos com rota de fuga",
+  "teaching_goal": "vencer inimigos de papéis diferentes lendo telegrafias, sem ficar encurralado",
   "prerequisites": [],
   "required_actions": [
-    "vencer inimigos distintos com rota de fuga"
+    "derrotar todos os inimigos (clear enemies → room_clear)",
+    "T03: atravessar espinhos temporizados (período 120 q, fases alternadas)",
+    "T07: chegar à mariposa voadora e flanquear o guardião blindado"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "T03: galeria com duas naves e espinhos nos vãos (fuga sempre por uma nave). T07: três faixas de raízes que quebram linha de tiro das mariposas e dão cobertura contra o guardião.",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 2,
+    "measured": {
+      "T03": {
+        "floor_tiles": 398,
+        "max_open_square": 7,
+        "objects": {
+          "enemy": 3,
+          "hazard": 14
+        },
+        "enemies": {
+          "boar": 2,
+          "sprout": 1
+        },
+        "steps_from_entry": {},
+        "hazard_tiles": 14
+      },
+      "T07": {
+        "floor_tiles": 382,
+        "max_open_square": 6,
+        "objects": {
+          "enemy": 3
+        },
+        "enemies": {
+          "moth": 2,
+          "stone_guardian": 1
+        },
+        "steps_from_entry": {}
+      }
+    }
   },
-  "margin": "comfortable",
+  "margin": "challenge",
   "risk": [
-    "softlock",
-    "oclusão"
+    "dois ataques simultâneos (mitigado: 2 fichas de agressão)",
+    "espinho no meio de investida",
+    "voador fora de alcance"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "telegrafia de cada inimigo (data/enemies)",
+    "espinhos com aviso de 30 q antes de subir",
+    "silhuetas distintas por papel"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "vencer inimigos distintos com rota de fuga",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "entrada segura: inimigos a ≥ 5 tiles das entradas (enemy_catalog lint)",
+  "exit_state": "room_clear por inimigos; sockets destravados",
+  "checkpoint_policy": "morte volta ao último checkpoint (T05 ou entrada do templo); inimigos comuns resetam",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "T03: javalis + broto com espinhos temporizados",
+    "test": "T07 (alternativa de T03): voadoras + guardião blindado entre raízes",
+    "mastery": "combinação na arena da Cerva (T06)"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS com suposição de combate registrada",
+    "enemy_catalog lint PASS",
+    "combate validado na engine com inimigos reais (G4)"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T03",
+    "T07"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve em T03, T07 (reports/level_validation/temple/solve/); dungeon_forge 200/200 (reports/level_validation/dungeon_200_rooms.log)",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano",
+    "combat": "SUPOSTO pelo solver (assume_defeat_enemies); validar na engine com inimigos reais no G4"
+  }
 }

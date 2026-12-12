@@ -4,37 +4,66 @@
     "interagir"
   ],
   "category": "rest",
-  "teaching_goal": "ativar descanso",
+  "teaching_goal": "respirar antes do chefe: ativar o checkpoint e ler a placa",
   "prerequisites": [],
   "required_actions": [
-    "ativar descanso"
+    "interagir com cp_recanto (7 passos)",
+    "opcional: ler sign_recanto"
   ],
-  "geometry_intent": "Área de manobra medida no G2; saída e reset acessíveis.",
+  "geometry_intent": "Sala calma com espelho d'água e pilares de canto; nenhum perigo; checkpoint perto da entrada.",
   "geometry_tiles": {
-    "min_clearance": 2
+    "min_clearance": 2,
+    "measured": {
+      "T05": {
+        "floor_tiles": 402,
+        "max_open_square": 9,
+        "objects": {
+          "checkpoint": 1,
+          "sign": 1
+        },
+        "enemies": {},
+        "steps_from_entry": {
+          "cp_recanto": {
+            "bridges_down": 7,
+            "bridges_up": 7
+          },
+          "sign_recanto": {
+            "bridges_down": 10,
+            "bridges_up": 10
+          }
+        },
+        "water_tiles": 12
+      }
+    }
   },
   "margin": "comfortable",
   "risk": [
-    "softlock",
-    "oclusão"
+    "jogador passar direto sem ativar (mitigado: checkpoint no caminho)"
   ],
   "readability_cues": [
-    "ícone contextual",
-    "silhueta",
-    "contraste"
+    "luz quente sobre o checkpoint",
+    "água parada e música calma",
+    "placa com humor"
   ],
-  "entry_state": "entrada segura; requisitos anteriores satisfeitos",
-  "exit_state": "ativar descanso",
-  "checkpoint_policy": "entrada segura e checkpoint antes de chefe",
+  "entry_state": "sem inimigos",
+  "exit_state": "checkpoint ativo; sala sempre limpa (clear none)",
+  "checkpoint_policy": "este é o checkpoint antes do chefe (ordem T05 antes de T06 garantida pelo dungeon_forge)",
   "variants": {
-    "intro": "isolado",
-    "test": "com obstáculo",
-    "mastery": "combinado sem regra nova"
+    "intro": "T05",
+    "test": "—",
+    "mastery": "—"
   },
   "acceptance": [
-    "rota sem debug",
-    "feedback claro",
-    "negativo detectado"
+    "solver PASS em todos os pares",
+    "dungeon_forge: T05 antes de T06 em 200/200 seeds"
   ],
-  "status": "PLANEJADO"
+  "status": "TEMPLATE_VALIDADO",
+  "rooms": [
+    "T05"
+  ],
+  "validation": {
+    "navigation": "PASS level_lab solve (pares socket→socket com retorno) — reports/level_validation/temple/solve/T05.json; dungeon_forge 200/200 — reports/level_validation/dungeon_200_rooms.log",
+    "engine_route": "NOT_RUN — G4 (percorrer pares de sockets na engine)",
+    "playtest": "NOT_RUN — G4/G7 humano"
+  }
 }
