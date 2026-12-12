@@ -1,15 +1,13 @@
 {
   "protocol": "PCM01/1.0",
   "branch": "desenvolvimento",
-  "state": "em_uso",
-  "holder": "instancia-A",
-  "task": "PCM01: correção da referência do checkpoint (tag recusada pelo proxy)",
-  "paths": [
-    "docs/pcm"
-  ],
+  "state": "livre",
+  "holder": null,
+  "task": null,
+  "paths": [],
   "claimed_at": "2026-12-12T22:14:32Z",
   "heartbeat_at": "2026-12-12T22:14:54Z",
-  "expires_at": "2026-12-12T23:14:54Z",
+  "expires_at": null,
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -52,9 +50,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "PCM01: checkpoint referenciado por hash 830704c; push de tag recusado pelo proxy git (HTTP 403), registrado como limitação 8"
+    },
+    {
+      "at": "2026-12-12T22:14:59Z",
+      "event": "release",
+      "instance": "instancia-A",
+      "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
     }
   ],
   "last_checkpoint": "PCM01: checkpoint referenciado por hash 830704c; push de tag recusado pelo proxy git (HTTP 403), registrado como limitação 8",
-  "released_at": "2026-12-12T22:12:11Z",
-  "note": "migração PCM01 concluída e validada; próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
+  "released_at": "2026-12-12T22:14:59Z",
+  "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
