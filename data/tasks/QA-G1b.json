@@ -4,7 +4,7 @@
  "project_id": "ACF",
  "assigned_to": "qa-regressao",
  "inputs": {
-  "commit": "47e002a",
+  "commit": "2729776",
   "previous_review": "reports/qa/independent/G1_review.md",
   "spec": "tools/TOOLS_SPEC.md",
   "format": "levels/FORMAT.md",
@@ -13,7 +13,9 @@
    "reports/qa/g1b_unittests.log",
    "reports/qa/g1b_engine_tests.log",
    "reports/level_validation/engine_routes.log"
-  ]
+  ],
+  "previous_partial": "reports/qa/independent/G1b (tentativa interrompida em 2026-12-12; reproduzir, não confiar)",
+  "triage": "docs/pcm/achados_G1b_parciais.md"
  },
  "constraints": {
   "editable_paths": [
@@ -35,16 +37,30 @@
  "acceptance": [
   "cada achado anterior reexecutado com exit real",
   "pelo menos 3 novos negativos independentes",
-  "veredito PASS/FAIL técnico justificado"
+  "veredito PASS/FAIL técnico justificado",
+  "confirmar ou refutar D1–D9 de docs/pcm/achados_G1b_parciais.md com reprodução própria",
+  "revalidar no commit atual as mudanças do solver feitas no G3 (pares socket→socket, EXIT, goal+return)"
  ],
  "outputs": [
   "reports/qa/independent/G1b/review.md"
  ],
  "depends_on": [],
- "status": "blocked",
+ "status": "in_progress",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
  ],
- "blocked_reason": "INTERROMPIDA em 2026-12-12 por limite de uso da API (HTTP 429) antes do parecer; evidência parcial em reports/qa/independent/G1b; triagem do orquestrador em docs/pcm/achados_G1b_parciais.md. Relançar com revisor novo."
+ "relaunched_at": "2026-12-12 (instancia-A, revisor novo)",
+ "history": [
+  {
+   "at": "2026-12-12",
+   "event": "blocked",
+   "note": "interrompida por HTTP 429 antes do parecer"
+  },
+  {
+   "at": "2026-12-12",
+   "event": "relaunched",
+   "note": "revisor novo no commit 2729776"
+  }
+ ]
 }

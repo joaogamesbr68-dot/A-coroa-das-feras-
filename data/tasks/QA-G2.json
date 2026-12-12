@@ -4,14 +4,15 @@
  "project_id": "ACF",
  "assigned_to": "qa-regressao",
  "inputs": {
-  "commit": "47e002a",
+  "commit": "2729776",
   "logs": [
    "reports/mechanics/g2_movement.log",
    "reports/mechanics/g2_combat.log"
   ],
   "profile": "data/mechanics_profile.json",
   "params": "data/controller_params.json",
-  "captures": "reports/mechanics/captures"
+  "captures": "reports/mechanics/captures",
+  "previous_partial": "reports/qa/independent/G2 (tentativa interrompida em 2026-12-12; reproduzir, não confiar)"
  },
  "constraints": {
   "editable_paths": [
@@ -40,10 +41,22 @@
   "reports/qa/independent/G2/review.md"
  ],
  "depends_on": [],
- "status": "blocked",
+ "status": "in_progress",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
  ],
- "blocked_reason": "INTERROMPIDA em 2026-12-12 por limite de uso da API (HTTP 429) após reproduzir a base; evidência parcial em reports/qa/independent/G2. Relançar com revisor novo."
+ "relaunched_at": "2026-12-12 (instancia-A, revisor novo)",
+ "history": [
+  {
+   "at": "2026-12-12",
+   "event": "blocked",
+   "note": "interrompida por HTTP 429 antes do parecer"
+  },
+  {
+   "at": "2026-12-12",
+   "event": "relaunched",
+   "note": "revisor novo no commit 2729776"
+  }
+ ]
 }
