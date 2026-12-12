@@ -1,0 +1,49 @@
+{
+ "task_id": "QA-G1b",
+ "objective": "Re-revisão independente do G1 após a remediação G1b: confirmar correção dos achados B1–B3, R1, R2, R5, R6, R7, R10, R11, R13 da QA-G1 e procurar novos falsos PASS, em cópia limpa do commit.",
+ "project_id": "ACF",
+ "assigned_to": "qa-regressao",
+ "inputs": {
+  "commit": "47e002a",
+  "previous_review": "reports/qa/independent/G1_review.md",
+  "spec": "tools/TOOLS_SPEC.md",
+  "format": "levels/FORMAT.md",
+  "logs": [
+   "reports/qa/g1b_cli.log",
+   "reports/qa/g1b_unittests.log",
+   "reports/qa/g1b_engine_tests.log",
+   "reports/level_validation/engine_routes.log"
+  ]
+ },
+ "constraints": {
+  "editable_paths": [
+   "reports/qa/independent/G1b"
+  ],
+  "forbidden_paths": [
+   "tools",
+   "game",
+   "levels",
+   "data",
+   "docs",
+   "tests",
+   "art",
+   "examples",
+   "schemas"
+  ],
+  "max_iterations": 1
+ },
+ "acceptance": [
+  "cada achado anterior reexecutado com exit real",
+  "pelo menos 3 novos negativos independentes",
+  "veredito PASS/FAIL técnico justificado"
+ ],
+ "outputs": [
+  "reports/qa/independent/G1b/review.md"
+ ],
+ "depends_on": [],
+ "status": "in_progress",
+ "evidence": [],
+ "decision_refs": [
+  "docs/decisions.md"
+ ]
+}

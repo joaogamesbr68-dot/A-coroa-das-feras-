@@ -1,0 +1,48 @@
+{
+ "task_id": "QA-G2",
+ "objective": "Revisão técnica independente do G2 (laboratório de movimento e combate na engine): reexecutar paridade engine/modelo, medição, combat_lab e capturas em cópia limpa; testes de mutação de parâmetros; avaliar se as conclusões do perfil são sustentadas pela evidência.",
+ "project_id": "ACF",
+ "assigned_to": "qa-regressao",
+ "inputs": {
+  "commit": "47e002a",
+  "logs": [
+   "reports/mechanics/g2_movement.log",
+   "reports/mechanics/g2_combat.log"
+  ],
+  "profile": "data/mechanics_profile.json",
+  "params": "data/controller_params.json",
+  "captures": "reports/mechanics/captures"
+ },
+ "constraints": {
+  "editable_paths": [
+   "reports/qa/independent/G2"
+  ],
+  "forbidden_paths": [
+   "tools",
+   "game",
+   "levels",
+   "data",
+   "docs",
+   "tests",
+   "art",
+   "examples",
+   "schemas"
+  ],
+  "max_iterations": 1
+ },
+ "acceptance": [
+  "paridade e medição reexecutadas com exit real",
+  "pelo menos 3 mutações detectadas (ou lacuna registrada)",
+  "capturas abertas",
+  "veredito técnico (feel fica para revisão humana)"
+ ],
+ "outputs": [
+  "reports/qa/independent/G2/review.md"
+ ],
+ "depends_on": [],
+ "status": "in_progress",
+ "evidence": [],
+ "decision_refs": [
+  "docs/decisions.md"
+ ]
+}
