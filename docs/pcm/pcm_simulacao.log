@@ -1,0 +1,64 @@
+## [B] pcm claim --instance instancia-B --task teste --hours 1
+NEGADO: posse de instancia-A até 2026-12-13T05:55:00Z (tarefa: PCM01: migração e teste de recuperação). Aguarde a liberação.
+   -> exit=3
+## [A] pcm release --instance instancia-A --note fim da migração (sim)
+OK posse liberada (304bdf9)
+   -> exit=0
+## [B] pcm claim --instance instancia-B --task G3 catálogo --hours 1
+OK posse de desenvolvimento para instancia-B até 2026-12-12T23:04:53Z
+   -> exit=0
+## [A] pcm claim --instance instancia-A --task tentativa --hours 1
+NEGADO: posse de instancia-B até 2026-12-12T23:04:53Z (tarefa: G3 catálogo). Aguarde a liberação.
+   -> exit=3
+## [A] pcm checkpoint --instance instancia-A -m não detentor
+NEGADO: instancia-A não detém a posse (detentor: instancia-B, estado: em_uso)
+   -> exit=3
+## [B] pcm checkpoint --instance instancia-B -m sim: etapa 1 --hours 1
+OK checkpoint publicado em desenvolvimento (eda0fed); 1 arquivo(s)
+   -> exit=0
+## [B] pcm release --instance instancia-B --note sim: liberação
+OK posse liberada (168d49b)
+   -> exit=0
+## corrida A:
+OK posse de desenvolvimento para instancia-A até 2026-12-13T06:04:54Z
+exit=0
+## corrida B:
+CORRIDA: push rejeitado (outra instância publicou primeiro). Trava local descartada.
+remote: error: cannot lock ref 'refs/heads/desenvolvimento': is at b0f6c29eaa872cca606a40e98e5c6c63619db8c9 but expected 168d49be7c7568155f14043ccbf6e1162b4fbf1e        
+To <sim>/origin.git
+ ! [remote rejected] desenvolvimento -> desenvolvimento (failed to up
+exit=4
+b0f6c29 sim-A: PCM01: posse — instancia-A: corrida
+168d49b sim-B: PCM01: libera posse — instancia-B: sim: liberação
+eda0fed sim-B: checkpoint: sim: etapa 1
+c5455b5 sim-B: PCM01: posse — instancia-B: G3 catálogo
+304bdf9 sim-A: PCM01: libera posse — instancia-A: fim da migração (sim)
+30e9c56 ACF Studio (Claude Code): PCM01: correções do teste de recuperação — templates sincronizados na engine, teste sem literais sensíveis
+865c0ba ACF Studio (Claude Code): PCM01: protocolo de continuidade multinstância, checkpoint operacional e ferramenta de posse
+0a53371 ACF Studio (Claude Code): PCM01: portabilidade — dependências fixadas, tools/setup_env.sh, $GODOT nas ferramentas
+## [B] pcm status
+branch atual: desenvolvimento  HEAD 168d49b  (branch de desenvolvimento: desenvolvimento)
+origin/desenvolvimento: ahead=0 behind=2
+árvore: limpa
+posse: LIVRE (última liberação: 2026-12-12T22:04:54Z; nota: sim: liberação)
+gates: G0=NEEDS_HUMAN_REVIEW  G1=FAIL  G2=NOT_RUN  G3=NOT_RUN  G4=NOT_RUN  G5=NOT_RUN  G6=NOT_RUN  G7=NOT_RUN
+checkpoint: PCM01-migracao (2026-12-12)
+próximo passo: Retomar: ambiente, posse, linha de base; relançar QA-G1b e QA-G2 (independentes) e seguir G3 em paralelo
+   $ tools/setup_env.sh
+   $ .venv/bin/python tools/pcm.py verify
+   $ .venv/bin/python tools/pcm.py status
+   $ .venv/bin/python tools/pcm.py claim --instance instancia-B --task "QA-G1b/QA-G2 + G3 catálogo" --paths reports/qa/independent data/enemies data/challenges schemas docs levels tools tests
+   $ tools/godot_test.sh
+   $ .venv/bin/python -m unittest discover -s tests/tools -q
+   -> exit=0
+## [B] pcm claim --instance instancia-B --task após expiração --hours 1
+NEGADO: posse expirada de instancia-A; confirme com --take-expired (registrado no histórico)
+   -> exit=3
+## [B] pcm claim --instance instancia-B --task após expiração --hours 1 --take-expired
+OK posse de desenvolvimento para instancia-B até 2026-12-12T23:05:03Z
+   -> exit=0
+[('checkpoint', 'instancia-B'), ('release', 'instancia-B'), ('claim', 'instancia-A'), ('take_expired', 'instancia-B')]
+## dirty tree claim
+## [A] pcm claim --instance instancia-A --task x
+NEGADO: árvore com alterações não commitadas; commit/stash antes de reivindicar
+   -> exit=3

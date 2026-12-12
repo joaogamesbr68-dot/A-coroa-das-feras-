@@ -75,7 +75,7 @@ Impacto nos templates do templo:
 - Revalidar todos na engine depois de alinhar a semântica.
 
 **Outros problemas:**
-- As salas do templo foram validadas só no solver. Não há teste de engine de sala com sockets; isso fica para o G4.
+- Salas do templo: sincronizadas em `game/levels/temple/` (faltavam; o teste de recuperação detectou) e carregam na engine (fumaça de 60 ticks, 8/8 REPLAY PASS). Os pares socket→socket ainda não foram percorridos na engine; isso fica para o G4.
 - Inimigos boar/sprout/moth/stone_guardian/boar_core/cerva ainda não existem em `game/enemies/` (fallback para dummy).
 - `dungeon_forge validate` com salas leva ~2 min (o T02 domina: 24 buscas de ~2,3 s). Aceitável; pode virar cache por hash de template.
 - `tools/level_lab.py redundancy` só compara salas da mesma `function`. A semelhança T03/T05/T06 (pilares de canto) foi pega no olho e corrigida. Considerar comparação entre funções.

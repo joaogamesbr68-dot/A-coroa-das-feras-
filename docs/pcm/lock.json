@@ -8,14 +8,21 @@
     "*"
   ],
   "claimed_at": "2026-12-12T21:55:00Z",
-  "heartbeat_at": "2026-12-12T21:55:00Z",
-  "expires_at": "2026-12-13T05:55:00Z",
+  "heartbeat_at": "2026-12-12T22:05:47Z",
+  "expires_at": "2026-12-13T06:05:47Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
       "event": "claim",
       "instance": "instancia-A",
       "note": "implantação do PCM01"
+    },
+    {
+      "at": "2026-12-12T22:05:47Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "PCM01: README raiz, simulação do protocolo de posse (11 casos), nota de engine no CHECKPOINT"
     }
-  ]
+  ],
+  "last_checkpoint": "PCM01: README raiz, simulação do protocolo de posse (11 casos), nota de engine no CHECKPOINT"
 }
