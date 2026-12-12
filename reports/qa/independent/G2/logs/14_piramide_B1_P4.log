@@ -1,0 +1,56 @@
+## 2026-12-12T22:39:24+00:00 B1_both_no_corner — resto da pirâmide (cópia mutada tmp/clean_raw/m_B1_both_no_corner)
+$ tools/godot_test.sh
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+exit=0
+$ .venv/bin/python -m pytest -q tests/tools
+/home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_B1_both_no_corner/.venv/bin/python: No module named pytest
+exit=0
+## 2026-12-12T22:39:31+00:00 P4_collider70 — resto da pirâmide (cópia mutada tmp/clean_raw/m_P4_collider70)
+$ tools/godot_test.sh
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 6/6
+exit=0
+$ .venv/bin/python -m pytest -q tests/tools
+/home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_P4_collider70/.venv/bin/python: No module named pytest
+exit=0
+(pytest ausente no venv: 'No module named pytest' -> exit da linha acima é do tail, não do teste; repetido com unittest, que é o framework dos testes)
+## 2026-12-12T22:39:45+00:00 B1_both_no_corner
+$ .venv/bin/python -m unittest discover -s tests/tools
+----------------------------------------------------------------------
+Ran 46 tests in 18.974s
+
+OK
+exit=0
+## 2026-12-12T22:40:04+00:00 P4_collider70
+$ .venv/bin/python -m unittest discover -s tests/tools
+----------------------------------------------------------------------
+Ran 46 tests in 18.914s
+
+OK
+exit=0
+
+(correção: nos blocos acima 'exit=' capturou o exit do tail; repetido abaixo com o exit real do comando)
+B1_both_no_corner: tools/godot_test.sh exit=0 (TESTS PASS: 6/6); unittest discover tests/tools exit=0 (Ran 46 tests in 18.557s OK )
+P4_collider70: tools/godot_test.sh exit=0 (TESTS PASS: 6/6); unittest discover tests/tools exit=0 (Ran 46 tests in 18.964s OK )
+CONTROLE base (tmp/clean, sem mutação): tools/godot_test.sh exit=0 (TESTS PASS: 6/6); unittest exit=0 (Ran 46 tests in 18.818s OK )

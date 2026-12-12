@@ -1,5 +1,5 @@
-$ .venv/bin/python tools/combat_lab.py run  # cwd=tmp/clean (cópia 47e002a)
-2026-12-12T18:17:23Z
+# 2026-12-12T22:25:01+00:00 cwd=/home/user/acf/reports/qa/independent/G2/tmp/clean
+$ .venv/bin/python tools/combat_lab.py run
 PASS combo_edge: {"start_x": 1047.6667, "hits": 2, "hit_ticks": [61, 75]} [REPLAY PASS ticks=123 area=LAB01 hp=5 deaths=0 ]
 PASS combo_hits: {"hits": 2, "hit_ticks": [16, 33], "w1": [16, 20], "w2_nominal": [30, 34]} [REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 ]
 PASS death_respawn: {"down_tick": 34, "respawn_tick": 128, "reenter_tick": 129, "death_to_control_frames": 95, "death_to_control_s": 1.58, "final_hp": 1} [REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 ]
@@ -15,8 +15,4 @@ PASS spikes_dodge_late: {"hurts": 1} [REPLAY PASS ticks=123 area=LAB01 hp=4 deat
 PASS spikes_walk: {"hurts": 2, "srcs": ["hazard"]} [REPLAY PASS ticks=102 area=LAB01 hp=3 deaths=0 ]
 PASS whiff_back: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
 PASS combat_lab 14/14 -> reports/mechanics/combat/combat_lab.json
-exit=0
-
-real	0m42.140s
-user	0m6.350s
-sys	0m0.656s
+exit=0  duração=41s

@@ -1,9 +1,43 @@
-## 2026-12-12T18:16:22Z cópia limpa: git archive 47e002a -> tmp/clean
-$ .venv/bin/python tools/asset_sync.py sync
-PASS sync: 18 arquivos, 0 alterados
+# setup 2026-12-12T22:22:56+00:00
+$ git -C /home/user/acf rev-parse 2729776
+27297761a335a38d5020f02bf1fd656fd55f852a
 exit=0
-$ timeout 300 godot --headless --path game --import
+$ mkdir -p tmp/clean && git -C /home/user/acf archive 2729776 | tar -x -C tmp/clean
+exit=0/0
+$ git check-ignore reports/qa/independent/G2/tmp/clean
+.gitignore:16:reports/qa/independent/*/tmp/clean/	reports/qa/independent/G2/tmp/clean
 exit=0
-loading_editor_layout: begin: Loading editor steps: 5
-	loading_editor_layout: step 0: Loading editor layout...
-loading_editor_layout: end
+$ godot --version
+4.4.1.stable.official.49a5bc7b6
+exit=0
+$ .venv/bin/python --version
+Python 3.13.18
+exit=0
+$ diff de 2729776..HEAD em caminhos do G2
+exit=0
+Nota: tentativa anterior movida para tmp/clean_raw/tentativa_anterior (ignorado pelo git); logs anteriores em logs/tentativa_anterior/
+$ ln -s /home/user/acf/.venv tmp/clean/.venv  (venv não versionado; mesmo binário python)
+exit=0
+$ mkdir -p tmp/clean_raw/pristine && git archive 2729776 | tar -x -C tmp/clean_raw/pristine  (referência intocada para diffs)
+exit=0
+$ du -sh tmp/clean
+24M	tmp/clean
+$ sha256sum (arquivos-chave da cópia limpa)
+8a19937e7d626f7fa043ce6e4b288a47c516ae77751376c6f2b3ed530a468471  data/controller_params.json
+3daa3a6152c8ad90bc71b6c4901ebd46b8c7a6e620d71821ec349f9722a6305d  data/mechanics_profile.json
+199653c06088b4fccf58fae3dd45793b85b8f12fcbf87cabddc95d4049b62977  game/player/player.gd
+ea2dc94f7707684193cc2c7ea0b674663acbb13d2ab98668a730fe6dbdb243eb  game/systems/world.gd
+806d4682f3e51b984b7cb64dcd5bd87a74e1e81290d42126846b73715a7b3954  game/systems/input_source.gd
+ea63bcd0288b8c3855efcc2df10fa30ef02d114097de3874c7689024fdf6466c  tools/movement_lab.py
+245a50bdd28eb9e2a3f3447420df00ae8b88d7ff0d72a48319fa09574a3e650b  tools/combat_lab.py
+70e73738de8aa6f7f51449821723424cdaa8c2372b790be700157df9fa2fd8dd  tools/g2_movement_run.sh
+801aeb31379d8ac5f4bba13c08202153d8a24359f36561046af38f582a639e6e  reports/mechanics/g2_movement.log
+7ab3d9f28b5ce4e4eed3277b7fbb44322d6e4c478f6e55d3fb9aa25d65af3734  reports/mechanics/g2_combat.log
+$ comparação cópia limpa × HEAD do repo nesses arquivos
+igual data/controller_params.json
+igual data/mechanics_profile.json
+igual game/player/player.gd
+igual game/systems/world.gd
+igual tools/movement_lab.py
+igual tools/combat_lab.py
+Nota: tmp/official, tmp/pristine e tmp/import.out são versionados no commit 2729776 (sobras da tentativa anterior); foram restaurados intactos em tmp/ após a movimentação inicial (git status limpo nesses caminhos).

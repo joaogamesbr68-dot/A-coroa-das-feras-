@@ -1,0 +1,19 @@
+# 2026-12-12T22:42:07+00:00 cwd=/home/user/acf/reports/qa/independent/G2/tmp/clean TMPDIR=/tmp/claude-0/s/638033642738/scratchpad
+$ tools/g2_captures.sh
+REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
+PASS contact_sheet 12 quadros -> reports/mechanics/captures/g2_combo_sheet.png (1710, 832)
+REPLAY PASS ticks=131 area=LAB01 hp=5 deaths=0 
+PASS contact_sheet 12 quadros -> reports/mechanics/captures/g2_dodge_spikes_sheet.png (1710, 832)
+REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+PASS contact_sheet 11 quadros -> reports/mechanics/captures/g2_root_sheet.png (1710, 922)
+REPLAY PASS ticks=352 area=LAB01 hp=5 deaths=0 
+PASS contact_sheet 11 quadros -> reports/mechanics/captures/g2_corner_sheet.png (1710, 1057)
+G2 captures fails=0
+exit=0 duração=36s
+# comparação pixel a pixel: regenerada (tmp/clean) × oficial (commit 2729776)
+<stdin>:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+<stdin>:11: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+g2_combo_sheet: bytes iguais=True pixels diferentes=0 de 1422720 bbox=None max=0
+g2_dodge_spikes_sheet: bytes iguais=True pixels diferentes=0 de 1422720 bbox=None max=0
+g2_root_sheet: bytes iguais=True pixels diferentes=0 de 1576620 bbox=None max=0
+g2_corner_sheet: bytes iguais=True pixels diferentes=0 de 1807470 bbox=None max=0

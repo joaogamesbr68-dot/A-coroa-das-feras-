@@ -41,8 +41,12 @@
   "reports/qa/independent/G2/review.md"
  ],
  "depends_on": [],
- "status": "in_progress",
- "evidence": [],
+ "status": "done",
+ "evidence": [
+  "reports/qa/independent/G2/review.md",
+  "reports/qa/independent/G2/logs/10_mut_resumo.txt",
+  "reports/qa/independent/G2/logs/mut_run.sh"
+ ],
  "decision_refs": [
   "docs/decisions.md"
  ],
@@ -57,6 +61,12 @@
    "at": "2026-12-12",
    "event": "relaunched",
    "note": "revisor novo no commit 2729776"
+  },
+  {
+   "at": "2026-12-12",
+   "event": "done",
+   "note": "parecer FAIL técnico remediável; remediação G2b"
   }
- ]
+ ],
+ "verdict": "FAIL técnico (cobertura): reprodução PASS (11/11, 14/14, capturas idênticas), mas 11/21 mutações sobrevivem (A1–A9); feel NEEDS_HUMAN_REVIEW"
 }

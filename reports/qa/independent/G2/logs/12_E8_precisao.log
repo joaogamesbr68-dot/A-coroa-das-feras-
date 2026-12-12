@@ -1,0 +1,26 @@
+# 2026-12-12T22:35:43+00:00 E8: o desvio de DT (1/60 -> 1/60.000001) só na engine passou na paridade; ele mudou algum trace?
+parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  attack_dodge_cancel: PASS compare ticks=72 (a=72 b=72) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  attack_single: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  corner_slide: PASS compare ticks=352 (a=352 b=352) max_diff=0.000100 tol=0.0001 first_bad=None
+parity  corridor: PASS compare ticks=155 (a=155 b=155) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  dodge_cooldown: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  dodge_open: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  dodge_wall: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  walk_diag: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  walk_half: PASS compare ticks=92 (a=92 b=92) max_diff=0.000000 tol=0.0001 first_bad=None
+parity  walk_right: PASS compare ticks=132 (a=132 b=132) max_diff=0.000000 tol=0.0001 first_bad=None
+$ diff -rq m_E8/reports/mechanics/traces (engine mutada) × tmp/clean (base)
+idêntico attack_combo.engine.csv
+idêntico attack_dodge_cancel.engine.csv
+idêntico attack_single.engine.csv
+DIFERE corner_slide.engine.csv (12 linhas)
+idêntico corridor.engine.csv
+idêntico dodge_cooldown.engine.csv
+idêntico dodge_open.engine.csv
+idêntico dodge_wall.engine.csv
+idêntico walk_diag.engine.csv
+idêntico walk_half.engine.csv
+idêntico walk_right.engine.csv
+$ modelo Python em precisão total: base × DT mutado (mesmo desvio), corner_slide
+modelo: max |diferença| em x,y,vx,vy = 1.982e-05 px (abaixo da resolução 1e-4/5e-5 do CSV %.4f -> invisível para compare)

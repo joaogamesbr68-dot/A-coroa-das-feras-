@@ -1,32 +1,17 @@
-## comparação combat_lab com oficiais
-diff log exit=0
-IGUAL 18:18:05 combat_lab.json
-IGUAL 18:17:25 combo_edge.engine.csv
-IGUAL 18:17:25 combo_edge.events.json
-IGUAL 18:12:48 combo_edge_kb36_FAIL.json
-IGUAL 18:17:28 combo_hits.engine.csv
-IGUAL 18:17:28 combo_hits.events.json
-IGUAL 18:17:33 death_respawn.engine.csv
-IGUAL 18:17:33 death_respawn.events.json
-IGUAL 18:17:35 hold_no_repeat.engine.csv
-IGUAL 18:17:35 hold_no_repeat.events.json
-IGUAL 18:17:37 out_of_reach.engine.csv
-IGUAL 18:17:37 out_of_reach.events.json
-IGUAL 18:17:45 power_cooldown.engine.csv
-IGUAL 18:17:45 power_cooldown.events.json
-IGUAL 18:17:47 power_locked.engine.csv
-IGUAL 18:17:47 power_locked.events.json
-IGUAL 18:17:49 root_boss.engine.csv
-IGUAL 18:17:49 root_boss.events.json
-IGUAL 18:17:51 root_minor.engine.csv
-IGUAL 18:17:51 root_minor.events.json
-IGUAL 18:17:54 single_hit.engine.csv
-IGUAL 18:17:54 single_hit.events.json
-IGUAL 18:17:57 spikes_dodge_iframes.engine.csv
-IGUAL 18:17:57 spikes_dodge_iframes.events.json
-IGUAL 18:18:00 spikes_dodge_late.engine.csv
-IGUAL 18:18:00 spikes_dodge_late.events.json
-IGUAL 18:18:03 spikes_walk.engine.csv
-IGUAL 18:18:03 spikes_walk.events.json
-IGUAL 18:18:04 whiff_back.engine.csv
-IGUAL 18:18:04 whiff_back.events.json
+# 2026-12-12T22:25:46+00:00 combat_lab reexecutado × oficial
+$ diff linhas PASS/FAIL (reexecução × reports/mechanics/g2_combat.log)
+exit=0
+$ diff -rq clean/reports/mechanics/combat clean_raw/pristine/reports/mechanics/combat
+exit=0
+$ diff combat_lab.json (sem env)
+/bin/bash: line 10: .venv/bin/python: No such file or directory
+/bin/bash: line 10: .venv/bin/python: No such file or directory
+exit=0
+(correção: a linha acima usou caminho relativo de python inválido; repetida com caminho absoluto)
+$ diff combat_lab.json (sem env)
+exit=0
+$ combat_lab scenarios --out _qa_regen/combat (regenerar replays e comparar com os versionados)
+PASS 14 cenários de combate em reports/_qa_regen/combat
+exit=0
+diff exit=0
+14

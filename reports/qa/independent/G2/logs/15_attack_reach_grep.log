@@ -1,0 +1,13 @@
+# 2026-12-12T22:45:11+00:00 A5: uso de attack_reach no código (commit 2729776, cópia pristine)
+$ grep -rn --include=*.gd attack_reach game/
+exit=1 (1 = nenhuma ocorrência em GDScript)
+$ grep -rn attack_reach --include=*.py --include=*.json --include=*.gd .
+./game/data/mechanics_profile.json:50:    "attack_reach": {
+./game/data/controller_params.json:19: "attack_reach": 100,
+./data/mechanics_profile.json:50:    "attack_reach": {
+./data/controller_params.json:19: "attack_reach": 100,
+./tools/movement_lab.py:549:        for k in ("accel", "friction", "dodge_iframes", "attack_reach", "collider"):
+./reports/qa/independent/G2/tmp/official/mechanics_profile.json:50:    "attack_reach": {
+./reports/qa/independent/G2/tmp/pristine/game/data/controller_params.json:19: "attack_reach": 100,
+./reports/qa/independent/G2/tmp/pristine/data/controller_params.json:19: "attack_reach": 100,
+./reports/qa/independent/G2/tmp/pristine/tools/movement_lab.py:549:        for k in ("accel", "friction", "dodge_iframes", "attack_reach", "collider"):

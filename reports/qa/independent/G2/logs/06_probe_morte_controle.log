@@ -1,0 +1,18 @@
+# 2026-12-12T22:32:16+00:00 sonda morte->controle (engine, cópia limpa tmp/clean, replay em tmp/clean_raw/probes)
+{"version":1,"scenario":"probe_death_control","start":{"level":"LAB01","entry":"spawn_hazard","seed":1,"flags":[],"hp_max":1,"checkpoint":{"level":"LAB01","entry":"spawn_hazard"}},"frames":[[0,100,0,0],[40,0,0,0],[100,-100,0,0],[260,0,0,0]],"expect":{"area":"LAB01"}}
+$ godot --headless --path tmp/clean/game -- --replay tmp/clean_raw/probes/probe_death_control.replay.json --events ... --trace ...
+REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 
+exit=0
+evento {'area': 'LAB01', 'entry': 'spawn_hazard', 'ev': 'enter', 'tick': 0}
+evento {'dmg': 1, 'ev': 'player_hurt', 'hp': 0, 'src': 'hazard', 'tick': 34}
+evento {'area': 'LAB01', 'ev': 'player_down', 'tick': 34}
+evento {'entry': 'spawn_hazard', 'ev': 'respawn', 'level': 'LAB01', 'tick': 128}
+evento {'area': 'LAB01', 'entry': 'spawn_hazard', 'ev': 'enter', 'tick': 129}
+trace ticks 128..149: x [('128', '402.3333', 'NORMAL'), ('129', '224.0000', 'NORMAL'), ('130', '224.0000', 'NORMAL'), ('131', '224.0000', 'NORMAL'), ('132', '224.0000', 'NORMAL'), ('133', '224.0000', 'NORMAL'), ('134', '224.0000', 'NORMAL'), ('135', '224.0000', 'NORMAL'), ('136', '224.0000', 'NORMAL'), ('137', '224.0000', 'NORMAL'), ('138', '224.0000', 'NORMAL'), ('139', '224.0000', 'NORMAL'), ('140', '224.0000', 'NORMAL'), ('141', '224.0000', 'NORMAL'), ('142', '224.0000', 'NORMAL'), ('143', '224.0000', 'NORMAL'), ('144', '224.0000', 'NORMAL'), ('145', '224.0000', 'NORMAL'), ('146', '223.3333', 'NORMAL'), ('147', '222.0000', 'NORMAL'), ('148', '220.0000', 'NORMAL'), ('149', '217.3333', 'NORMAL')]
+down_tick=34 reenter_tick=129 primeiro_tick_com_movimento=129
+morte->reentrada (métrica do combat_lab) = 95 quadros = 1.58 s
+morte->controle real (1º tick que responde ao direcional) = 95 quadros = 1.58 s
+(correção da análise: a linha acima contou o teletransporte do respawn t128->t129 como movimento; recomputado a partir de t129)
+down_tick=34 reenter_tick=129 primeiro_tick_com_movimento_após_reentrada=146 (entrada ESQUERDA segurada desde o tick de replay 100)
+morte->reentrada (métrica 'death_to_control' do combat_lab) = 95 quadros = 1.58 s
+morte->controle real = 112 quadros = 1.87 s  (diferença = fade-in de TRANSITION_FRAMES=16 + 1 tick)

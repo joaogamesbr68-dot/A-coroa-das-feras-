@@ -1,0 +1,40 @@
+## comparação com artefatos oficiais (47e002a)
+$ diff <(grep -v '^real\|^user\|^sys' logs/01) reports/mechanics/g2_movement.log (oficial)
+diff exit=0
+$ cmp traces (engine e python) com os oficiais
+IGUAL attack_combo.engine.csv
+IGUAL attack_combo.python.csv
+IGUAL attack_dodge_cancel.engine.csv
+IGUAL attack_dodge_cancel.python.csv
+IGUAL attack_single.engine.csv
+IGUAL attack_single.python.csv
+IGUAL corner_slide.engine.csv
+IGUAL corner_slide.python.csv
+IGUAL corridor.engine.csv
+IGUAL corridor.python.csv
+IGUAL dodge_cooldown.engine.csv
+IGUAL dodge_cooldown.python.csv
+IGUAL dodge_open.engine.csv
+IGUAL dodge_open.python.csv
+IGUAL dodge_wall.engine.csv
+IGUAL dodge_wall.python.csv
+IGUAL walk_diag.engine.csv
+IGUAL walk_diag.python.csv
+IGUAL walk_half.engine.csv
+IGUAL walk_half.python.csv
+IGUAL walk_right.engine.csv
+IGUAL walk_right.python.csv
+$ cmp replays tests/routes/lab regenerados vs commit
+IGUAL attack_combo.replay.json
+IGUAL attack_dodge_cancel.replay.json
+IGUAL attack_single.replay.json
+IGUAL corner_slide.replay.json
+IGUAL corridor.replay.json
+IGUAL dodge_cooldown.replay.json
+IGUAL dodge_open.replay.json
+IGUAL dodge_wall.replay.json
+IGUAL walk_diag.replay.json
+IGUAL walk_half.replay.json
+IGUAL walk_right.replay.json
+$ diff data/mechanics_profile.json (regenerado) vs commit
+diff exit=0

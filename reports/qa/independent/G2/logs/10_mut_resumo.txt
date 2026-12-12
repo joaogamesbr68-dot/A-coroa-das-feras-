@@ -1,0 +1,28 @@
+# QA-G2 — resumo das 21 mutações (commit 2729776; harness logs/mut_run.sh + logs/mut_apply.py; 2026-12-12T22:43:44+00:00)
+# exit bruto das suítes oficiais (g2_movement_run.sh / combat_lab.py run):
+RESULTADO B1_both_no_corner: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO B2_both_dodge_latency1: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E1_engine_nudge3: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO E2_engine_nolatch: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO E3_hitstop2: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E3b_hitstop0: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO E4_dead150: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E5_iframes_lt: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E6_engine_lunge26: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO E8_engine_dt_eps: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E9_root_radius600: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO M1_model_nudge3: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO M2_model_facing: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO P1_speed300: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P2_iframes6: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P3_kb36: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P4_collider70: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO P5_rootcd420: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P6_reach200: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P6b_reach150: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO P7_rootdur30: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+
+# classificação do revisor:
+DETECTADA (robusta, pela propriedade verificada): P2_iframes6 P3_kb36 E1_engine_nudge3 E2_engine_nolatch E3b_hitstop0 E6_engine_lunge26 M1_model_nudge3  (7)
+DETECTADA POR ACASO: P1_speed300 e P5_rootcd420 (replay versionado derivado do valor antigo; ao regenerar cenários -> 14/14, ver 11_P1/11_P5); P6_reach200 (single_hit acertou 2 alvos; out_of_reach não pegou)  (3)
+SOBREVIVEU (lacuna): P4_collider70 B1_both_no_corner B2_both_dodge_latency1 E3_hitstop2 E4_dead150 E5_iframes_lt E8_engine_dt_eps E9_root_radius600 M2_model_facing P6b_reach150 P7_rootdur30  (11)

@@ -1,0 +1,85 @@
+# 2026-12-12T22:31:46+00:00 mutação E4_dead150 em /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_E4_dead150 (cópia de git archive 2729776)
+$ logs/mut_apply.py E4_dead150 /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_E4_dead150
+MUTAÇÃO E4_dead150: engine: espera em DEAD 90 -> 150 quadros (+1 s até o controle)
+EXPECTATIVA: deveria falhar: death_respawn (perfil 1,58 s)
+apply exit=0
+$ diff -ru pristine m_E4_dead150 (somente fontes)
+diff -ru -x .venv -x .godot /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/pristine/game/player/player.gd /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_E4_dead150/game/player/player.gd
+--- /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/pristine/game/player/player.gd	2026-12-12 22:20:56.000000000 +0000
++++ /home/user/acf/reports/qa/independent/G2/tmp/clean_raw/m_E4_dead150/game/player/player.gd	2026-12-12 22:31:46.996706706 +0000
+@@ -100,7 +100,7 @@
+ 		S.DEAD:
+ 			_friction(float(P["friction"]))
+ 			_move()
+-			if st_t >= 90:
++			if st_t >= 150:
+ 				world.on_player_dead()
+ 			return
+ 		S.NORMAL:
+$ tools/g2_movement_run.sh
+PASS 11 cenários em tests/routes/lab
+PASS sync: 26 arquivos, 0 alterados
+PASS godot_check
+engine  attack_combo: REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
+parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_dodge_cancel: REPLAY PASS ticks=72 area=LAB01 hp=5 deaths=0 
+parity  attack_dodge_cancel: PASS compare ticks=72 (a=72 b=72) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  attack_single: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  attack_single: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  corner_slide: REPLAY PASS ticks=352 area=LAB01 hp=5 deaths=0 
+parity  corner_slide: PASS compare ticks=352 (a=352 b=352) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  corridor: REPLAY PASS ticks=155 area=LAB01 hp=5 deaths=0 
+parity  corridor: PASS compare ticks=155 (a=155 b=155) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_cooldown: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  dodge_cooldown: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_open: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_open: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  dodge_wall: REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 
+parity  dodge_wall: PASS compare ticks=62 (a=62 b=62) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_diag: REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 
+parity  walk_diag: PASS compare ticks=102 (a=102 b=102) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_half: REPLAY PASS ticks=92 area=LAB01 hp=5 deaths=0 
+parity  walk_half: PASS compare ticks=92 (a=92 b=92) max_diff=0.000000 tol=0.0001 first_bad=None
+engine  walk_right: REPLAY PASS ticks=132 area=LAB01 hp=5 deaths=0 
+parity  walk_right: PASS compare ticks=132 (a=132 b=132) max_diff=0.000000 tol=0.0001 first_bad=None
+  speed: 320.0 px/s
+  accel_time: 8 frames
+  stop_distance: 15.667 px
+  stop_time: 7 frames
+  diagonal_speed: 320.0 px/s
+  diagonal_normalized: True bool
+  analog_half_speed: 160.0 px/s
+  dodge_distance: 160.0 px
+  dodge_frames: 24 frames
+  dodge_state_ticks: 23 frames
+  dodge_input_latency: 0 frames
+  dodge_wall_limited: 82.0 px
+  dodge_starts: [11, 51] ticks
+  combo_total_frames: 38 frames
+  slash1_total_frames: 22 frames
+  slash1_lunge: 12.844 px
+  corner_slide_overlap: 6.333 px
+  corner_slide_passed: True bool
+  corridor_overlap: 9.511 px
+  corridor_1tile_passed: True bool
+PASS measure -> data/mechanics_profile.json
+G2 movement fails=0
+movement exit=0
+$ .venv/bin/python tools/combat_lab.py run
+PASS combo_edge: {"start_x": 1047.6667, "hits": 2, "hit_ticks": [61, 75]} [REPLAY PASS ticks=123 area=LAB01 hp=5 deaths=0 ]
+PASS combo_hits: {"hits": 2, "hit_ticks": [16, 33], "w1": [16, 20], "w2_nominal": [30, 34]} [REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 ]
+PASS death_respawn: {"down_tick": 34, "respawn_tick": 188, "reenter_tick": 189, "death_to_control_frames": 155, "death_to_control_s": 2.58, "final_hp": 1} [REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 ]
+PASS hold_no_repeat: {"hits": 1, "swings": 1} [REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 ]
+PASS out_of_reach: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS power_cooldown: {"power_ticks": [11, 373]} [REPLAY PASS ticks=412 area=LAB01 hp=5 deaths=0 ]
+PASS power_locked: {"power": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_boss: {"power": [{"ev": "power", "ids": [], "rooted": 0, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_minor: {"power": [{"ev": "power", "ids": ["dummy_a", "dummy_b"], "rooted": 2, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS single_hit: {"hits": 1, "hit_ticks": [16], "active_window": [16, 20], "hitstop_frames": 3} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_iframes: {"hurts": 0, "dodge_start_x": 382.3333, "crossed": true} [REPLAY PASS ticks=131 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_late: {"hurts": 1} [REPLAY PASS ticks=123 area=LAB01 hp=4 deaths=0 ]
+PASS spikes_walk: {"hurts": 2, "srcs": ["hazard"]} [REPLAY PASS ticks=102 area=LAB01 hp=3 deaths=0 ]
+PASS whiff_back: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS combat_lab 14/14 -> reports/mechanics/combat/combat_lab.json
+combat exit=0
+RESULTADO E4_dead150: movement_exit=0 combat_exit=0 -> SOBREVIVEU

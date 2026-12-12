@@ -1,7 +1,7 @@
-$ tools/g2_movement_run.sh  # cwd=tmp/clean (cópia 47e002a)
-2026-12-12T18:16:31Z
+# 2026-12-12T22:24:11+00:00 cwd=/home/user/acf/reports/qa/independent/G2/tmp/clean
+$ tools/g2_movement_run.sh
 PASS 11 cenários em tests/routes/lab
-PASS sync: 18 arquivos, 0 alterados
+PASS sync: 26 arquivos, 0 alterados
 PASS godot_check
 engine  attack_combo: REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 
 parity  attack_combo: PASS compare ticks=82 (a=82 b=82) max_diff=0.000000 tol=0.0001 first_bad=None
@@ -47,8 +47,4 @@ parity  walk_right: PASS compare ticks=132 (a=132 b=132) max_diff=0.000000 tol=0
   corridor_1tile_passed: True bool
 PASS measure -> data/mechanics_profile.json
 G2 movement fails=0
-exit=0
-
-real	0m38.674s
-user	0m17.796s
-sys	0m1.415s
+exit=0  duração=38s

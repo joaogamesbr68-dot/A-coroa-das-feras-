@@ -15,8 +15,8 @@
     "game"
   ],
   "claimed_at": "2026-12-12T22:20:56Z",
-  "heartbeat_at": "2026-12-12T22:46:30Z",
-  "expires_at": "2026-12-13T06:46:30Z",
+  "heartbeat_at": "2026-12-12T22:46:38Z",
+  "expires_at": "2026-12-13T06:46:38Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -107,9 +107,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "G1c (em andamento, aguarda parecer QA-G1b): engine com chave/porta de item, portão que não fecha sobre o herói e room_clear travado; solver sem PASS vazio de 1 socket e com voador por espaço aéreo; guarda com 8 simetrias, recortes e janelas de atlas; 10 fixtures QC, 74 testes, engine 10/10, contraprova na engine antiga"
+    },
+    {
+      "at": "2026-12-12T22:46:38Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "QA-G2 (revisão independente): FAIL técnico de cobertura — reprodução PASS, 11/21 mutações sobrevivem (A1–A9); sobras tmp/ da tentativa anterior removidas do índice"
     }
   ],
-  "last_checkpoint": "G1c (em andamento, aguarda parecer QA-G1b): engine com chave/porta de item, portão que não fecha sobre o herói e room_clear travado; solver sem PASS vazio de 1 socket e com voador por espaço aéreo; guarda com 8 simetrias, recortes e janelas de atlas; 10 fixtures QC, 74 testes, engine 10/10, contraprova na engine antiga",
+  "last_checkpoint": "QA-G2 (revisão independente): FAIL técnico de cobertura — reprodução PASS, 11/21 mutações sobrevivem (A1–A9); sobras tmp/ da tentativa anterior removidas do índice",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

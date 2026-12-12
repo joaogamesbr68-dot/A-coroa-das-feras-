@@ -1,0 +1,5 @@
+# 2026-12-12T22:35:56+00:00 M2: limiar de facing do modelo 0.2->0.6; paridade PASS. A coluna facing8 divergiu?
+parity  walk_half: PASS compare ticks=92 (a=92 b=92) max_diff=0.000000 tol=0.0001 first_bad=None
+walk_half: ticks com facing8 engine != modelo: 92 de 92; ex.: [('1', '0', '2'), ('2', '0', '2'), ('3', '0', '2')]
+walk_right: ticks com facing8 engine != modelo: 0 de 132; ex.: []
+attack_single: ticks com facing8 engine != modelo: 0 de 62; ex.: []

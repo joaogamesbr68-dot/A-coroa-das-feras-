@@ -1,0 +1,25 @@
+# 2026-12-12T22:32:38+00:00 P1 (speed 300): os cenários de combate versionados foram gerados com speed 320; regenerá-los com o parâmetro mutado e repetir
+ "speed": 300,
+$ combat_lab.py scenarios
+PASS 14 cenários de combate em tests/routes/combat
+exit=0
+$ tools/godot_check.sh
+PASS godot_check
+exit=0
+$ combat_lab.py run
+PASS combo_edge: {"start_x": 1049.3333, "hits": 2, "hit_ticks": [61, 76]} [REPLAY PASS ticks=124 area=LAB01 hp=5 deaths=0 ]
+PASS combo_hits: {"hits": 2, "hit_ticks": [16, 33], "w1": [16, 20], "w2_nominal": [30, 34]} [REPLAY PASS ticks=82 area=LAB01 hp=5 deaths=0 ]
+PASS death_respawn: {"down_tick": 36, "respawn_tick": 130, "reenter_tick": 131, "death_to_control_frames": 95, "death_to_control_s": 1.58, "final_hp": 1} [REPLAY PASS ticks=262 area=LAB01 hp=1 deaths=1 ]
+PASS hold_no_repeat: {"hits": 1, "swings": 1} [REPLAY PASS ticks=102 area=LAB01 hp=5 deaths=0 ]
+PASS out_of_reach: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS power_cooldown: {"power_ticks": [11, 373]} [REPLAY PASS ticks=412 area=LAB01 hp=5 deaths=0 ]
+PASS power_locked: {"power": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_boss: {"power": [{"ev": "power", "ids": [], "rooted": 0, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS root_minor: {"power": [{"ev": "power", "ids": ["dummy_a", "dummy_b"], "rooted": 2, "tick": 11}]} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS single_hit: {"hits": 1, "hit_ticks": [16], "active_window": [16, 20], "hitstop_frames": 3} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_iframes: {"hurts": 0, "dodge_start_x": 383.0, "crossed": true} [REPLAY PASS ticks=133 area=LAB01 hp=5 deaths=0 ]
+PASS spikes_dodge_late: {"hurts": 1} [REPLAY PASS ticks=125 area=LAB01 hp=4 deaths=0 ]
+PASS spikes_walk: {"hurts": 2, "srcs": ["hazard"]} [REPLAY PASS ticks=102 area=LAB01 hp=3 deaths=0 ]
+PASS whiff_back: {"hits": 0} [REPLAY PASS ticks=62 area=LAB01 hp=5 deaths=0 ]
+PASS combat_lab 14/14 -> reports/mechanics/combat/combat_lab.json
+exit=0

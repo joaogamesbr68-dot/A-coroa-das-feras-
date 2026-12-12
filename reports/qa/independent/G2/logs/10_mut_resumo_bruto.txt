@@ -1,0 +1,17 @@
+RESULTADO P4_collider70: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO P3_kb36: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P2_iframes6: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO P5_rootcd420: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO E1_engine_nudge3: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO E2_engine_nolatch: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO E3_hitstop2: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E3b_hitstop0: movement_exit=0 combat_exit=1 -> DETECTADA
+RESULTADO E4_dead150: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E5_iframes_lt: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E6_engine_lunge26: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO E8_engine_dt_eps: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO M1_model_nudge3: movement_exit=1 combat_exit=0 -> DETECTADA
+RESULTADO M2_model_facing: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO B1_both_no_corner: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO B2_both_dodge_latency1: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+xargs exit=0

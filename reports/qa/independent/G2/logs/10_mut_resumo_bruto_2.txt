@@ -1,0 +1,4 @@
+RESULTADO P7_rootdur30: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO E9_root_radius600: movement_exit=0 combat_exit=0 -> SOBREVIVEU
+RESULTADO P6_reach200: movement_exit=0 combat_exit=1 -> DETECTADA
+xargs exit=0
