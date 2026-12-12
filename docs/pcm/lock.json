@@ -1,13 +1,22 @@
 {
   "protocol": "PCM01/1.0",
   "branch": "desenvolvimento",
-  "state": "livre",
-  "holder": null,
-  "task": null,
-  "paths": [],
-  "claimed_at": "2026-12-12T22:14:32Z",
-  "heartbeat_at": "2026-12-12T22:14:54Z",
-  "expires_at": null,
+  "state": "em_uso",
+  "holder": "instancia-A",
+  "task": "QA-G1b/QA-G2 + G1c + G2 + G3",
+  "paths": [
+    "reports",
+    "data",
+    "docs",
+    "levels",
+    "tools",
+    "tests",
+    "schemas",
+    "game"
+  ],
+  "claimed_at": "2026-12-12T22:20:56Z",
+  "heartbeat_at": "2026-12-12T22:20:56Z",
+  "expires_at": "2026-12-13T06:20:56Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -56,6 +65,12 @@
       "event": "release",
       "instance": "instancia-A",
       "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
+    },
+    {
+      "at": "2026-12-12T22:20:56Z",
+      "event": "claim",
+      "instance": "instancia-A",
+      "note": "QA-G1b/QA-G2 + G1c + G2 + G3"
     }
   ],
   "last_checkpoint": "PCM01: checkpoint referenciado por hash 830704c; push de tag recusado pelo proxy git (HTTP 403), registrado como limitação 8",
