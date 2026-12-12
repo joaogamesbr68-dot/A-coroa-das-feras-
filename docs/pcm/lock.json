@@ -8,8 +8,8 @@
     "docs/pcm"
   ],
   "claimed_at": "2026-12-12T22:14:32Z",
-  "heartbeat_at": "2026-12-12T22:14:32Z",
-  "expires_at": "2026-12-12T23:14:32Z",
+  "heartbeat_at": "2026-12-12T22:14:48Z",
+  "expires_at": "2026-12-12T23:14:48Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -40,9 +40,15 @@
       "event": "claim",
       "instance": "instancia-A",
       "note": "PCM01: correção da referência do checkpoint (tag recusada pelo proxy)"
+    },
+    {
+      "at": "2026-12-12T22:14:48Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "PCM01: checkpoint referenciado por hash (830704c); tag recusada pelo proxy git (HTTP 403) registrada como limitação 8"
     }
   ],
-  "last_checkpoint": "PCM01: relatório de integridade, triagem dos achados G1b (D1–D9), logs de recuperação e de posse, prompt definitivo, TOOLS_SPEC",
+  "last_checkpoint": "PCM01: checkpoint referenciado por hash (830704c); tag recusada pelo proxy git (HTTP 403) registrada como limitação 8",
   "released_at": "2026-12-12T22:12:11Z",
   "note": "migração PCM01 concluída e validada; próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
