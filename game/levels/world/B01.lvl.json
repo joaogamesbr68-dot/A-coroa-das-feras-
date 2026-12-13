@@ -1,0 +1,290 @@
+{
+ "id": "B01",
+ "title": "Bosque de Musgo",
+ "function": "reinforce",
+ "challenges": [],
+ "size_tiles": {
+  "w": 44,
+  "h": 26
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "follow",
+  "limits": [
+   0,
+   0,
+   2816,
+   1664
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit_south",
+   "to": "V01"
+  },
+  {
+   "id": "exit_east",
+   "to": "M01"
+  },
+  {
+   "id": "exit_north",
+   "to": "P01"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 21,
+   "y": 23,
+   "params": {}
+  },
+  {
+   "id": "from_v01",
+   "type": "spawn",
+   "x": 21,
+   "y": 23,
+   "params": {}
+  },
+  {
+   "id": "from_m01",
+   "type": "spawn",
+   "x": 41,
+   "y": 12,
+   "params": {}
+  },
+  {
+   "id": "from_p01",
+   "type": "spawn",
+   "x": 21,
+   "y": 3,
+   "params": {}
+  },
+  {
+   "id": "temple_portal",
+   "type": "spawn",
+   "x": 21,
+   "y": 7,
+   "params": {}
+  },
+  {
+   "id": "exit_south",
+   "type": "exit",
+   "x": 21,
+   "y": 25,
+   "params": {
+    "to": "V01",
+    "entry": "from_b01",
+    "cells": [
+     [
+      22,
+      25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "exit_east",
+   "type": "exit",
+   "x": 43,
+   "y": 12,
+   "params": {
+    "to": "M01",
+    "entry": "from_b01",
+    "cells": [
+     [
+      43,
+      13
+     ]
+    ]
+   }
+  },
+  {
+   "id": "exit_north",
+   "type": "exit",
+   "x": 21,
+   "y": 0,
+   "params": {
+    "to": "P01",
+    "entry": "from_b01",
+    "cells": [
+     [
+      22,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "root_gate_p01",
+   "type": "root_gate",
+   "x": 21,
+   "y": 1,
+   "params": {
+    "cells": [
+     [
+      22,
+      1
+     ]
+    ],
+    "sets": "p01_open"
+   }
+  },
+  {
+   "id": "sign_portao",
+   "type": "sign",
+   "x": 19,
+   "y": 4,
+   "params": {
+    "lines": [
+     "Portão de raízes.",
+     "As raízes só cedem à Insígnia da Passagem: aproxime-se e use o poder da Insígnia."
+    ]
+   }
+  },
+  {
+   "id": "sign_trilha",
+   "type": "sign",
+   "x": 23,
+   "y": 20,
+   "params": {
+    "lines": [
+     "↑ Portão de raízes",
+     "→ Clareira do Javali-Cerne (templo da Cerva)",
+     "← Toca dos javalis"
+    ]
+   }
+  },
+  {
+   "id": "cp_bosque",
+   "type": "checkpoint",
+   "x": 19,
+   "y": 16,
+   "params": {}
+  },
+  {
+   "id": "boar_a",
+   "type": "enemy",
+   "x": 7,
+   "y": 11,
+   "params": {
+    "kind": "boar"
+   }
+  },
+  {
+   "id": "boar_b",
+   "type": "enemy",
+   "x": 11,
+   "y": 14,
+   "params": {
+    "kind": "boar"
+   }
+  },
+  {
+   "id": "sprout_a",
+   "type": "enemy",
+   "x": 32,
+   "y": 11,
+   "params": {
+    "kind": "sprout"
+   }
+  },
+  {
+   "id": "sprout_b",
+   "type": "enemy",
+   "x": 35,
+   "y": 14,
+   "params": {
+    "kind": "sprout"
+   }
+  },
+  {
+   "id": "sprout_c",
+   "type": "enemy",
+   "x": 9,
+   "y": 9,
+   "params": {
+    "kind": "sprout"
+   }
+  },
+  {
+   "id": "chest_bosque",
+   "type": "chest",
+   "x": 4,
+   "y": 12,
+   "params": {
+    "item": "heart_container"
+   }
+  }
+ ],
+ "legend": {
+  ".": "chão",
+  "T": "mata (sólido)",
+  "R": "rocha",
+  "H": "casa",
+  "~": "água",
+  "W": "muro"
+ },
+ "art_layer": "world",
+ "intended_route_notes": "Hub do bosque: chega da vila pelo sul; toca dos javalis a oeste (2 javalis + broto, baú com Coração de Musgo); clareira de brotos a leste até a saída para M01; portão de raízes P01 ao norte, visível desde a primeira passagem, só abre com a Insígnia (poder perto do portão). O portal do templo devolve o herói em temple_portal, diante do portão.",
+ "difficulty": 2,
+ "grid": [
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTT..........TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT........R...TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT..R.........TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT............TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTT.TTTTTT..........TTTTTTTTTTTTTTTTT",
+  "TTTTTT.........TTTT......TTTTTTTTTTTTTTTTTTT",
+  "TTTTT.R.........TTT......TTTTTT.....TTTTTTTT",
+  "TTTT..........R..TT......TTTT........RTTTTTT",
+  "TTTT.............TT........................T",
+  "TTT...............T.........................",
+  "TTTT........................................",
+  "TTTT.........................R.............T",
+  "TTTTT......R.....R....................TTTTTT",
+  "TTTTTT..............................TTTTTTTT",
+  "TTTTTTTT..................R....TTTTTTTTTTTTT",
+  "TTTTTT.........................TTTTTTTTTTTTT",
+  "TTTTT...~...TT................TTTTTTTTTTTTTT",
+  "TTTT..~~~~~..TTT............TTTTTTTTTTTTTTTT",
+  "TTTTT.~~~~~.TTTTTTTT....TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTT..~..TTTTTTTTT....TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTT.TTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "terrain": [
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggppggggggggggggpggggpppppppppppppppppp",
+  "gggggggggpppgggggggggppppppggggggggggggggggg",
+  "ggggggggggggpppppggggpgggggggggggggggggggggg",
+  "gggggggggggggggggpppppgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg",
+  "gggggggggggggggggggggpgggggggggggggggggggggg"
+ ],
+ "music": "forest"
+}

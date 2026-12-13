@@ -27,7 +27,7 @@ func setup(p_world: World, p_room: Room, d: Dictionary) -> void:
 	team = 2
 	z_index = 0
 	match kind:
-		"plate", "exit", "spawn", "bridge", "hazard", "key", "portal":
+		"plate", "exit", "spawn", "bridge", "hazard", "key", "portal", "trigger":
 			z_index = -1
 		"socket_door":
 			_socket_offset()
@@ -144,8 +144,26 @@ func tick() -> void:
 			_tick_hazard()
 		"key":
 			_tick_key()
-	if anim % 4 == 0 and kind in ["checkpoint", "seal", "portal", "lever", "plate", "chest"]:
+		"trigger":
+			_tick_trigger()
+	if anim % 4 == 0 and kind in ["checkpoint", "seal", "portal", "lever", "plate", "chest", "trigger", "root_gate", "npc"]:
 		queue_redraw()
+
+## MP01: gatilho de cena ao pisar (ex.: final em P01). Dispara uma vez por carga de sala.
+func _tick_trigger() -> void:
+	if active or not world.player.alive or not world.cutscene.is_empty():
+		return
+	var req := str(params.get("requires", ""))
+	if req != "" and not room.has_flag(req):
+		return
+	var pc := room.cell_at(Vector2(world.player.px, world.player.py))
+	var cells: Array = [[cell.x, cell.y]]
+	cells.append_array(params.get("cells", []))
+	for c: Array in cells:
+		if pc == Vector2i(int(c[0]), int(c[1])):
+			active = true
+			world.start_cutscene(str(params.get("cutscene", "ending")), {"length": int(params.get("length", 150))})
+			return
 
 func _tick_key() -> void:
 	if active or world.player == null or not world.player.alive:
@@ -383,10 +401,22 @@ func _draw() -> void:
 				draw_circle(Vector2.ZERO, 10, COL.safe if params.get("state") == "locked" else COL.stone)
 		"root_gate":
 			if not active:
-				_draw_cells_rect(COL.danger_dark, ink)
-				for i in range(5):
-					var a := i * 1.3
-					draw_line(Vector2(-26, -20 + i * 10), Vector2(26 * cos(a), 20 * sin(a)), COL.danger, 4)
+				## portão de raízes corrompidas: troncos retorcidos escuros com veios magenta (perigo/bloqueio)
+				for c: Vector2i in _gate_cells():
+					var off := Vector2((c.x - cell.x) * T, (c.y - cell.y) * T)
+					for k in range(4):
+						var x0 := off.x - 24 + k * 16
+						var pts := PackedVector2Array()
+						for s in range(7):
+							pts.append(Vector2(x0 + sin(s * 1.1 + k + anim * 0.02) * 7, off.y + 34 - s * 16))
+						draw_polyline(pts, ink, 14)
+						draw_polyline(pts, COL.bark, 9)
+						draw_polyline(pts, Color(COL.danger, 0.55 + 0.25 * sin(anim * 0.05 + k)), 2)
+			else:
+				for c2: Vector2i in _gate_cells():
+					var off2 := Vector2((c2.x - cell.x) * T, (c2.y - cell.y) * T)
+					draw_circle(off2 + Vector2(-20, 26), 10, COL.bark)
+					draw_circle(off2 + Vector2(20, 26), 10, COL.bark)
 		"lever":
 			draw_rect(Rect2(-18, -10, 36, 20), COL.stone, true)
 			draw_rect(Rect2(-18, -10, 36, 20), ink, false, 2)
@@ -404,21 +434,45 @@ func _draw() -> void:
 			draw_circle(Vector2(0, -12), 18, COL.stone_dark)
 			draw_arc(Vector2(0, -12), 10, 0.3, 5.5, 12, COL.safe, 3)
 		"chest":
-			draw_rect(Rect2(-26, -34, 52, 36), COL.leather if not active else COL.bark)
-			draw_rect(Rect2(-26, -34, 52, 36), ink, false, 3)
-			draw_rect(Rect2(-6, -22, 12, 10), COL.loot)
+			draw_circle(Vector2(0, 8), 30, Color(0, 0, 0, 0.18))
+			if active:
+				draw_rect(Rect2(-28, -30, 56, 34), COL.bark)
+				draw_rect(Rect2(-28, -30, 56, 34), ink, false, 3)
+				draw_rect(Rect2(-28, -52, 56, 14), COL.leather)
+				draw_rect(Rect2(-28, -52, 56, 14), ink, false, 3)
+			else:
+				draw_rect(Rect2(-28, -40, 56, 44), COL.leather)
+				draw_rect(Rect2(-28, -40, 56, 16), Color("#B07045"))
+				for gx: float in [-22.0, 16.0]:
+					draw_rect(Rect2(gx, -40, 6, 44), COL.loot)
+				draw_rect(Rect2(-28, -40, 56, 44), ink, false, 3)
+				draw_rect(Rect2(-7, -28, 14, 14), COL.loot)
+				draw_rect(Rect2(-7, -28, 14, 14), ink, false, 2)
+				if anim % 90 < 12:
+					draw_circle(Vector2(18, -44), 4, Color("#FFF0CB"))
 		"checkpoint":
-			draw_rect(Rect2(-20, -60, 40, 64), COL.stone)
-			draw_rect(Rect2(-20, -60, 40, 64), ink, false, 3)
-			var pulse := 0.6 + 0.4 * sin(anim * 0.08)
-			draw_circle(Vector2(0, -36), 10, Color(COL.safe, pulse))
+			## pedra de descanso: menir com musgo e runa ciano (interativo seguro = ciano + símbolo)
+			draw_circle(Vector2(0, 6), 30, Color(0, 0, 0, 0.2))
+			var men := PackedVector2Array([Vector2(-24, 4), Vector2(-26, -40), Vector2(-14, -70), Vector2(10, -74), Vector2(24, -46), Vector2(24, 4)])
+			draw_colored_polygon(men, COL.stone)
+			draw_colored_polygon(PackedVector2Array([Vector2(8, -72), Vector2(24, -46), Vector2(24, 4), Vector2(10, 4)]), Color("#8A7D70"))
+			men.append(men[0])
+			draw_polyline(men, ink, 3)
+			draw_circle(Vector2(-14, -58), 9, COL.moss)
+			draw_circle(Vector2(-20, -2), 8, COL.moss)
+			var pulse := 0.55 + 0.45 * sin(anim * 0.08)
+			draw_circle(Vector2(-2, -34), 16, Color(COL.safe, 0.25 * pulse))
+			draw_arc(Vector2(-2, -34), 9, 0, TAU, 16, Color(COL.safe, pulse), 3)
+			draw_line(Vector2(-2, -46), Vector2(-2, -22), Color(COL.safe, pulse), 3)
 		"npc":
-			draw_circle(Vector2(0, -60), 18, Color("#E9AB76"))
-			draw_rect(Rect2(-18, -44, 36, 44), Color(str(params.get("color", "#C45D43"))))
-			draw_rect(Rect2(-18, -44, 36, 44), ink, false, 2)
+			_draw_npc()
 		"sign":
-			draw_rect(Rect2(-22, -40, 44, 28), COL.leather)
-			draw_line(Vector2(0, -12), Vector2(0, 0), ink, 4)
+			draw_circle(Vector2(0, 6), 18, Color(0, 0, 0, 0.18))
+			draw_rect(Rect2(-4, -30, 8, 34), COL.bark)
+			draw_rect(Rect2(-26, -56, 52, 30), COL.leather)
+			draw_rect(Rect2(-26, -56, 52, 30), ink, false, 3)
+			for ly in [-48, -40, -32]:
+				draw_line(Vector2(-18, ly), Vector2(16, ly), Color("#C8A66E"), 2)
 		"seal":
 			var lit := room.has_flag(str(params.get("sets", "")))
 			draw_circle(Vector2(0, -8), 26, COL.stone_dark)
@@ -440,12 +494,48 @@ func _draw() -> void:
 						draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 6), p + Vector2(0, -10), p + Vector2(7, 6)]), c2)
 					else:
 						draw_circle(p, 4, c2)
+		"trigger":
+			## arco do portão desfeito (P01): pilares de pedra e raízes recolhidas, brilho dourado = objetivo
+			var glow := 0.5 + 0.5 * sin(anim * 0.06)
+			draw_circle(Vector2(32, -20), 90, Color(COL.loot, 0.12 + 0.1 * glow))
+			for sx: float in [-70.0, 134.0]:
+				draw_rect(Rect2(sx - 20, -150, 40, 170), COL.stone)
+				draw_rect(Rect2(sx - 20, -150, 40, 170), ink, false, 3)
+				draw_circle(Vector2(sx, -150), 26, COL.moss)
+			draw_arc(Vector2(32, -150), 102, PI, TAU, 24, ink, 18)
+			draw_arc(Vector2(32, -150), 102, PI, TAU, 24, COL.bark, 12)
+			for k in range(5):
+				draw_circle(Vector2(-60 + k * 46, -232 + abs(k - 2) * 18), 7, COL.safe)
 		"portal":
 			var pul := 0.5 + 0.5 * sin(anim * 0.1)
 			draw_circle(Vector2(0, -10), 34, Color(COL.safe, 0.35 + 0.3 * pul))
 			draw_arc(Vector2(0, -10), 34, 0, TAU, 32, COL.safe, 4)
 		"prop", "statue":
 			_draw_prop()
+
+## NPC provisório: corpo arredondado com roupa (params.color), cabelo por id, contorno ink, respiração leve
+func _draw_npc() -> void:
+	var ink: Color = COL.ink
+	var cloth := Color(str(params.get("color", "#C45D43")))
+	var hairs := [Color("#75442F"), Color("#C8C4AB"), Color("#302A32"), Color("#B5643A")]
+	var hair: Color = hairs[abs(hash(eid)) % hairs.size()]
+	var bob := sin(anim * 0.06 + float(abs(hash(eid)) % 7)) * 1.5
+	draw_circle(Vector2(0, 2), 20, Color(0, 0, 0, 0.2))
+	draw_rect(Rect2(-12, -14, 9, 14), Color("#5E544B"))
+	draw_rect(Rect2(3, -14, 9, 14), Color("#5E544B"))
+	var body := PackedVector2Array([Vector2(-20, -10), Vector2(-16, -46 + bob), Vector2(16, -46 + bob), Vector2(20, -10)])
+	draw_colored_polygon(body, cloth)
+	draw_rect(Rect2(-18, -24 + bob, 36, 5), cloth.darkened(0.3))
+	body.append(body[0])
+	draw_polyline(body, ink, 3)
+	var head := Vector2(0, -64 + bob)
+	draw_circle(head, 21, ink)
+	draw_circle(head, 18, Color("#E9AB76"))
+	draw_arc(head + Vector2(0, -3), 18, PI * 1.05, TAU * 0.98, 14, hair, 10)
+	draw_circle(head + Vector2(-6, 3), 2.5, ink)
+	draw_circle(head + Vector2(6, 3), 2.5, ink)
+	if world != null and world.interact_target == self:
+		draw_colored_polygon(PackedVector2Array([Vector2(-8, -104), Vector2(8, -104), Vector2(0, -94)]), COL.safe)
 
 func _draw_cells_rect(fill: Color, ink: Color) -> void:
 	var T := float(Room.TILE)

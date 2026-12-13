@@ -13,6 +13,7 @@ extends Node
 ##                                 use o argumento de engine --fixed-fps 60 para 1 tick por quadro
 ##   --test                        roda testes de engine (res://tests/test_runner.gd)
 ##   --autopilot [--route R.json]  executa rota do level_lab no engine (gera replay com --record)
+##   --playbot PLANO.json          MP01: joga a partida inteira (tests/mp01/plan_playthrough.py) e sai com PASS/FAIL
 ##   --save-path P                 slot de save alternativo (testes)
 
 var args: Dictionary = {}
@@ -126,7 +127,17 @@ func _start_world(level: String, entry: String, seed: int) -> void:
 		world.trace_enabled = true
 	if args.has("record"):
 		world.input.recording = true
-	if args.has("autopilot"):
+	if args.has("playbot"):
+		var pb: Object = load("res://tests/playbot.gd").new()
+		if not pb.call("load_plan", str(args["playbot"])):
+			push_error("plano inválido: %s" % args["playbot"])
+			get_tree().quit(2)
+			return
+		Sfx.muted_for_tests = not args.has("sound")
+		Settings.assist_mode = false
+		world.autopilot = pb
+		world.input.mode = InputSource.Mode.SCRIPTED
+	elif args.has("autopilot"):
 		var ap: Object = load("res://tests/autopilot.gd").new()
 		if args.has("route") and not ap.call("load_route", str(args["route"])):
 			push_error("rota inválida: %s" % args["route"])
@@ -172,7 +183,7 @@ func _physics_process(_d: float) -> void:
 	if replay_mode and (world.input.replay_finished(world.tick_count) or world.ended):
 		_finish_replay()
 	if world.autopilot != null and bool(world.autopilot.get("done")):
-		print("AUTOPILOT %s ticks=%d area=%s %s" % ["PASS" if world.autopilot.get("ok") else "FAIL", world.tick_count,
+		print("%s %s ticks=%d area=%s %s" % ["PLAYBOT" if args.has("playbot") else "AUTOPILOT", "PASS" if world.autopilot.get("ok") else "FAIL", world.tick_count,
 			world.current_area, world.autopilot.get("result")])
 		_quit(0 if world.autopilot.get("ok") else 1)
 		return

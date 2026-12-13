@@ -1,0 +1,199 @@
+{
+ "id": "V01",
+ "title": "Vila do Musgo",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 34,
+  "h": 20
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "follow",
+  "limits": [
+   0,
+   0,
+   2176,
+   1280
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit_north",
+   "to": "B01"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 16,
+   "y": 15,
+   "params": {}
+  },
+  {
+   "id": "from_b01",
+   "type": "spawn",
+   "x": 16,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "exit_north",
+   "type": "exit",
+   "x": 16,
+   "y": 0,
+   "params": {
+    "to": "B01",
+    "entry": "from_v01",
+    "cells": [
+     [
+      17,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cp_vila",
+   "type": "checkpoint",
+   "x": 11,
+   "y": 10,
+   "params": {}
+  },
+  {
+   "id": "sign_norte",
+   "type": "sign",
+   "x": 14,
+   "y": 2,
+   "params": {
+    "lines": [
+     "Norte: Bosque de Musgo.",
+     "Alguém riscou embaixo: \"cuidado com os javalis\"."
+    ]
+   }
+  },
+  {
+   "id": "anciao",
+   "type": "npc",
+   "x": 13,
+   "y": 8,
+   "params": {
+    "name": "Anciã Ilda",
+    "color": "#C8C4AB",
+    "lines": [
+     "Então você é quem vai tentar, criança.",
+     "A Cerva de Musgo guardava o portão de raízes, ao norte do bosque. A corrupção a tomou.",
+     "O templo dela fica além da clareira do Javali-Cerne, a leste do bosque.",
+     "Liberte a Cerva e ela confiará a você a Insígnia da Passagem. Só ela desfaz o portão."
+    ],
+    "lines_after": {
+     "flag": "insignia",
+     "lines": [
+      "A Insígnia brilha em você. Vá ao portão de raízes, ao norte do bosque!"
+     ]
+    }
+   }
+  },
+  {
+   "id": "menino",
+   "type": "npc",
+   "x": 21,
+   "y": 12,
+   "params": {
+    "name": "Tico",
+    "color": "#E9AB76",
+    "lines": [
+     "Os javalis raspam a pata antes de correr. Aí é só sair da linha!",
+     "E se apertar a esquiva, você passa por dentro do perigo sem se machucar."
+    ]
+   }
+  },
+  {
+   "id": "guarda",
+   "type": "npc",
+   "x": 19,
+   "y": 3,
+   "params": {
+    "name": "Guarda Bento",
+    "color": "#356B58",
+    "lines": [
+     "O bosque está agitado desde que a Cerva adoeceu.",
+     "Se cair lá dentro, você acorda na última pedra de descanso. Nada se perde."
+    ]
+   }
+  },
+  {
+   "id": "fazendeira",
+   "type": "npc",
+   "x": 9,
+   "y": 15,
+   "params": {
+    "name": "Dona Rosa",
+    "color": "#C45D43",
+    "lines": [
+     "No templo, as portas obedecem a alavancas e placas de pressão.",
+     "Blocos pesados também apertam placas, sabia?"
+    ]
+   }
+  }
+ ],
+ "legend": {
+  ".": "chão",
+  "T": "mata (sólido)",
+  "R": "rocha",
+  "H": "casa",
+  "~": "água",
+  "W": "muro"
+ },
+ "art_layer": "world",
+ "intended_route_notes": "Início da VS01/MP01: praça com fonte, 4 NPCs (pistas de combate, morte barata e puzzles), pedra de descanso e saída única ao norte para o bosque B01.",
+ "difficulty": 1,
+ "grid": [
+  "TTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTT",
+  "TT.............................RTT",
+  "TT..HHHH.................HHHH...TT",
+  "TT..HHHH.................HHHH...TT",
+  "TT..HHHH.................HHHH...TT",
+  "TT..............................TT",
+  "TT...............................T",
+  "TT...............................T",
+  "TTR............~~~~............R.T",
+  "T..............~~~~..............T",
+  "TT...............................T",
+  "TT..HHHH..................HHHH...T",
+  "TT..HHHH..................HHHH...T",
+  "TT..HHHH..................HHHH..TT",
+  "TT..............................TT",
+  "TT..............................TT",
+  "TTR.........R.........R.........TT",
+  "TTTTTTTTTT...............TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "terrain": [
+  "ggggggggggggggggccgggggggggggggggg",
+  "ggggggggggggggggccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "ggggggggccccccccccccccccccgggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggpppppppppppppgggggggggg",
+  "ggggggggpppggggcccgggggppppggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggcccgggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg"
+ ],
+ "music": "village"
+}

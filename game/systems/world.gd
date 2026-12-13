@@ -111,6 +111,11 @@ func _load_area(level_id: String, entry: String) -> void:
 	room.set_flag("visited")
 	GameState.set_flag("visited:" + level_id)
 	_log("enter", {"area": level_id, "entry": entry})
+	## MP01 (falha barata): retorno automático na entrada do templo e na clareira do mini-chefe,
+	## para que uma queda ali não devolva o herói à vila. As pedras de descanso continuam valendo depois.
+	if (temple_room != "" and entry == "socket:S" and GameState.temple_layout.get("order", []).size() > 0 \
+			and level_id == str(GameState.temple_layout["order"][0])) or (level_id == "M01" and entry == "from_b01"):
+		GameState.checkpoint = {"level": level_id, "entry": entry}
 	area_entered.emit(level_id, str(data.get("title", level_id)))
 	_on_area_ready()
 
@@ -161,6 +166,9 @@ func _physics_process(_delta: float) -> void:
 	step()
 
 func step() -> void:
+	if defeated:
+		defeat_t += 1
+		return
 	var ui_block := not dialog.is_empty()
 	if autopilot != null:
 		autopilot.call("drive", self)
@@ -404,8 +412,22 @@ func on_player_dying(_p: Player) -> void:
 	Sfx.play("down")
 	_log("player_down", {"area": current_area})
 
+## MP01: derrota explícita. Em jogo ao vivo mostra a tela "Você caiu" (HUD) e espera a escolha;
+## em replay/autopiloto/teste mantém o renascimento imediato (determinismo dos replays existentes).
+var defeated: bool = false
+var defeat_t: int = 0
+
 func on_player_dead() -> void:
 	GameState.deaths += 1
+	if input.mode == InputSource.Mode.LIVE and autopilot == null:
+		defeated = true
+		defeat_t = 0
+		_log("defeat", {"area": current_area, "deaths": GameState.deaths})
+		return
+	respawn_at_checkpoint()
+
+func respawn_at_checkpoint() -> void:
+	defeated = false
 	var cp: Dictionary = GameState.checkpoint
 	player.heal_full()
 	player.alive = true

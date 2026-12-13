@@ -344,18 +344,63 @@ func _draw() -> void:
 		return
 	var blink := invuln > 0 and (invuln / 4) % 2 == 0
 	var a := 0.45 if blink else 1.0
-	draw_circle(Vector2(0, 0), 18, Color(0, 0, 0, 0.22))
+	draw_circle(Vector2(0, 0), 20, Color(0, 0, 0, 0.22))
+	## herói provisório (MP01, por código): capa verde, cabelo castanho, roupa creme, bolsa e espada (CA01).
+	var ink := Color("#302A32", a)
 	var body := Color("#F4E4BB", a)
 	var cape := Color("#356B58", a)
-	if state == S.DODGE:
-		draw_circle(Vector2(0, -24), 22, cape)
-	else:
-		draw_rect(Rect2(-17, -50, 34, 46), cape)
-		draw_rect(Rect2(-13, -48, 26, 38), body)
-		draw_circle(Vector2(0, -66), 20, Color("#E9AB76", a))
-		draw_arc(Vector2(0, -70), 20, PI, TAU, 16, Color("#75442F", a), 10)
+	var cape_l := Color("#4E8A6E", a)
+	var hair := Color("#75442F", a)
+	var skin := Color("#E9AB76", a)
 	var f := facing_vec()
-	draw_line(Vector2(0, -40), Vector2(0, -40) + f * 26, Color("#302A32"), 3)
+	var walk := sin(float(step_count) * 0.5) * 4.0 if absf(vx) + absf(vy) > 20.0 else 0.0
+	if state == S.DODGE:
+		draw_circle(Vector2(0, -26), 25, ink)
+		draw_circle(Vector2(0, -26), 22, cape)
+		draw_arc(Vector2(0, -26), 14, st_t * 0.6, st_t * 0.6 + 4.0, 12, cape_l, 5)
+		draw_circle(Vector2(0, -26) + f * 10, 9, hair)
+	else:
+		var back := f.y < -0.5
+		# pés
+		draw_rect(Rect2(-11, -12 + walk * 0.5, 9, 12), Color("#5E544B", a))
+		draw_rect(Rect2(2, -12 - walk * 0.5, 9, 12), Color("#5E544B", a))
+		# capa atrás do corpo (ou por cima, de costas)
+		var cape_poly := PackedVector2Array([Vector2(-20, -16), Vector2(-15, -52), Vector2(15, -52), Vector2(20, -16)])
+		if not back:
+			draw_colored_polygon(cape_poly, cape)
+		# corpo
+		var torso := PackedVector2Array([Vector2(-14, -12), Vector2(-13, -50), Vector2(13, -50), Vector2(14, -12)])
+		draw_colored_polygon(torso, body)
+		draw_rect(Rect2(-14, -28, 28, 5), Color("#985D38", a))
+		draw_rect(Rect2(6 if f.x >= 0 else -14, -26, 8, 10), Color("#985D38", a))
+		torso.append(torso[0])
+		draw_polyline(torso, ink, 3)
+		if back:
+			draw_colored_polygon(cape_poly, cape)
+			draw_line(Vector2(0, -50), Vector2(0, -18), cape_l, 3)
+			cape_poly.append(cape_poly[0])
+			draw_polyline(cape_poly, ink, 3)
+		# cabeça
+		var head := Vector2(f.x * 3.0, -66)
+		draw_circle(head, 21, ink)
+		draw_circle(head, 18, skin)
+		if back:
+			draw_circle(head, 18, hair)
+		else:
+			draw_arc(head + Vector2(0, -2), 18, PI * 1.0, TAU, 16, hair, 12)
+			if absf(f.x) > 0.5:
+				draw_circle(head + Vector2(-f.x * 12, -2), 9, hair)
+				draw_circle(head + Vector2(f.x * 8, 2), 2.5, ink)
+			else:
+				draw_circle(head + Vector2(-6, 3), 2.5, ink)
+				draw_circle(head + Vector2(6, 3), 2.5, ink)
+		# gola da capa
+		draw_arc(Vector2(0, -50), 15, 0.2, PI - 0.2, 10, cape_l, 6)
+	# espada na direção do olhar
+	var hand := Vector2(0, -38) + f.orthogonal() * (-10.0)
+	if state != S.ATTACK:
+		draw_line(hand, hand + f * 28, Color("#C8C4AB"), 5)
+		draw_line(hand, hand + f * 28, ink, 1)
 	if state == S.ATTACK and attack_phase() == "active":
 		var reach := float(attack_spec()["reach_px"])
 		var ang := atan2(f.y, f.x)

@@ -1,0 +1,155 @@
+{
+ "id": "M01",
+ "title": "Clareira do Javali-Cerne",
+ "function": "combine",
+ "challenges": [],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit_west",
+   "to": "B01"
+  },
+  {
+   "id": "exit_temple",
+   "to": "TEMPLE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 2,
+   "y": 8,
+   "params": {}
+  },
+  {
+   "id": "from_b01",
+   "type": "spawn",
+   "x": 2,
+   "y": 8,
+   "params": {}
+  },
+  {
+   "id": "temple_door",
+   "type": "spawn",
+   "x": 14,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "boar_core",
+   "type": "boss",
+   "x": 18,
+   "y": 8,
+   "params": {
+    "kind": "boar_core"
+   }
+  },
+  {
+   "id": "exit_west",
+   "type": "exit",
+   "x": 0,
+   "y": 8,
+   "params": {
+    "to": "B01",
+    "entry": "from_m01",
+    "cells": [
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "exit_temple",
+   "type": "exit",
+   "x": 14,
+   "y": 0,
+   "params": {
+    "to": "TEMPLE",
+    "entry": "socket:S",
+    "cells": [
+     [
+      15,
+      0
+     ]
+    ],
+    "requires": "@miniboss_clear",
+    "locked_text": "Raízes vivas fecham a trilha do templo. O Javali-Cerne ainda guarda a clareira."
+   }
+  }
+ ],
+ "legend": {
+  ".": "chão",
+  "T": "mata (sólido)",
+  "R": "rocha",
+  "H": "casa",
+  "~": "água",
+  "W": "muro"
+ },
+ "art_layer": "world",
+ "intended_route_notes": "Mini-chefe do bosque (boar_core): investida tripla com retelegrafia; na fase 2 chuva de pedras. Quatro rochas de cobertura que atordoam a investida. Ao cair concede @miniboss_clear e libera a trilha norte para o templo (6 salas por seed). A entrada do templo devolve o herói em temple_door.",
+ "difficulty": 3,
+ "grid": [
+  "TTTTTTTTTTTTTT..TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT..TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTT.......TTTTTTTTTTT",
+  "TTTTTTTT...............TTTTTTT",
+  "TTTTTT...................TTTTT",
+  "TTTTT....R...........R....TTTT",
+  "TTTT.......................TTT",
+  "............................TT",
+  "............................TT",
+  "............................TT",
+  "TTT.........................TT",
+  "TTTT.......................TTT",
+  "TTTTT....R...........R....TTTT",
+  "TTTTTT...................TTTTT",
+  "TTTTTTTT...............TTTTTTT",
+  "TTTTTTTTTTTT.......TTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "terrain": [
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "gggggggggggggggdgggggggggggggg",
+  "ddddddddddddddddgggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggg"
+ ],
+ "clear": {
+  "type": "boss"
+ },
+ "music": "boss"
+}

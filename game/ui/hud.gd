@@ -30,8 +30,21 @@ func _process(_d: float) -> void:
 	if toast_t > 0: toast_t -= 1
 	if banner_t > 0: banner_t -= 1
 	if ending: ending_t += 1
-	if world.input.mode == InputSource.Mode.LIVE and Input.is_action_just_pressed("pause") and not ending:
-		toggle_pause()
+	if world.input.mode == InputSource.Mode.LIVE and not paused:
+		if world.defeated and world.defeat_t > 50:
+			if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("ui_accept"):
+				Sfx.play("ui_tick")
+				world.respawn_at_checkpoint()
+				return
+			if Input.is_action_just_pressed("pause"):
+				_to_title()
+				return
+		elif ending and ending_t > 180:
+			if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("pause"):
+				_to_title()
+				return
+		elif Input.is_action_just_pressed("pause") and not ending and not world.defeated:
+			toggle_pause()
 	queue_redraw()
 
 func toggle_pause() -> void:
@@ -45,6 +58,11 @@ func toggle_pause() -> void:
 	elif pause_menu:
 		pause_menu.queue_free()
 		pause_menu = null
+
+func _to_title() -> void:
+	GameState.save_game()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 func show_ending() -> void:
 	ending = true
@@ -111,6 +129,8 @@ func _draw() -> void:
 	var fa := world.fade_alpha()
 	if fa > 0.0:
 		draw_rect(Rect2(0, 0, 1920, 1080), Color("#1B2330", fa))
+	if world.defeated:
+		_draw_defeat()
 	if ending:
 		_draw_ending()
 
@@ -119,11 +139,29 @@ func _draw_ending() -> void:
 	draw_rect(Rect2(0, 0, 1920, 1080), Color("#1B2330", 0.85 * a))
 	var lines := ["A Cerva de Musgo está livre.", "O portão de raízes se abriu para as Gargantas de Pedra Velha...",
 		"", "Fim da demonstração VS01 — A Coroa das Feras", "",
-		"Tempo: %s   Quedas: %d" % [_fmt_time(GameState.play_ticks), GameState.deaths], "", "Obrigado por jogar!"]
+		"Tempo: %s   Quedas: %d" % [_fmt_time(GameState.play_ticks), GameState.deaths], "", "Obrigado por jogar!",
+		"" if ending_t <= 180 else "[%s] voltar ao título" % Settings.key_name("interact")]
 	for i in range(lines.size()):
 		var s: String = lines[i]
 		var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x
 		draw_string(font, Vector2(960 - w / 2, 330 + i * 56), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color("#FFF0CB", a))
+
+func _draw_defeat() -> void:
+	var a := minf(1.0, world.defeat_t / 40.0)
+	draw_rect(Rect2(0, 0, 1920, 1080), Color("#1B2330", 0.78 * a))
+	var title := "Você caiu"
+	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 72).x
+	draw_string(font, Vector2(960 - w / 2, 430), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 72, Color("#E53C9D", a))
+	var sub := "Quedas: %d" % GameState.deaths
+	var w2 := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+	draw_string(font, Vector2(960 - w2 / 2, 490), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#C8C4AB", a))
+	if world.defeat_t > 50:
+		var opts := ["[%s] Levantar na última pedra de descanso" % Settings.key_name("interact"),
+			"[%s] Voltar ao título (Novo jogo reinicia a partida)" % Settings.key_name("pause")]
+		for i in range(opts.size()):
+			var s: String = opts[i]
+			var w3 := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+			draw_string(font, Vector2(960 - w3 / 2, 600 + i * 52), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#FFF0CB", a))
 
 static func _fmt_time(ticks: int) -> String:
 	var s := ticks / 60

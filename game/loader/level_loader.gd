@@ -6,7 +6,7 @@ const SOLID_CHARS := "#TRWH"
 const WATER_CHARS := "~"
 
 static func read_level(level_id: String) -> Dictionary:
-	for base: String in ["res://levels/", "res://levels/temple/", "res://levels/lab/", "res://levels/fixtures/"]:
+	for base: String in ["res://levels/", "res://levels/world/", "res://levels/temple/", "res://levels/lab/", "res://levels/fixtures/"]:
 		var p := base + level_id + ".lvl.json"
 		if FileAccess.file_exists(p):
 			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))
@@ -82,9 +82,16 @@ static func build(world: World, src: Dictionary, opts: Dictionary = {}) -> Room:
 			elif WATER_CHARS.contains(ch):
 				k = Room.C_WATER
 			room.cells[room.idx(x, y)] = k
-	var gg := GroundGreybox.new()
-	gg.room = room
-	room.ground.add_child(gg)
+	var layer := str(d.get("art_layer", "greybox"))
+	if layer == "world" or layer == "temple":
+		var ta := TerrainArt.new()
+		ta.room = room
+		ta.temple = layer == "temple"
+		room.ground.add_child(ta)
+	else:
+		var gg := GroundGreybox.new()
+		gg.room = room
+		room.ground.add_child(gg)
 	var clear: Dictionary = d.get("clear", {"type": "none"})
 	room.clear_type = str(clear.get("type", "none"))
 	room.clear_flag = str(clear.get("flag", ""))

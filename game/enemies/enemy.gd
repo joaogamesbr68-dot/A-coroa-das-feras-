@@ -169,8 +169,22 @@ func _draw() -> void:
 		c = Color("#FFF0CB")
 	if est == E.ROOTED:
 		c = c.lerp(Color("#7A4E3A"), 0.5)
-	draw_circle(Vector2(0, -body_h), hurt_r, Color(c, a))
-	draw_arc(Vector2(0, -body_h), hurt_r, 0, TAU, 24, Color("#302A32", a), 3)
+	## corpo provisório (MP01): elipse com contorno ink, rampa de 2 tons e olhos na direção do olhar
+	var ctr := Vector2(0, -body_h)
+	var pts := PackedVector2Array()
+	for k in range(20):
+		var ang := k * TAU / 20.0
+		pts.append(ctr + Vector2(cos(ang) * hurt_r * 1.12, sin(ang) * hurt_r * 0.92))
+	draw_colored_polygon(pts, Color(c, a))
+	draw_circle(ctr + Vector2(-hurt_r * 0.3, -hurt_r * 0.35), hurt_r * 0.45, Color(c.lightened(0.18), a))
+	pts.append(pts[0])
+	draw_polyline(pts, Color("#302A32", a), 3)
+	var look := aim.normalized() if aim.length() > 0.1 else Vector2.DOWN
+	if look.y > -0.4:
+		var eye_c := ctr + Vector2(look.x * hurt_r * 0.45, -hurt_r * 0.1 + look.y * hurt_r * 0.2)
+		var eye_col := Color("#E53C9D", a) if est in [E.TELEGRAPH, E.ATTACK] else Color("#302A32", a)
+		draw_circle(eye_c + Vector2(-7, 0), 4, eye_col)
+		draw_circle(eye_c + Vector2(7, 0), 4, eye_col)
 	draw_greybox_extra(a)
 	if est == E.ROOTED:
 		for i in range(4):
@@ -179,3 +193,52 @@ func _draw() -> void:
 
 func draw_greybox_extra(_a: float) -> void:
 	pass
+
+## ------------------------------------------------------------------ helpers MP01 (dano só em quadros ativos)
+var cooldown: int = 0
+
+func kind_name() -> String:
+	return str(params.get("kind", kind))
+
+## círculo centrado nos pés (c) contra o colisor AABB do herói
+func hit_circle(c: Vector2, r: float, dmg: int = 1) -> bool:
+	var p := player()
+	if not p.alive:
+		return false
+	var dx := maxf(absf(p.px - c.x) - p.hx, 0.0)
+	var dy := maxf(absf(p.py - c.y) - p.hy, 0.0)
+	if dx * dx + dy * dy <= r * r:
+		return world.hit_player(dmg, c, kind_name())
+	return false
+
+## sobreposição do corpo (colisor do inimigo ampliado em pad) com o herói
+func hit_body(dmg: int = 1, pad: float = 6.0) -> bool:
+	var p := player()
+	if not p.alive:
+		return false
+	if absf(p.px - px) < hx + p.hx + pad and absf(p.py - py) < hy + p.hy + pad:
+		return world.hit_player(dmg, Vector2(px, py), kind_name())
+	return false
+
+func rand01() -> float:
+	return float(rng.randi_n(10000)) / 10000.0
+
+## linha de visão grosseira pela grade (paredes sólidas bloqueiam; água não)
+func has_los(to: Vector2) -> bool:
+	var from := Vector2(px, py)
+	var n := int(from.distance_to(to) / 32.0) + 1
+	for i in range(1, n):
+		var q := from.lerp(to, float(i) / n)
+		var c := room.cell_at(q)
+		if room.static_kind(c.x, c.y) == Room.C_SOLID:
+			return false
+	return true
+
+func player_visible(range_px: float) -> bool:
+	return dist_player() <= range_px and player().alive and has_los(Vector2(player().px, player().py))
+
+## desenha um elo do chão no espaço local (telegrafia)
+func draw_ground_ring(c: Vector2, r: float, col: Color, fill_a: float) -> void:
+	var l := c - Vector2(px, py)
+	draw_circle(l, r, Color(col, fill_a))
+	draw_arc(l, r, 0, TAU, 40, col, 3)
