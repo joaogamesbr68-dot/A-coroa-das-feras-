@@ -3,7 +3,7 @@
   "repository": "https://github.com/joaogamesbr68-dot/a-coroa-das-feras-",
   "dev_branch": "desenvolvimento",
   "stable_branch": "main",
-  "checkpoint_label": "AP01-V3.1-homologacao",
+  "checkpoint_label": "TESTE01-arte-gerada-avaliacao",
   "updated_at": "2026-12-13",
   "updated_by": "instancia-A",
   "development_paused": null,
@@ -24,9 +24,16 @@
     "G2 laboratório (paridade 11/11, combate 14/14, capturas)",
     "G3 templates T01–T08 + 200 seeds com salas + negativos",
     "PCM01 migração, setup_env, pcm.py, teste de clone limpo",
-    "MP01: partida completa jogável, 13/13 seeds no engine, export Windows/Linux, capturas"
+    "MP01: partida completa jogável, 13/13 seeds no engine, export Windows/Linux, capturas",
+    "AP01 V4.0 rig por código: integrado e preservado como reserva (reprovado pelo proprietário em 13/12)",
+    "TESTE01: arte gerada pelo proprietário processada e integrada atrás de chave; pacote Windows"
   ],
   "in_progress": [
+    {
+      "task": "TESTE01 — avaliação do proprietário",
+      "state": "aguarda parecer; próximo: lote 02 de animações (docs/art_prompts/AP01_lote02_animacoes.md)",
+      "evidence": "reports/visual_audit/TESTE01/TESTE01_relatorio.md"
+    },
     {
       "id": "QA-G1b",
       "state": "interrompida (HTTP 429), parcial em reports/qa/independent/G1b, sem review.md; 9 divergências D1–D9 em docs/pcm/achados_G1b_parciais.md",

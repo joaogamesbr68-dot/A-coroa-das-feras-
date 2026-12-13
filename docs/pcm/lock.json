@@ -16,15 +16,9 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T19:56:58Z",
-  "expires_at": "2026-12-14T03:56:58Z",
+  "heartbeat_at": "2026-12-13T19:59:12Z",
+  "expires_at": "2026-12-14T03:59:12Z",
   "history": [
-    {
-      "at": "2026-12-12T22:14:48Z",
-      "event": "checkpoint",
-      "instance": "instancia-A",
-      "note": "PCM01: checkpoint referenciado por hash (830704c); tag recusada pelo proxy git (HTTP 403) registrada como limitação 8"
-    },
     {
       "at": "2026-12-12T22:14:54Z",
       "event": "checkpoint",
@@ -198,9 +192,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "TESTE01: relatório, pacote Windows com a arte de teste ligada (override.cfg), somas SHA-256 e pedidos do lote 02 de animações (aguardam aprovação do teste)"
+    },
+    {
+      "at": "2026-12-13T19:59:12Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "PCM: CHECKPOINT e state.json atualizados — V4.0 reprovado (reserva), TESTE01 aguardando avaliação do proprietário, lote 02 de pedidos pronto"
     }
   ],
-  "last_checkpoint": "TESTE01: relatório, pacote Windows com a arte de teste ligada (override.cfg), somas SHA-256 e pedidos do lote 02 de animações (aguardam aprovação do teste)",
+  "last_checkpoint": "PCM: CHECKPOINT e state.json atualizados — V4.0 reprovado (reserva), TESTE01 aguardando avaliação do proprietário, lote 02 de pedidos pronto",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
