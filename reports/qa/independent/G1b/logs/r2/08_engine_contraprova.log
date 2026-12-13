@@ -1,0 +1,46 @@
+## Rotas do solver (PASS no solver) executadas no engine
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D1_PLATE_ADJ_DOOR --entry spawn --autopilot --route R2_D1_PLATE_ADJ_DOOR.json --events R2_D1_PLATE_ADJ_DOOR.solver.events.json
+  rota: move_S move_E move_E move_N move_E move_E move_E
+  AUTOPILOT FAIL ticks=329 area=R2_D1_PLATE_ADJ_DOOR ação 4 'move_E' não concluiu em 240 ticks (jogador em (3, 2))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D2_EXIT_RC_FLAG --entry spawn --autopilot --route R2_D2_EXIT_RC_FLAG.json --events R2_D2_EXIT_RC_FLAG.solver.events.json
+  rota: move_E move_E interact_N:lever move_E move_E
+  AUTOPILOT FAIL ticks=216 area=R2_D2_EXIT_RC_FLAG rota terminou sem disparar saída (célula (5, 2))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D2c_DOOR_RC_FLAG --entry spawn --autopilot --route R2_D2c_DOOR_RC_FLAG.json --events R2_D2c_DOOR_RC_FLAG.solver.events.json
+  rota: move_E move_E interact_N:lever move_E move_E move_E
+  AUTOPILOT PASS ticks=123 area=R2_D2c_DOOR_RC_FLAG saída -> END_FIXTURE após 5 ações
+  exit=0
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D2n_EXIT_RC_NONE --entry spawn --autopilot --route R2_D2n_EXIT_RC_NONE.json --events R2_D2n_EXIT_RC_NONE.solver.events.json
+  rota: move_E move_E move_E move_E
+  AUTOPILOT FAIL ticks=191 area=R2_D2n_EXIT_RC_NONE rota terminou sem disparar saída (célula (5, 2))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D3_BRIDGE_RC_NONE --entry spawn --autopilot --route R2_D3_BRIDGE_RC_NONE.json --events R2_D3_BRIDGE_RC_NONE.solver.events.json
+  rota: move_E move_E move_E move_E move_E
+  AUTOPILOT FAIL ticks=263 area=R2_D3_BRIDGE_RC_NONE ação 1 'move_E' não concluiu em 240 ticks (jogador em (2, 2))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D4_PORTAL_PLATE --entry spawn --autopilot --route R2_D4_PORTAL_PLATE.json --events R2_D4_PORTAL_PLATE.solver.events.json
+  rota: move_E move_S move_N move_E move_E move_E move_E move_E
+  AUTOPILOT FAIL ticks=266 area=R2_D4_PORTAL_PLATE rota terminou sem disparar saída (célula (7, 2))
+  exit=1
+## Rotas manuais (solver FAIL: o engine deveria impedir)
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_B1_EXIT_REQ --entry spawn --autopilot --route R2_B1_EXIT_REQ.manual.route.json --events R2_B1_EXIT_REQ.manual.events.json
+  rota: move_E move_E move_E move_E
+  AUTOPILOT FAIL ticks=191 area=R2_B1_EXIT_REQ rota terminou sem disparar saída (célula (5, 2))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_B2_DOOR_2CELLS --entry spawn --autopilot --route R2_B2_DOOR_2CELLS.manual.route.json --events R2_B2_DOOR_2CELLS.manual.events.json
+  rota: move_S move_E move_E move_E move_E move_E move_E move_E move_N move_N
+  AUTOPILOT FAIL ticks=329 area=R2_B2_DOOR_2CELLS ação 4 'move_E' não concluiu em 240 ticks (jogador em (4, 3))
+  exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D7_KEY_1CELL --entry spawn --autopilot --route R2_D7_KEY_1CELL.manual.route.json --events R2_D7_KEY_1CELL.manual.events.json
+  rota: move_E move_E move_E move_E move_E
+  AUTOPILOT PASS ticks=100 area=R2_D7_KEY_1CELL saída -> END_FIXTURE após 4 ações
+  exit=0
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_D7b_KEY_2CELL --entry spawn --autopilot --route R2_D7b_KEY_2CELL.manual.route.json --events R2_D7b_KEY_2CELL.manual.events.json
+  rota: move_E move_E move_E move_E move_E
+  AUTOPILOT PASS ticks=100 area=R2_D7b_KEY_2CELL saída -> END_FIXTURE após 4 ações
+  exit=0
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_N4_LEVER_CORNER --entry spawn --autopilot --route R2_N4_LEVER_CORNER.manual.route.json --events R2_N4_LEVER_CORNER.manual.events.json
+  rota: move_E move_E move_E interact_N:lever move_S move_E move_E move_N move_E
+  AUTOPILOT PASS ticks=191 area=R2_N4_LEVER_CORNER saída -> END_FIXTURE após 8 ações
+  exit=0

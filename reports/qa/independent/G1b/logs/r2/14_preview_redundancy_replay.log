@@ -1,0 +1,15 @@
+$ (cwd=tmp/clean) python tools/level_lab.py preview fixtures/r2/R2_D1_PLATE_ADJ_DOOR.lvl.json --out tmp/preview_D1.png --route tmp/solve_r2/R2_D1_PLATE_ADJ_DOOR.json --scale 32
+PASS preview /home/user/acf/reports/qa/independent/G1b/tmp/preview_D1.png
+exit=0
+$ (cwd=tmp/clean) python tools/level_lab.py replay fixtures/r2/R2_D2_EXIT_RC_FLAG.lvl.json tmp/solve_r2/R2_D2_EXIT_RC_FLAG.json
+PASS replay R2_D2_EXIT_RC_FLAG {'status': 'PASS', 'steps': 5, 'final': [5, 2], 'flags': ['alav', 'room_clear']}
+exit=0
+$ (cwd=tmp/clean) python tools/level_lab.py replay fixtures/r2/R2_D7_KEY_1CELL.lvl.json fixtures/r2/routes/R2_D7_KEY_1CELL.manual.route.json
+FAIL replay R2_D7_KEY_1CELL {'status': 'FAIL', 'step': 2, 'action': 'move_E', 'reason': 'ação impossível no estado'}
+exit=1
+$ (cwd=tmp/clean) python tools/level_lab.py redundancy levels/temple/T01.lvl.json levels/temple/T02.lvl.json levels/temple/T03.lvl.json levels/temple/T04.lvl.json levels/temple/T05.lvl.json levels/temple/T06.lvl.json levels/temple/T07.lvl.json levels/temple/T08.lvl.json
+PASS: 0 pares redundantes em 8 níveis
+exit=0
+$ (cwd=tmp/clean) python tools/level_lab.py redundancy levels/temple/T01.lvl.json fixtures/r2/tpl_D4b/T01.lvl.json
+PASS: 0 pares redundantes em 2 níveis
+exit=0

@@ -1,0 +1,77 @@
+{
+ "id": "R2_N4_LEVER_CORNER",
+ "title": "R2_N4_LEVER_CORNER",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 9,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   576,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 5,
+   "y": 1,
+   "params": {
+    "sets": "abre"
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 5,
+   "y": 3,
+   "params": {
+    "requires": "abre"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 7,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "N4: alavanca (5,1) num bolsão selado (vizinhos ortogonais todos parede); (4,2) é vizinha diagonal. ESPERADO FAIL",
+ "difficulty": 1,
+ "grid": [
+  "#########",
+  "#...#.###",
+  "#....#..#",
+  "#......##",
+  "#########"
+ ]
+}

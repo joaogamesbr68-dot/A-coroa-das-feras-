@@ -1,0 +1,26 @@
+$ (cwd=tmp/clean) python tools/kit.py validate
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 28 JSON contracts validated
+exit=0
+
+$ (cwd=tmp/clean) python tools/kit.py challenges lint
+PASS: 8 challenges, no missing prerequisites or cycles
+exit=0
+
+$ (cwd=tmp/clean) python tools/kit.py task check
+PASS: 0 active tasks, no path collisions
+exit=0
+
+$ (cwd=tmp/clean) python -m unittest discover -s tests/tools -q
+PASS: 8 challenges, no missing prerequisites or cycles
+PASS: 15 agents, 40 skills, 6 concept hashes, schemas and required files
+PASS: 28 JSON contracts validated
+----------------------------------------------------------------------
+Ran 46 tests in 18.715s
+
+OK
+
+real	0m18.912s
+user	0m17.894s
+sys	0m0.917s
+exit=0

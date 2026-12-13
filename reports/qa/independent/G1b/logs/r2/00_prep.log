@@ -1,0 +1,40 @@
+# 2026-12-12T22:23:02Z preparação
+$ git -C /home/user/acf archive 2729776 | tar -x -C tmp/clean
+exit=0
+clean_raw exit=0
+CLAUDE.md
+PROMPT_INICIAL.md
+README.md
+README_DO_PACOTE.md
+art
+audio
+data
+docs
+examples
+game
+levels
+references
+reports
+requirements.lock.txt
+requirements.txt
+schemas
+tests
+tools
+audio
+data
+dungeon
+enemies
+levels
+loader
+player
+project.godot
+scenes
+systems
+tests
+ui
+vfx
+Python 3.13.18
+4.4.1.stable.official.49a5bc7b6
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15

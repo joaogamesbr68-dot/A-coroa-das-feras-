@@ -45,7 +45,7 @@
   "reports/qa/independent/G1b/review.md"
  ],
  "depends_on": [],
- "status": "in_progress",
+ "status": "blocked",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
@@ -62,5 +62,6 @@
    "event": "relaunched",
    "note": "revisor novo no commit 2729776"
   }
- ]
+ ],
+ "blocked_reason": "Interrompida em 2026-12-13 por limite de uso (HTTP 429) do subagente; evidência parcial versionada em reports/qa/independent/G1b (review.md, fixtures/r2, logs/r2). Suspensa por diretriz do proprietário (MP01 prioritário, ciclos extensos de auditoria suspensos)."
 }

@@ -1,0 +1,74 @@
+{
+ "id": "R2_D3_BRIDGE_RC_NONE",
+ "title": "R2_D3_BRIDGE_RC_NONE",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 8,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   512,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "bridge",
+   "type": "bridge",
+   "x": 3,
+   "y": 2,
+   "params": {
+    "requires": "room_clear",
+    "cells": [
+     [
+      3,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 6,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "D3: ponte com room_clear em sala sem clear",
+ "difficulty": 1,
+ "grid": [
+  "########",
+  "#..~...#",
+  "#..~...#",
+  "#..~...#",
+  "########"
+ ]
+}

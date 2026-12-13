@@ -53,9 +53,10 @@
   "reports/level_validation/G3_revisao_fria/review.md"
  ],
  "depends_on": [],
- "status": "in_progress",
+ "status": "blocked",
  "evidence": [],
  "decision_refs": [
   "docs/decisions.md"
- ]
+ ],
+ "blocked_reason": "Interrompida em 2026-12-13 por limite de uso (HTTP 429) do subagente; evidência parcial em reports/level_validation/G3_revisao_fria. Suspensa por diretriz do proprietário (MP01 prioritário)."
 }

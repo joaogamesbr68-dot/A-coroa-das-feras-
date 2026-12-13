@@ -1,0 +1,79 @@
+{
+ "id": "R2_B3_PLATE_NOLATCH",
+ "title": "R2_B3_PLATE_NOLATCH",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 9,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   576,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 3,
+   "params": {}
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 2,
+   "y": 1,
+   "params": {
+    "sets": "porta",
+    "by": "any",
+    "latch": false
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "porta"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 7,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "ESPERADO FAIL: a flag da placa some ao sair dela, a porta fecha antes",
+ "difficulty": 1,
+ "grid": [
+  "#########",
+  "#....#..#",
+  "#.......#",
+  "#....#..#",
+  "#########"
+ ]
+}

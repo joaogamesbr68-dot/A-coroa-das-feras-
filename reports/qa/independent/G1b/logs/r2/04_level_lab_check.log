@@ -1,0 +1,69 @@
+$ python tools/level_lab.py check levels/lab/*.lvl.json levels/temple/*.lvl.json examples/*.lvl.json
+PASS FIX01 (levels/lab/FIX01.lvl.json)
+PASS LAB01 (levels/lab/LAB01.lvl.json)
+PASS T01 (levels/temple/T01.lvl.json)
+PASS T02 (levels/temple/T02.lvl.json)
+PASS T03 (levels/temple/T03.lvl.json)
+PASS T04 (levels/temple/T04.lvl.json)
+PASS T05 (levels/temple/T05.lvl.json)
+PASS T06 (levels/temple/T06.lvl.json)
+PASS T07 (levels/temple/T07.lvl.json)
+PASS T08 (levels/temple/T08.lvl.json)
+PASS FIX01 (examples/FIX01.lvl.json)
+exit=0
+
+$ python tools/level_lab.py check game/levels/*.lvl.json game/levels/*/*.lvl.json
+ERROR: [Errno 2] No such file or directory: 'game/levels/*.lvl.json'
+exit=2
+
+$ python tools/level_lab.py check game/levels/*/*.lvl.json (cópias de runtime)
+PASS FIX01 (game/levels/fixtures/FIX01.lvl.json)
+PASS NEG_QA_DOOR_CELLS (game/levels/fixtures/NEG_QA_DOOR_CELLS.lvl.json)
+PASS NEG_QA_ENEMY_WALLED (game/levels/fixtures/NEG_QA_ENEMY_WALLED.lvl.json)
+FAIL NEG_QA_EXIT_REQUIRES (game/levels/fixtures/NEG_QA_EXIT_REQUIRES.lvl.json):
+  - exit exit requer 'selo_quebrado' sem produtor na sala
+FAIL NEG_QA_FLAG_TYPO (game/levels/fixtures/NEG_QA_FLAG_TYPO.lvl.json):
+  - door door requer 'ponte_ativa' sem produtor na sala
+PASS NEG_QA_PLATE_NOLATCH (game/levels/fixtures/NEG_QA_PLATE_NOLATCH.lvl.json)
+PASS POS_BLOCK_RESET (game/levels/fixtures/POS_BLOCK_RESET.lvl.json)
+PASS POS_ENEMY_REACHABLE (game/levels/fixtures/POS_ENEMY_REACHABLE.lvl.json)
+PASS POS_EXIT_REQUIRES (game/levels/fixtures/POS_EXIT_REQUIRES.lvl.json)
+PASS POS_PLATE_BLOCK (game/levels/fixtures/POS_PLATE_BLOCK.lvl.json)
+PASS POS_POCKET_2BLOCKS (game/levels/fixtures/POS_POCKET_2BLOCKS.lvl.json)
+PASS POS_SCALE_3BLOCKS (game/levels/fixtures/POS_SCALE_3BLOCKS.lvl.json)
+PASS FIX01 (game/levels/lab/FIX01.lvl.json)
+PASS LAB01 (game/levels/lab/LAB01.lvl.json)
+PASS T01 (game/levels/temple/T01.lvl.json)
+PASS T02 (game/levels/temple/T02.lvl.json)
+PASS T03 (game/levels/temple/T03.lvl.json)
+PASS T04 (game/levels/temple/T04.lvl.json)
+PASS T05 (game/levels/temple/T05.lvl.json)
+PASS T06 (game/levels/temple/T06.lvl.json)
+PASS T07 (game/levels/temple/T07.lvl.json)
+PASS T08 (game/levels/temple/T08.lvl.json)
+exit=1
+$ python tools/level_lab.py check tests/fixtures/levels/*.lvl.json tests/fixtures/temple_neg/*/*.lvl.json
+PASS NEG_BLOCK_SOFTLOCK (tests/fixtures/levels/NEG_BLOCK_SOFTLOCK.lvl.json)
+PASS NEG_KEY_BEHIND_DOOR (tests/fixtures/levels/NEG_KEY_BEHIND_DOOR.lvl.json)
+FAIL NEG_NO_EXIT (tests/fixtures/levels/NEG_NO_EXIT.lvl.json):
+  - nenhuma saída (exits vazio e sem sockets)
+PASS NEG_QA_DOOR_CELLS (tests/fixtures/levels/NEG_QA_DOOR_CELLS.lvl.json)
+PASS NEG_QA_ENEMY_WALLED (tests/fixtures/levels/NEG_QA_ENEMY_WALLED.lvl.json)
+FAIL NEG_QA_EXIT_REQUIRES (tests/fixtures/levels/NEG_QA_EXIT_REQUIRES.lvl.json):
+  - exit exit requer 'selo_quebrado' sem produtor na sala
+FAIL NEG_QA_FLAG_TYPO (tests/fixtures/levels/NEG_QA_FLAG_TYPO.lvl.json):
+  - door door requer 'ponte_ativa' sem produtor na sala
+PASS NEG_QA_PLATE_NOLATCH (tests/fixtures/levels/NEG_QA_PLATE_NOLATCH.lvl.json)
+FAIL NEG_SPAWN_DANGER (tests/fixtures/levels/NEG_SPAWN_DANGER.lvl.json):
+  - spawn perigoso: enemy boar a 1 tiles (mín 5)
+PASS POS_BLOCK_RESET (tests/fixtures/levels/POS_BLOCK_RESET.lvl.json)
+PASS POS_ENEMY_REACHABLE (tests/fixtures/levels/POS_ENEMY_REACHABLE.lvl.json)
+PASS POS_EXIT_REQUIRES (tests/fixtures/levels/POS_EXIT_REQUIRES.lvl.json)
+PASS POS_PLATE_BLOCK (tests/fixtures/levels/POS_PLATE_BLOCK.lvl.json)
+PASS POS_POCKET_2BLOCKS (tests/fixtures/levels/POS_POCKET_2BLOCKS.lvl.json)
+PASS POS_SCALE_3BLOCKS (tests/fixtures/levels/POS_SCALE_3BLOCKS.lvl.json)
+PASS T02 (tests/fixtures/temple_neg/NEG_T02_PLATE_OUTSIDE/T02.lvl.json)
+PASS T04 (tests/fixtures/temple_neg/NEG_T04_TOGGLE_TRAP/T04.lvl.json)
+PASS T06 (tests/fixtures/temple_neg/NEG_T06_PORTAL_WALLED/T06.lvl.json)
+PASS T08 (tests/fixtures/temple_neg/NEG_T08_CHEST_WALLED/T08.lvl.json)
+exit=1

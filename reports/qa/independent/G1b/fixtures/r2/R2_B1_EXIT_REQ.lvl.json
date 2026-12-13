@@ -1,0 +1,61 @@
+{
+ "id": "R2_B1_EXIT_REQ",
+ "title": "R2_B1_EXIT_REQ",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 7,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   448,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "selo_quebrado"
+   }
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "ESPERADO FAIL: saída exige flag sem produtor",
+ "difficulty": 1,
+ "grid": [
+  "#######",
+  "#.....#",
+  "#.....#",
+  "#.....#",
+  "#######"
+ ]
+}

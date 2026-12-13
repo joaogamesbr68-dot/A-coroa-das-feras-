@@ -1,0 +1,72 @@
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_atlas_nosidecar
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_atlas_nosidecar: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_atlas_sidecar
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_atlas_sidecar: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_atlas_sidecar/sheet.png#f0: quadro perceptualmente igual a references/CA/CA01.png (dist 0)
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_bright
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_bright: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_bright/bright.png: perceptualmente igual a references/CA/CA01.png (dHash dist 4) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_controle_original
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_controle_original: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_crop50
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop50: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_crop75
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop75: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_crop90
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_crop90: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_fliph
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_fliph: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_fliph/fliph.png: perceptualmente igual a references/CA/CA01.png (espelhada) (dHash dist 0) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_flipv
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_flipv: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_gray
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_gray: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_gray/gray.png: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_half
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_half: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_half/half.png: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_jpeg
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_jpeg: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_jpeg/jpeg.jpg: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_rgba
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rgba: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rgba/rgba.png: perceptualmente igual a references/CA/CA01.png (dHash dist 0) — referência proibida em runtime
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_rot180
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rot180: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_rot90
+PASS verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_rot90: 1 imagens, 0 problemas
+exit=0
+$ (cwd=tmp/clean) python tools/asset_forge.py verify tmp/r5/v_thumb64
+FAIL verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_thumb64: 1 imagens, 1 problemas
+  - /home/user/acf/reports/qa/independent/G1b/tmp/r5/v_thumb64/thumb64.png: perceptualmente igual a references/CA/CA01.png (dHash dist 1) — referência proibida em runtime
+exit=1
+$ python tools/asset_forge.py atlas tmp/r5/m_atlas/manifest.json --out tmp/r5/m_atlas/out
+FAIL: quadro f0 (/home/user/acf/reports/qa/independent/G1b/tmp/r5/m_atlas/ca_half.png) é perceptualmente references/CA/CA01.png (dist 0)
+exit=1
+$ python tools/asset_forge.py verify tmp/r5/pasta_inexistente
+ERROR: pasta inexistente: /home/user/acf/reports/qa/independent/G1b/tmp/r5/pasta_inexistente
+exit=2
+$ python tools/asset_forge.py verify tmp/r5/vazia
+NOT_RUN verify /home/user/acf/reports/qa/independent/G1b/tmp/r5/vazia: 0 imagens (nada verificado)
+exit=1
+## distâncias dHash (bits de 256; limiar DHASH_MAX_DIST=40) para as 6 CAs
+CA01: flipv=120 rot180=122 rot90=108 crop95=42 crop90=86 crop75=113 crop50=103
+CA02: flipv=115 rot180=118 rot90=98 crop95=51 crop90=79 crop75=114 crop50=119
+CA03: flipv=114 rot180=108 rot90=113 crop95=40 crop90=78 crop75=120 crop50=115
+CA04: flipv=118 rot180=115 rot90=108 crop95=45 crop90=70 crop75=110 crop50=111
+CA05: flipv=116 rot180=119 rot90=104 crop95=48 crop90=76 crop75=114 crop50=105
+CA06: flipv=112 rot180=108 rot90=110 crop95=47 crop90=85 crop75=97 crop50=118

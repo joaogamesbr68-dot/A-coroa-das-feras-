@@ -1,0 +1,83 @@
+{
+ "id": "R2_D4_PORTAL_PLATE",
+ "title": "R2_D4_PORTAL_PLATE",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 9,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   576,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 2,
+   "y": 3,
+   "params": {
+    "sets": "p",
+    "by": "any",
+    "latch": false
+   }
+  },
+  {
+   "id": "portal",
+   "type": "portal",
+   "x": 7,
+   "y": 2,
+   "params": {
+    "to": "END_FIXTURE"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 8,
+   "y": 0,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "D4: portal exige is_clear() dinâmico na engine",
+ "difficulty": 1,
+ "grid": [
+  "#########",
+  "#.......#",
+  "#.......#",
+  "#.......#",
+  "#########"
+ ],
+ "clear": {
+  "type": "flag",
+  "flag": "p"
+ }
+}

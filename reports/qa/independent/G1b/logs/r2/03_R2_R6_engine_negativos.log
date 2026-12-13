@@ -1,0 +1,29 @@
+$ (cwd=tmp/clean) TMPDIR=$S tools/godot_test.sh --only nao_existe_xyz
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+TESTS NOT_RUN: 0 testes selecionados (--only 'nao_existe_xyz')
+exit=1
+16:[autoload]
+17-
+18-Settings="*res://systems/settings.gd"
+19-GameState="*res://systems/game_state.gd"
+20-Sfx="*res://audio/sfx_player.gd"
+21-
+22-[debug]
+$ (cópia mutante: game_state.gd com erro de sintaxe; IMPORT_TIMEOUT=120 TEST_TIMEOUT=60) tools/godot_test.sh
+SCRIPT ERROR: Parse Error: Expected parameter name.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+SCRIPT ERROR: Parse Error: Expected parameter name.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+SCRIPT ERROR: Parse Error: Expected parameter name.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "bp" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ok1" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "err" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ok2" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "err2" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ok3" variable because the value doesn't have a set type.
+SCRIPT ERROR: Parse Error: Expected parameter name.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+FAIL: erro de script no import
+exit=1

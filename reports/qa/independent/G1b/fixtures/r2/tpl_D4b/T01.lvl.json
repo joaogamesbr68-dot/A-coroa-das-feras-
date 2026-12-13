@@ -1,0 +1,96 @@
+{
+ "id": "T01",
+ "title": "Vestíbulo",
+ "function": "teach",
+ "challenges": [
+  "switch_intro"
+ ],
+ "size_tiles": {
+  "w": 30,
+  "h": 17
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   1920,
+   1088
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 14,
+   "y": 14,
+   "params": {}
+  },
+  {
+   "id": "lever_vestibulo",
+   "type": "plate",
+   "x": 14,
+   "y": 5,
+   "params": {
+    "sets": "lever_vestibulo",
+    "by": "any",
+    "latch": false
+   }
+  }
+ ],
+ "legend": {
+  "#": "parede do templo",
+  ".": "laje",
+  "R": "pilar/rocha"
+ },
+ "art_layer": "temple",
+ "intended_route_notes": "QA-G1b r2 D4b: clear por placa sem trava; sockets locked fecham ao sair da placa",
+ "difficulty": 1,
+ "grid": [
+  "##############..##############",
+  "#............................#",
+  "#............................#",
+  "#...RR...RR........RR...RR...#",
+  "#...RR...RR........RR...RR...#",
+  "#............................#",
+  "#............................#",
+  "..............................",
+  "..............................",
+  "..............................",
+  "#............................#",
+  "#............................#",
+  "#...RR...RR........RR...RR...#",
+  "#...RR...RR........RR...RR...#",
+  "#............................#",
+  "#............................#",
+  "##############..##############"
+ ],
+ "sockets": {
+  "N": [
+   14,
+   0
+  ],
+  "S": [
+   14,
+   16
+  ],
+  "E": [
+   29,
+   8
+  ],
+  "W": [
+   0,
+   8
+  ]
+ },
+ "clear": {
+  "type": "flag",
+  "flag": "lever_vestibulo"
+ },
+ "entrance_to": "M01",
+ "entrance_entry": "temple_door"
+}

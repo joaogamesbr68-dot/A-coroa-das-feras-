@@ -1,0 +1,99 @@
+# saídas dos scripts de leitura da REV-G3 — 2026-12-12T22:43:58Z
+$ .venv/bin/python reports/level_validation/G3_revisao_fria/scripts/entries.py
+T01 entrada {'S': 200} saida {'E': 65, 'W': 59, 'N': 76}
+T02 entrada {'W': 58, 'S': 82, 'E': 60} saida {'N': 82, 'W': 54, 'E': 64}
+T03 entrada {'E': 32, 'S': 38, 'W': 35} saida {'N': 44, 'W': 36, 'E': 25}
+T04 entrada {'W': 67, 'E': 52, 'S': 81} saida {'E': 60, 'N': 89, 'W': 51}
+T05 entrada {'S': 87, 'W': 58, 'E': 55} saida {'E': 62, 'W': 63, 'N': 75}
+T06 entrada {'W': 62, 'E': 63, 'S': 75} saida {'PORTAL': 200}
+T07 entrada {'W': 31, 'S': 37, 'E': 27} saida {'E': 35, 'N': 34, 'W': 26}
+T08 entrada pelo socket {'W': 57, 'S': 86, 'E': 57}
+posicao do combate {2: 47, 3: 74, 4: 79}
+T04 antes de T02 96 T04 logo apos T01 76
+T06 pares {'W->PORTAL': 62, 'E->PORTAL': 63, 'S->PORTAL': 75}
+T05 pares {'S->E': 33, 'S->W': 31, 'S->N': 23, 'W->N': 29, 'E->N': 23, 'E->W': 32, 'W->E': 29}
+exit=0
+$ python3 reports/level_validation/G3_revisao_fria/scripts/steps.py
+T01 orig S: lever_vestibulo=11 | E: lever_vestibulo=18 | W: lever_vestibulo=17
+T01 flip S: lever_vestibulo=12 | E: lever_vestibulo=17 | W: lever_vestibulo=18
+T02 orig S: plate_main=27, reset_in=15, reset_out=10 | E: plate_main=48, reset_in=36, reset_out=31 | W: plate_main=31, reset_in=19, reset_out=12
+T02 flip S: plate_main=28, reset_in=16, reset_out=11 | E: plate_main=31, reset_in=19, reset_out=12 | W: plate_main=48, reset_in=36, reset_out=31
+T04 orig S: lever_ponte=14, seal_santuario=36 | E: lever_ponte=9, seal_santuario=27 | W: lever_ponte=32, seal_santuario=26
+T04 flip S: lever_ponte=13, seal_santuario=37 | E: lever_ponte=32, seal_santuario=26 | W: lever_ponte=9, seal_santuario=27
+T05 orig S: cp_recanto=8 | E: cp_recanto=15 | W: cp_recanto=14
+T05 flip S: cp_recanto=9 | E: cp_recanto=14 | W: cp_recanto=15
+T06 orig S: cerva=9 | E: cerva=16 | W: cerva=15
+T06 flip S: cerva=10 | E: cerva=15 | W: cerva=16
+T08 orig S: chest_oferendas=13 | E: chest_oferendas=20 | W: chest_oferendas=19
+T08 flip S: chest_oferendas=14 | E: chest_oferendas=19 | W: chest_oferendas=20
+exit=0
+$ python3 reports/level_validation/G3_revisao_fria/scripts/aggro.py
+T03 orig entrada S -> boar_b(boar) cheb=5 eucl=6.4 aggro=6
+T03 flip entrada S -> boar_b(boar) cheb=5 eucl=6.4 aggro=6
+T07 orig entrada S -> moth_b(moth) cheb=5 eucl=6.4 aggro=7
+T07 flip entrada S -> moth_b(moth) cheb=5 eucl=6.4 aggro=7
+T06 orig entrada S -> cerva(cerva) cheb=8 eucl=8.0 aggro=99
+T06 orig entrada E -> cerva(cerva) cheb=14 eucl=14.0 aggro=99
+T06 orig entrada W -> cerva(cerva) cheb=13 eucl=13.0 aggro=99
+T06 flip entrada S -> cerva(cerva) cheb=8 eucl=8.0 aggro=99
+T06 flip entrada E -> cerva(cerva) cheb=13 eucl=13.0 aggro=99
+T06 flip entrada W -> cerva(cerva) cheb=14 eucl=14.0 aggro=99
+exit=0
+$ python3 reports/level_validation/G3_revisao_fria/scripts/sens.py
+boar.charge tele=36 need=42px | r=15: andar +49, esquiva_real +98 (lint +209) | r=18: andar +33, esquiva_real +78 (lint +193) | r=20: andar +22, esquiva_real +65 (lint +182)
+boar_core.triple_charge tele=30 need=46px | r=15: andar +13, esquiva_real +54 (lint +173) | r=18: andar -3, esquiva_real +34 (lint +157) | r=20: andar -14, esquiva_real +21 (lint +146)
+boar_core.rock_shower tele=50 need=66px | r=15: andar +99 | r=18: andar +83 | r=20: andar +73
+cerva.charge tele=45 need=58px | r=15: andar +81, esquiva_real +114 (lint +241) | r=18: andar +65, esquiva_real +105 (lint +225) | r=20: andar +54, esquiva_real +102 (lint +214)
+cerva.stomp tele=40 need=210px | r=15: esquiva_real -50 (lint +62), através janela 7q | r=18: esquiva_real -63 (lint +46), através janela 7q | r=20: esquiva_real -77 (lint +35), através janela 7q
+cerva.root_lines tele=50 need=50px | r=15: andar +115 | r=18: andar +99 | r=20: andar +89
+moth.spore tele=36 need=30px | r=15: andar +61, esquiva_real +110 (lint +221) | r=18: andar +45, esquiva_real +90 (lint +205) | r=20: andar +34, esquiva_real +77 (lint +194)
+sprout.hop tele=33 need=58px | r=15: andar +17, esquiva_real +62 (lint +177), através janela 7q | r=18: andar +1, esquiva_real +42 (lint +161), através janela 7q | r=20: andar -10, esquiva_real +29 (lint +150), através janela 7q
+stone_guardian.slam tele=45 need=114px | r=15: andar +25, através janela 5q | r=18: andar +9, através janela 5q | r=20: andar -2, através janela 5q
+exit=0
+$ .venv/bin/python tools/enemy_catalog.py table
+| Inimigo | Tier | HP | Papel | Ataque | Telegrafia (q) | Ativo (q) | Fuga (folga) |
+|---|---|---|---|---|---|---|---|
+| Javali do bosque | basic | 3 | investidor: pune quem fica parado na linha | charge | 36 | 52 | sidestep (+49px), dodge (+209px) |
+| Javali-Cerne | miniboss | 14 | mini-chefe do bosque: prova de leitura de investida antes do templo | triple_charge | 40/30 | 60 | sidestep (+13px), dodge (+173px) |
+|  | | |  | rock_shower | 50 | 10 | sidestep (+99px), retreat (+99px) |
+| Cerva Guardiã | boss | 24 | chefe do templo: três padrões, duas fases, libertação | charge | 45 | 48 | sidestep (+81px), dodge (+241px) |
+|  | | |  | stomp | 40 | 6 | dodge (+62px), dodge_through |
+|  | | |  | root_lines | 50 | 20 | safe_lane (+115px), sidestep (+115px) |
+| Mariposa de esporos | basic | 2 | zoneadora à distância: nega área, não persegue | spore | 36 | 140 | sidestep (+61px), dodge (+221px) |
+| Broto saltador | basic | 2 | pressão de curta distância: obriga a mover | hop | 33 | 6 | sidestep (+17px), dodge (+177px), dodge_through |
+| Guardião de pedra | elite | 6 | tanque blindado: ensina a atacar pelo flanco ou depois do golpe | slam | 45 | 8 | retreat (+25px), dodge_through |
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T01.lvl.json
+PASS T01 (levels/temple/T01.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T02.lvl.json
+PASS T02 (levels/temple/T02.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T03.lvl.json
+PASS T03 (levels/temple/T03.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T04.lvl.json
+PASS T04 (levels/temple/T04.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T05.lvl.json
+PASS T05 (levels/temple/T05.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T06.lvl.json
+PASS T06 (levels/temple/T06.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T07.lvl.json
+PASS T07 (levels/temple/T07.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_lab.py check levels/temple/T08.lvl.json
+PASS T08 (levels/temple/T08.lvl.json)
+exit=0
+$ .venv/bin/python tools/level_metrics.py measure levels/temple/T0*.lvl.json
+T01: 30x17 piso 398 água 0 espinhos 0 quadrado livre 8 inimigos -
+T02: 30x17 piso 386 água 0 espinhos 0 quadrado livre 8 inimigos -
+T03: 30x17 piso 398 água 0 espinhos 14 quadrado livre 7 inimigos {'boar': 2, 'sprout': 1}
+T04: 30x17 piso 338 água 92 espinhos 0 quadrado livre 7 inimigos -
+T05: 30x17 piso 402 água 12 espinhos 0 quadrado livre 9 inimigos -
+T06: 30x17 piso 370 água 0 espinhos 0 quadrado livre 12 inimigos {'cerva': 1}
+T07: 30x17 piso 382 água 0 espinhos 0 quadrado livre 6 inimigos {'moth': 2, 'stone_guardian': 1}
+T08: 30x17 piso 208 água 0 espinhos 0 quadrado livre 6 inimigos -
+exit=0

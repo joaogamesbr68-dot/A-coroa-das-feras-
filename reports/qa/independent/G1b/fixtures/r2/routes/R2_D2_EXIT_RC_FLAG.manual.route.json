@@ -1,0 +1,1 @@
+{"level": "R2_D2_EXIT_RC_FLAG", "route": ["move_E", "move_E", "interact_N:lever", "move_E", "move_E"]}

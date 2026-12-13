@@ -1,0 +1,7 @@
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/R2_N5_LEGEND_SOLID.lvl.json --budget 30
+FAIL R2_N5_LEGEND_SOLID states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level R2_N5_LEGEND_SOLID --entry spawn --autopilot --route R2_N5_LEGEND_SOLID.manual.route.json --events R2_N5.events.json
+  rota: move_E move_E move_E move_E
+  AUTOPILOT PASS ticks=78 area=R2_N5_LEGEND_SOLID saída -> END_FIXTURE após 3 ações
+  exit=0

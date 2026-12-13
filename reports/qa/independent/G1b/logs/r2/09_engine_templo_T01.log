@@ -1,0 +1,17 @@
+# seed 1: T01 flip=1, doors {S: ENTRANCE (open), W: T04 (locked -> is_clear())}; entrada socket:S => célula (15,15)
+## Controle: T01 original, alavanca e depois socket W
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level T01 --entry socket:S --autopilot --route T01_lever_to_W.route.json --events T01_ctrl.events.json
+  rota: move_N move_N move_N move_N move_N move_N move_N move_N move_N interact_N:lever_vestibulo move_S move_S move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W
+  AUTOPILOT PASS ticks=586 area=T01 saída -> T04 após 26 ações
+  exit=0
+## D4b: T01 com o clear por placa by:any latch:false (fixtures/r2/tpl_D4b/T01.lvl.json)
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level T01 --entry socket:S --autopilot --route T01_plate_to_W.route.json --events T01_D4b.events.json
+  rota: move_N move_N move_N move_N move_N move_N move_N move_N move_N move_N move_S move_S move_S move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W
+  AUTOPILOT FAIL ticks=833 area=T01 ação 27 'move_W' não concluiu em 240 ticks (jogador em (1, 8))
+  exit=1
+## N1: T01 com socket E declarado em x=27 (fora da borda) (fixtures/r2/tpl_N1/T01.lvl.json)
+$ (cwd=clean_raw) timeout 120 godot --headless --path game --audio-driver Dummy -- --level T01 --entry socket:S --autopilot --route T01_lever_to_W.route.json --events T01_N1.events.json
+  rota: move_N move_N move_N move_N move_N move_N move_N move_N move_N interact_N:lever_vestibulo move_S move_S move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W move_W
+  AUTOPILOT FAIL ticks=687 area=T01 rota terminou sem disparar saída (célula (0, 8))
+  exit=1
+(T01 original restaurado na cópia de engine: idêntico à cópia limpa)

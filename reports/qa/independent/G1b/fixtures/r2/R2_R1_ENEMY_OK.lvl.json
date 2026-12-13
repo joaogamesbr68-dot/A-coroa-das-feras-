@@ -1,0 +1,81 @@
+{
+ "id": "R2_R1_ENEMY_OK",
+ "title": "R2_R1_ENEMY_OK",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 14,
+  "h": 6
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   896,
+   384
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 1,
+   "params": {}
+  },
+  {
+   "id": "boar",
+   "type": "enemy",
+   "x": 7,
+   "y": 4,
+   "params": {
+    "kind": "boar"
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 8,
+   "y": 2,
+   "params": {
+    "requires": "room_clear"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 11,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "ESPERADO PASS condicional (SUPOSIÇÕES no stdout)",
+ "difficulty": 1,
+ "grid": [
+  "##############",
+  "#.......#....#",
+  "#............#",
+  "#.......######",
+  "#.......######",
+  "##############"
+ ],
+ "clear": {
+  "type": "enemies"
+ }
+}

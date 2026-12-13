@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  "V01",
+  "B01",
+  "B02",
+  "M01",
+  "TEMPLE",
+  "P01"
+ ],
+ "edges": [
+  {
+   "from": "V01",
+   "to": "B01",
+   "requires": [],
+   "bidirectional": true
+  },
+  {
+   "from": "B01",
+   "to": "B02",
+   "requires": [],
+   "bidirectional": true
+  },
+  {
+   "from": "B01",
+   "to": "M01",
+   "requires": [],
+   "bidirectional": true
+  },
+  {
+   "from": "M01",
+   "to": "TEMPLE",
+   "requires": [
+    "miniboss_clear"
+   ],
+   "bidirectional": true
+  },
+  {
+   "from": "B01",
+   "to": "P01",
+   "requires": [
+    "insignia_passagem"
+   ],
+   "bidirectional": true
+  }
+ ],
+ "reward_at": "T06",
+ "completion": "P01 aberto ap\u00f3s libertar Cerva",
+ "start": "V01",
+ "goal": "P01",
+ "final_reward": "insignia_passagem",
+ "grants": {
+  "M01": [
+   "miniboss_clear"
+  ],
+  "TEMPLE": [
+   "insignia_passagem"
+  ],
+  "V01": [
+   "insignia_passagem"
+  ]
+ },
+ "reward_node": "TEMPLE"
+}

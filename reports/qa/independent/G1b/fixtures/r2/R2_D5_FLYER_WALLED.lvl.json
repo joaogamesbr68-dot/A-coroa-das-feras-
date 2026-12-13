@@ -1,0 +1,82 @@
+{
+ "id": "R2_D5_FLYER_WALLED",
+ "title": "R2_D5_FLYER_WALLED",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 11,
+  "h": 6
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   704,
+   384
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "moth",
+   "type": "enemy",
+   "x": 8,
+   "y": 4,
+   "params": {
+    "kind": "moth",
+    "flyer": true
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 6,
+   "y": 2,
+   "params": {
+    "requires": "room_clear"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 8,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "D5: voador cercado de paredes (voa sobre água, não atravessa parede)",
+ "difficulty": 1,
+ "grid": [
+  "###########",
+  "#.....#...#",
+  "#.........#",
+  "#.....#####",
+  "#.....##.##",
+  "###########"
+ ],
+ "clear": {
+  "type": "enemies"
+ }
+}

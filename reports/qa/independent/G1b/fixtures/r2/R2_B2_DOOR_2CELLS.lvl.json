@@ -1,0 +1,87 @@
+{
+ "id": "R2_B2_DOOR_2CELLS",
+ "title": "R2_B2_DOOR_2CELLS",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 10,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   640,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "abre",
+    "cells": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 7,
+   "y": 2,
+   "params": {
+    "sets": "abre"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 8,
+   "y": 1,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "ESPERADO FAIL: alavanca atrás da porta de 2 células",
+ "difficulty": 1,
+ "grid": [
+  "##########",
+  "#....#...#",
+  "#........#",
+  "#........#",
+  "##########"
+ ]
+}

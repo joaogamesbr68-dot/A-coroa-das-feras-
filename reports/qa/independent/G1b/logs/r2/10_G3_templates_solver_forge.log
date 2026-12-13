@@ -1,0 +1,165 @@
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/tpl_D4b/T01.lvl.json --budget 240
+PASS T01 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->N: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->N: PASS return=PASS
+  W->S: PASS return=PASS
+  W->E: PASS return=PASS
+
+real	0m0.147s
+user	0m0.131s
+sys	0m0.016s
+exit=0
+
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/tpl_N1/T01.lvl.json --budget 240
+PASS T01 states=- route_len=-
+  N->S: PASS return=PASS
+  N->E: PASS return=PASS
+  N->W: PASS return=PASS
+  S->N: PASS return=PASS
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->N: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->N: PASS return=PASS
+  W->S: PASS return=PASS
+  W->E: PASS return=PASS
+
+real	0m0.137s
+user	0m0.129s
+sys	0m0.008s
+exit=0
+
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/tpl_N2/T08.lvl.json --budget 240
+PASS T08 states=- route_len=-
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->S: PASS return=PASS
+  W->E: PASS return=PASS
+  S->goal+return: PASS return=-
+  E->goal+return: PASS return=-
+  W->goal+return: PASS return=-
+
+real	0m0.120s
+user	0m0.106s
+sys	0m0.012s
+exit=0
+
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/tpl_N2b/T08.lvl.json --budget 240
+PASS T08 states=- route_len=-
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->S: PASS return=PASS
+  W->E: PASS return=PASS
+  S->goal+return: PASS return=-
+  E->goal+return: PASS return=-
+  W->goal+return: PASS return=-
+
+real	0m0.119s
+user	0m0.099s
+sys	0m0.020s
+exit=0
+
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/tpl_N2c/T08.lvl.json --budget 240
+FAIL T08 states=- route_len=-
+  S->E: PASS return=PASS
+  S->W: PASS return=PASS
+  E->S: PASS return=PASS
+  E->W: PASS return=PASS
+  W->S: PASS return=PASS
+  W->E: PASS return=PASS
+  S->goal+return: FAIL return=- objetivo inalcançável a partir do spawn
+  E->goal+return: FAIL return=- objetivo inalcançável a partir do spawn
+  W->goal+return: FAIL return=- objetivo inalcançável a partir do spawn
+
+real	0m0.121s
+user	0m0.097s
+sys	0m0.024s
+exit=1
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_D4b --out tmp/forge_tpl_D4b.json
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m43.443s
+user	1m42.913s
+sys	0m0.120s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_N1 --out tmp/forge_tpl_N1.json
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m42.598s
+user	1m42.155s
+sys	0m0.191s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_N2 --out tmp/forge_tpl_N2.json
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m43.184s
+user	1m42.750s
+sys	0m0.169s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_N2b --out tmp/forge_tpl_N2b.json
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m45.610s
+user	1m45.265s
+sys	0m0.056s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_N2c --out tmp/forge_tpl_N2c.json
+FAIL [estrutural+salas]: 0/20 seeds aprovadas (20 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+  seed 0: ['opcional T08 flip=1 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 1: ['opcional T08 flip=0 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 2: ['opcional T08 flip=1 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 3: ['opcional T08 flip=0 entrada S: objetivo+retorno não resolvível (FAIL)']
+  seed 4: ['opcional T08 flip=0 entrada S: objetivo+retorno não resolvível (FAIL)']
+
+real	1m44.215s
+user	1m43.795s
+sys	0m0.067s
+exit=1
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates fixtures/r2/tpl_N3 --out tmp/forge_tpl_N3.json
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m43.739s
+user	1m43.435s
+sys	0m0.068s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates tests/fixtures/temple_neg   (pasta-mãe: T0x ficam em subpastas)
+PASS [estrutural+salas]: 20/20 seeds aprovadas (0 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+
+real	1m43.855s
+user	1m43.526s
+sys	0m0.080s
+exit=0
+
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 20 --start-seed 0 --templates tests/fixtures/temple_neg/NEG_T08_CHEST_WALLED   (controle do mecanismo)
+FAIL [estrutural+salas]: 0/20 seeds aprovadas (20 reprovadas); layouts distintos=20; ordens=10; alternativas={'T07': 8, 'T03': 12}; salas=checked
+  seed 0: ['opcional T08 flip=1 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 1: ['opcional T08 flip=0 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 2: ['opcional T08 flip=1 entrada W: objetivo+retorno não resolvível (FAIL)']
+  seed 3: ['opcional T08 flip=0 entrada S: objetivo+retorno não resolvível (FAIL)']
+  seed 4: ['opcional T08 flip=0 entrada S: objetivo+retorno não resolvível (FAIL)']
+
+real	1m41.837s
+user	1m41.411s
+sys	0m0.076s
+exit=1
+FIM

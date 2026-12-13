@@ -1,0 +1,37 @@
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+PASS verify: 26 arquivos, 0 problemas
+exit=0
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py sync
+PASS sync: 26 arquivos, 0 alterados
+exit=0
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py sync
+PASS sync: 26 arquivos, 0 alterados
+exit=0
+# R13: órfão game/levels/lab/ORFAO99.lvl.json (cópia de LAB01 sem fonte)
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+FAIL verify: 26 arquivos, 1 problemas
+  - órfão sem fonte (remova ou crie a fonte): game/levels/lab/ORFAO99.lvl.json
+exit=1
+# R13b: órfão em game/data/extra.json
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+FAIL verify: 26 arquivos, 1 problemas
+  - órfão sem fonte (remova ou crie a fonte): game/data/extra.json
+exit=1
+# R13c: órfão FORA de levels/ e data/: game/levels_extra/X.lvl.json (fora do escopo do scan)
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+PASS verify: 26 arquivos, 0 problemas
+exit=0
+# R5: CA02 re-encodada RGBA em game/assets
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+FAIL verify: 26 arquivos, 1 problemas
+  - referência em runtime (perceptual, dist 0 de references/CA/CA02.png): game/assets/ca02_rgba.png
+exit=1
+# D8 via asset_sync: CA02 espelhada na vertical em game/assets
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+PASS verify: 26 arquivos, 0 problemas
+exit=0
+# R5: cópia exata de CA02 em game/assets
+$ (cópia mutante 2729776) /home/user/acf/.venv/bin/python tools/asset_sync.py verify
+FAIL verify: 26 arquivos, 1 problemas
+  - referência em runtime: game/assets/x.png
+exit=1

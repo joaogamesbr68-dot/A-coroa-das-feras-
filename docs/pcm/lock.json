@@ -15,8 +15,8 @@
     "game"
   ],
   "claimed_at": "2026-12-12T22:20:56Z",
-  "heartbeat_at": "2026-12-12T22:46:38Z",
-  "expires_at": "2026-12-13T06:46:38Z",
+  "heartbeat_at": "2026-12-13T04:02:41Z",
+  "expires_at": "2026-12-13T12:02:41Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -113,9 +113,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "QA-G2 (revisão independente): FAIL técnico de cobertura — reprodução PASS, 11/21 mutações sobrevivem (A1–A9); sobras tmp/ da tentativa anterior removidas do índice"
+    },
+    {
+      "at": "2026-12-13T04:02:41Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "PCM01 retomada: instancia-B sem commits recuperáveis no GitHub (registro + procedimento de integração); evidência parcial QA-G1b e REV-G3 versionada; contratos bloqueados (HTTP 429, auditorias suspensas pelo proprietário)"
     }
   ],
-  "last_checkpoint": "QA-G2 (revisão independente): FAIL técnico de cobertura — reprodução PASS, 11/21 mutações sobrevivem (A1–A9); sobras tmp/ da tentativa anterior removidas do índice",
+  "last_checkpoint": "PCM01 retomada: instancia-B sem commits recuperáveis no GitHub (registro + procedimento de integração); evidência parcial QA-G1b e REV-G3 versionada; contratos bloqueados (HTTP 429, auditorias suspensas pelo proprietário)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

@@ -1,0 +1,75 @@
+{
+ "id": "R2_D7_KEY_1CELL",
+ "title": "R2_D7_KEY_1CELL",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 8,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   512,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 4,
+   "y": 2,
+   "params": {
+    "requires_item": "key"
+   }
+  },
+  {
+   "id": "key",
+   "type": "key",
+   "x": 5,
+   "y": 1,
+   "params": {}
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 6,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "D7: chave atrás da própria porta (1 célula); ESPERADO FAIL",
+ "difficulty": 1,
+ "grid": [
+  "########",
+  "#...#..#",
+  "#......#",
+  "#...#..#",
+  "########"
+ ]
+}

@@ -1,0 +1,107 @@
+## R6 — execuções com 0 itens
+$ (cwd=tmp/clean) python tools/level_lab.py replay-all
+NOT_RUN: 0 rotas *.route.json em tests/routes (nada verificado)
+exit=1
+$ (cwd=tmp/clean) python tools/level_lab.py replay-all --dir tmp/routes_r2/vazia
+NOT_RUN: 0 rotas *.route.json em /home/user/acf/reports/qa/independent/G1b/tmp/routes_r2/vazia (nada verificado)
+exit=1
+$ (cwd=tmp/clean) python tools/level_lab.py replay-all --dir tmp/routes_r2/mix
+PASS ok.route.json
+FAIL ruim.route.json
+FAIL: 1/2 rotas
+exit=1
+$ (cwd=tmp/clean) python tools/dungeon_forge.py validate --count 0 --no-rooms
+ERROR: --count deve ser >= 1 (execução com 0 seeds não é evidência)
+exit=2
+## R7 — world_validator
+$ (cwd=tmp/clean) python tools/world_validator.py check data/world_graph.json
+PASS data/world_graph.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+exit=0
+$ (cwd=tmp/clean) python tools/world_validator.py check fixtures/r2/W_R7a_insignia_v01_e_templo.json
+FAIL /home/user/acf/reports/qa/independent/G1b/fixtures/r2/W_R7a_insignia_v01_e_templo.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  FAIL reward_only_at_liberation
+exit=1
+$ (cwd=tmp/clean) python tools/world_validator.py check fixtures/r2/W_R7b_reward_node_sem_trava.json
+FAIL /home/user/acf/reports/qa/independent/G1b/fixtures/r2/W_R7b_reward_node_sem_trava.json
+  PASS goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  FAIL reward_only_at_liberation
+exit=1
+$ (cwd=tmp/clean) python tools/world_validator.py check fixtures/r2/W_R7c_P01_aberto.json
+FAIL /home/user/acf/reports/qa/independent/G1b/fixtures/r2/W_R7c_P01_aberto.json
+  FAIL goal_blocked_before
+  PASS goal_reachable_after
+  PASS no_circular_requirement
+  PASS return_to_start
+  PASS save_reload_keeps_victory
+  PASS reward_node_reachable_without_reward
+  PASS reward_only_at_liberation
+exit=1
+$ (cwd=tmp/clean) python tools/world_validator.py check fixtures/r2/W_R10_sem_nodes.json
+FAIL /home/user/acf/reports/qa/independent/G1b/fixtures/r2/W_R10_sem_nodes.json: grafo malformado
+  ERROR (raiz): 'nodes' is a required property
+exit=1
+## R10 — contrato de exit codes
+$ (cwd=tmp/clean) python tools/level_lab.py check fixtures/r2/R2_R10_incompleto.lvl.json
+FAIL /home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_R10_incompleto.lvl.json:
+  - schema: (raiz): 'title' is a required property
+  - schema: (raiz): 'function' is a required property
+  - schema: (raiz): 'challenges' is a required property
+  - schema: (raiz): 'size_tiles' is a required property
+  - schema: (raiz): 'tile_px' is a required property
+  - schema: (raiz): 'camera' is a required property
+  - schema: (raiz): 'spawn' is a required property
+  - schema: (raiz): 'exits' is a required property
+  - schema: (raiz): 'checkpoints' is a required property
+  - schema: (raiz): 'entities' is a required property
+exit=1
+$ (cwd=tmp/clean) python tools/level_lab.py solve fixtures/r2/R2_R10_incompleto.lvl.json
+FAIL check:
+  - schema: (raiz): 'title' is a required property
+  - schema: (raiz): 'function' is a required property
+  - schema: (raiz): 'challenges' is a required property
+  - schema: (raiz): 'size_tiles' is a required property
+  - schema: (raiz): 'tile_px' is a required property
+  - schema: (raiz): 'camera' is a required property
+  - schema: (raiz): 'spawn' is a required property
+  - schema: (raiz): 'exits' is a required property
+  - schema: (raiz): 'checkpoints' is a required property
+  - schema: (raiz): 'entities' is a required property
+  - schema: (raiz): 'legend' is a required property
+  - schema: (raiz): 'art_layer' is a required property
+  - schema: (raiz): 'intended_route_notes' is a required property
+  - schema: (raiz): 'difficulty' is a required property
+  - schema: (raiz): 'grid' is a required property
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py render tmp/r5/malformado.svg --out tmp/r5/malformado.png
+FAIL: SVG inválido /home/user/acf/reports/qa/independent/G1b/tmp/r5/malformado.svg: ParseError: unclosed token: line 1, column 63
+exit=1
+$ (cwd=tmp/clean) python tools/asset_forge.py render references/CA/CA01.png --out tmp/r5/x.png
+FAIL: referência não pode ser fonte de runtime: references/CA/CA01.png
+exit=1
+$ (cwd=tmp/clean) python tools/level_lab.py bogus
+usage: level_lab [-h] {check,solve,preview,replay,replay-all,redundancy} ...
+level_lab: error: argument cmd: invalid choice: 'bogus' (choose from 'check', 'solve', 'preview', 'replay', 'replay-all', 'redundancy')
+exit=2
+$ (cwd=tmp/clean) python tools/dungeon_forge.py generate --seed abc
+usage: dungeon_forge generate [-h] --seed SEED [--blueprint BLUEPRINT]
+                              [--out OUT]
+dungeon_forge generate: error: argument --seed: invalid int value: 'abc'
+exit=2

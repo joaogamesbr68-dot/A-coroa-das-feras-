@@ -1,0 +1,1 @@
+{"level": "R2_N4_LEVER_CORNER", "route": ["move_E", "move_E", "move_E", "interact_N:lever", "move_S", "move_E", "move_E", "move_N", "move_E"]}

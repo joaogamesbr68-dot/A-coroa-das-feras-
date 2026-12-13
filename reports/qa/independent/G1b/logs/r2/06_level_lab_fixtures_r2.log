@@ -1,0 +1,123 @@
+$ python tools/level_lab.py check fixtures/r2/R2_B1_EXIT_REQ.lvl.json
+FAIL R2_B1_EXIT_REQ (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_B1_EXIT_REQ.lvl.json):
+  - exit exit requer 'selo_quebrado' sem produtor na sala
+exit=1
+$ python tools/level_lab.py solve fixtures/r2/R2_B1_EXIT_REQ.lvl.json --budget 60 --out tmp/solve_r2/R2_B1_EXIT_REQ.json
+FAIL check:
+  - exit exit requer 'selo_quebrado' sem produtor na sala
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_B1b_EXIT_REQ_POCKET.lvl.json
+PASS R2_B1b_EXIT_REQ_POCKET (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_B1b_EXIT_REQ_POCKET.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_B1b_EXIT_REQ_POCKET.lvl.json --budget 60 --out tmp/solve_r2/R2_B1b_EXIT_REQ_POCKET.json
+FAIL R2_B1b_EXIT_REQ_POCKET states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_B2_DOOR_2CELLS.lvl.json
+PASS R2_B2_DOOR_2CELLS (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_B2_DOOR_2CELLS.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_B2_DOOR_2CELLS.lvl.json --budget 60 --out tmp/solve_r2/R2_B2_DOOR_2CELLS.json
+FAIL R2_B2_DOOR_2CELLS states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_B3_PLATE_NOLATCH.lvl.json
+PASS R2_B3_PLATE_NOLATCH (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_B3_PLATE_NOLATCH.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_B3_PLATE_NOLATCH.lvl.json --budget 60 --out tmp/solve_r2/R2_B3_PLATE_NOLATCH.json
+FAIL R2_B3_PLATE_NOLATCH states=2 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_D1_PLATE_ADJ_DOOR.lvl.json
+PASS R2_D1_PLATE_ADJ_DOOR (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D1_PLATE_ADJ_DOOR.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D1_PLATE_ADJ_DOOR.lvl.json --budget 60 --out tmp/solve_r2/R2_D1_PLATE_ADJ_DOOR.json
+PASS R2_D1_PLATE_ADJ_DOOR states=4 route_len=7
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D2_EXIT_RC_FLAG.lvl.json
+PASS R2_D2_EXIT_RC_FLAG (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D2_EXIT_RC_FLAG.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D2_EXIT_RC_FLAG.lvl.json --budget 60 --out tmp/solve_r2/R2_D2_EXIT_RC_FLAG.json
+PASS R2_D2_EXIT_RC_FLAG states=2 route_len=5
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D2c_DOOR_RC_FLAG.lvl.json
+PASS R2_D2c_DOOR_RC_FLAG (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D2c_DOOR_RC_FLAG.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D2c_DOOR_RC_FLAG.lvl.json --budget 60 --out tmp/solve_r2/R2_D2c_DOOR_RC_FLAG.json
+PASS R2_D2c_DOOR_RC_FLAG states=2 route_len=6
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D2n_EXIT_RC_NONE.lvl.json
+PASS R2_D2n_EXIT_RC_NONE (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D2n_EXIT_RC_NONE.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D2n_EXIT_RC_NONE.lvl.json --budget 60 --out tmp/solve_r2/R2_D2n_EXIT_RC_NONE.json
+PASS R2_D2n_EXIT_RC_NONE states=1 route_len=4
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D3_BRIDGE_RC_NONE.lvl.json
+PASS R2_D3_BRIDGE_RC_NONE (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D3_BRIDGE_RC_NONE.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D3_BRIDGE_RC_NONE.lvl.json --budget 60 --out tmp/solve_r2/R2_D3_BRIDGE_RC_NONE.json
+PASS R2_D3_BRIDGE_RC_NONE states=1 route_len=5
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D4_PORTAL_PLATE.lvl.json
+PASS R2_D4_PORTAL_PLATE (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D4_PORTAL_PLATE.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D4_PORTAL_PLATE.lvl.json --budget 60 --out tmp/solve_r2/R2_D4_PORTAL_PLATE.json
+PASS R2_D4_PORTAL_PLATE states=3 route_len=8
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D5_FLYER_WALLED.lvl.json
+PASS R2_D5_FLYER_WALLED (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D5_FLYER_WALLED.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D5_FLYER_WALLED.lvl.json --budget 60 --out tmp/solve_r2/R2_D5_FLYER_WALLED.json
+PASS R2_D5_FLYER_WALLED states=2 route_len=10
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D6_ONE_SOCKET.lvl.json
+PASS R2_D6_ONE_SOCKET (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D6_ONE_SOCKET.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D6_ONE_SOCKET.lvl.json --budget 60 --out tmp/solve_r2/R2_D6_ONE_SOCKET.json
+PASS R2_D6_ONE_SOCKET states=- route_len=-
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_D7_KEY_1CELL.lvl.json
+PASS R2_D7_KEY_1CELL (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D7_KEY_1CELL.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D7_KEY_1CELL.lvl.json --budget 60 --out tmp/solve_r2/R2_D7_KEY_1CELL.json
+FAIL R2_D7_KEY_1CELL states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_D7b_KEY_2CELL.lvl.json
+PASS R2_D7b_KEY_2CELL (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_D7b_KEY_2CELL.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_D7b_KEY_2CELL.lvl.json --budget 60 --out tmp/solve_r2/R2_D7b_KEY_2CELL.json
+FAIL R2_D7b_KEY_2CELL states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_N4_LEVER_CORNER.lvl.json
+PASS R2_N4_LEVER_CORNER (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_N4_LEVER_CORNER.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_N4_LEVER_CORNER.lvl.json --budget 60 --out tmp/solve_r2/R2_N4_LEVER_CORNER.json
+FAIL R2_N4_LEVER_CORNER states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+
+$ python tools/level_lab.py check fixtures/r2/R2_R1_ENEMY_OK.lvl.json
+PASS R2_R1_ENEMY_OK (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_R1_ENEMY_OK.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_R1_ENEMY_OK.lvl.json --budget 60 --out tmp/solve_r2/R2_R1_ENEMY_OK.json
+PASS R2_R1_ENEMY_OK states=2 route_len=12
+  SUPOSIÇÕES (não provadas pelo solver): combate vencível (validar por replay em engine)
+exit=0
+
+$ python tools/level_lab.py check fixtures/r2/R2_R1_ENEMY_WALLED.lvl.json
+PASS R2_R1_ENEMY_WALLED (/home/user/acf/reports/qa/independent/G1b/fixtures/r2/R2_R1_ENEMY_WALLED.lvl.json)
+exit=0
+$ python tools/level_lab.py solve fixtures/r2/R2_R1_ENEMY_WALLED.lvl.json --budget 60 --out tmp/solve_r2/R2_R1_ENEMY_WALLED.json
+FAIL R2_R1_ENEMY_WALLED states=1 route_len=- objetivo inalcançável a partir do spawn
+exit=1
+

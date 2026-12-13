@@ -1,0 +1,70 @@
+{
+ "id": "R2_B1b_EXIT_REQ_POCKET",
+ "title": "R2_B1b_EXIT_REQ_POCKET",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 9,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   576,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 7,
+   "y": 2,
+   "params": {
+    "sets": "selo"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "selo"
+   }
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "ESPERADO FAIL: alavanca produtora emparedada",
+ "difficulty": 1,
+ "grid": [
+  "#########",
+  "#.....#.#",
+  "#.....#.#",
+  "#.....#.#",
+  "#########"
+ ]
+}

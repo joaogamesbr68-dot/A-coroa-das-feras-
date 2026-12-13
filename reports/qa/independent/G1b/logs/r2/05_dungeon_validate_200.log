@@ -1,0 +1,7 @@
+$ (cwd=tmp/clean) time python tools/dungeon_forge.py validate --count 200 --start-seed 0 --out ../dungeon_200_qa.json   [início 22:25:45]
+PASS [estrutural+salas]: 200/200 seeds aprovadas (0 reprovadas); layouts distintos=200; ordens=12; alternativas={'T07': 95, 'T03': 105}; salas=checked
+
+real	1m45.927s
+user	1m45.294s
+sys	0m0.081s
+exit=0  [fim 22:27:31]

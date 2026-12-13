@@ -1,0 +1,81 @@
+{
+ "id": "R2_D2c_DOOR_RC_FLAG",
+ "title": "R2_D2c_DOOR_RC_FLAG",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 8,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   512,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 3,
+   "y": 1,
+   "params": {
+    "sets": "alav"
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 5,
+   "y": 2,
+   "params": {
+    "requires": "room_clear"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 6,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "controle de D2: porta com room_clear usa room.is_clear() na engine",
+ "difficulty": 1,
+ "grid": [
+  "########",
+  "#....#.#",
+  "#......#",
+  "#....#.#",
+  "########"
+ ],
+ "clear": {
+  "type": "flag",
+  "flag": "alav"
+ }
+}

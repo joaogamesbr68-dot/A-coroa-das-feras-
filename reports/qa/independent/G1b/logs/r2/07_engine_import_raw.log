@@ -1,0 +1,2 @@
+$ (cwd=tmp/clean_raw) timeout 300 godot --headless --path game --audio-driver Dummy --import
+exit=0

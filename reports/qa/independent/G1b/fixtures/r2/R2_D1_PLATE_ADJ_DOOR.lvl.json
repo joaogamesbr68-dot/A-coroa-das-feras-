@@ -1,0 +1,79 @@
+{
+ "id": "R2_D1_PLATE_ADJ_DOOR",
+ "title": "R2_D1_PLATE_ADJ_DOOR",
+ "function": "teach",
+ "challenges": [],
+ "size_tiles": {
+  "w": 8,
+  "h": 5
+ },
+ "tile_px": 64,
+ "camera": {
+  "mode": "fixed",
+  "limits": [
+   0,
+   0,
+   512,
+   320
+  ]
+ },
+ "spawn": "spawn",
+ "exits": [
+  {
+   "id": "exit",
+   "to": "END_FIXTURE"
+  }
+ ],
+ "checkpoints": [],
+ "entities": [
+  {
+   "id": "spawn",
+   "type": "spawn",
+   "x": 1,
+   "y": 2,
+   "params": {}
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 3,
+   "y": 2,
+   "params": {
+    "sets": "p",
+    "by": "any",
+    "latch": false
+   }
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 4,
+   "y": 2,
+   "params": {
+    "requires": "p"
+   }
+  },
+  {
+   "id": "exit",
+   "type": "exit",
+   "x": 6,
+   "y": 2,
+   "params": {}
+  }
+ ],
+ "legend": {
+  "#": "solid",
+  ".": "floor",
+  "~": "water"
+ },
+ "art_layer": "fixture",
+ "intended_route_notes": "D1: porta fecha sobre o jogador ao sair da placa; ESPERADO FAIL (ou aviso)",
+ "difficulty": 1,
+ "grid": [
+  "########",
+  "#...####",
+  "#......#",
+  "#...####",
+  "########"
+ ]
+}
