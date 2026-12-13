@@ -25,7 +25,7 @@ Para regenerar, com o ambiente de arte descrito em `reports/visual_audit/AP01_V3
    - Guarda e pomo dourados.
    - O punho passa por baixo da mão fechada.
    - Contra o fundo, só o contorno externo, para o traço não engolir o aço.
-5. **Pernas e botas:** as pernas ganharam camada própria (×0,62×0,52): ficaram mais juntas e mais curtas. A bota esquerda ficou inteira (na V3.0 havia uma emenda) e as costuras em "x" dos canos sumiram.
+5. **Pernas e botas:** as pernas ganharam camada própria (×0,62×0,52): ficaram mais juntas e mais curtas. A bota esquerda fica inteira na camada das pernas e as costuras em "x" dos canos sumiram.
 6. **Detalhes internos:**
    - medalhão liso e de volta ao dourado (o emblema da árvore é invisível em 1x);
    - túnica e calça em dois tons, sem as manchas de sujeira da pintura;

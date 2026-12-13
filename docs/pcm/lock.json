@@ -16,8 +16,8 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T12:11:18Z",
-  "expires_at": "2026-12-13T20:11:18Z",
+  "heartbeat_at": "2026-12-13T12:11:28Z",
+  "expires_at": "2026-12-13T20:11:28Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -168,9 +168,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "AP01 V3.1: refinamento final da pose estática do protagonista, para homologação (sem integração na Godot)"
+    },
+    {
+      "at": "2026-12-13T12:11:28Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V3.1: corrige descrição das botas no relatório"
     }
   ],
-  "last_checkpoint": "AP01 V3.1: refinamento final da pose estática do protagonista, para homologação (sem integração na Godot)",
+  "last_checkpoint": "AP01 V3.1: corrige descrição das botas no relatório",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
