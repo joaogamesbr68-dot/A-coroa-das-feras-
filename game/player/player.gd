@@ -43,6 +43,14 @@ func configure(params_dict: Dictionary) -> void:
 	hy = float(col[1]) / 2.0
 	max_hp = GameState.hp_max
 	hp = max_hp
+	attach_hero_visual()
+
+## AP01 V4.0: herói animado (atlas). Reversível: "--hero-mp01" na linha de comando mantém o herói provisório do MP01.
+func attach_hero_visual() -> void:
+	if visual != null or "--hero-mp01" in OS.get_cmdline_user_args() or not HeroVisual.available():
+		return
+	visual = HeroVisual.new()
+	add_child(visual)
 
 func place(p: Vector2) -> void:
 	px = p.x
@@ -337,6 +345,8 @@ func state_name() -> String:
 ## --------------------------------------------------------------- visual greybox
 func sync_visual() -> void:
 	position = Vector2(px, py)
+	if visual != null:
+		(visual as HeroVisual).update_from(self)
 	queue_redraw()
 
 func _draw() -> void:
