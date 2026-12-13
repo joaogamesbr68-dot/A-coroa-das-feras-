@@ -45,6 +45,14 @@ Estado: **entregue para avaliação do proprietário**. Não é arte homologada;
 - Pacote: `releases/TESTE01/ACoroaDasFeras-TESTE01-windows.zip` (exe + `override.cfg` + `LEIA.txt`); somas em
   `SHA256SUMS.txt`.
 
+## Evidências nesta pasta
+- `TESTE01_vitrine_jogo.mp4`: vitrine gravada direto do jogo (Godot `--write-movie`, 1 quadro por tick,
+  2093 quadros para 2092 ticks), com o replay `tests/ap01_v4/showcase_b01.replay.json` e a chave ligada.
+- `TESTE01_demo_jogo.mp4`: demonstração com inimigos (`tests/ap01_v4/demo_b01.replay.json`; `REPLAY PASS ticks=1944
+  hp=3 deaths=0`; começa com 8 corações, parâmetro só da demonstração).
+- `TESTE01_antes_depois.png`: a mesma cena (tick 1300) sem a chave (MP01 + herói V4.0) e com a chave.
+- `TESTE01_capturas_jogo.png`: quatro momentos da vitrine com a chave.
+
 ## Leitura técnica (para a decisão do proprietário)
 - **Cenário:** grama, terra, árvore, arbusto, pedras e flores funcionaram de primeira, sem retoque.
   A mata montada com uma única árvore repetida já forma massas densas.

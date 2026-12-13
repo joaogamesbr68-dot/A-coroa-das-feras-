@@ -16,15 +16,9 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T19:59:12Z",
-  "expires_at": "2026-12-14T03:59:12Z",
+  "heartbeat_at": "2026-12-13T20:06:48Z",
+  "expires_at": "2026-12-14T04:06:48Z",
   "history": [
-    {
-      "at": "2026-12-12T22:14:54Z",
-      "event": "checkpoint",
-      "instance": "instancia-A",
-      "note": "PCM01: checkpoint referenciado por hash 830704c; push de tag recusado pelo proxy git (HTTP 403), registrado como limitação 8"
-    },
     {
       "at": "2026-12-12T22:14:59Z",
       "event": "release",
@@ -198,9 +192,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "PCM: CHECKPOINT e state.json atualizados — V4.0 reprovado (reserva), TESTE01 aguardando avaliação do proprietário, lote 02 de pedidos pronto"
+    },
+    {
+      "at": "2026-12-13T20:06:48Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "TESTE01: vídeos gravados do jogo (vitrine e demonstração), antes/depois e capturas"
     }
   ],
-  "last_checkpoint": "PCM: CHECKPOINT e state.json atualizados — V4.0 reprovado (reserva), TESTE01 aguardando avaliação do proprietário, lote 02 de pedidos pronto",
+  "last_checkpoint": "TESTE01: vídeos gravados do jogo (vitrine e demonstração), antes/depois e capturas",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
