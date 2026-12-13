@@ -16,8 +16,8 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T11:32:14Z",
-  "expires_at": "2026-12-13T19:32:14Z",
+  "heartbeat_at": "2026-12-13T11:55:18Z",
+  "expires_at": "2026-12-13T19:55:18Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -156,9 +156,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "AP01 V2.1: pose-base do protagonista para homologação (sem integração na Godot)"
+    },
+    {
+      "at": "2026-12-13T11:55:18Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V3.0: protagonista por método híbrido derivado da CA01, para homologação (sem integração na Godot)"
     }
   ],
-  "last_checkpoint": "AP01 V2.1: pose-base do protagonista para homologação (sem integração na Godot)",
+  "last_checkpoint": "AP01 V3.0: protagonista por método híbrido derivado da CA01, para homologação (sem integração na Godot)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

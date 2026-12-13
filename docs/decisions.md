@@ -37,3 +37,10 @@
 - Contexto: o proprietário pediu o executável Windows do MP01 publicado. O ambiente não tem `gh` autenticado e o proxy recusa push de tags (HTTP 403), então não há GitHub Release.
 - Decisão: versionar o zip Windows em `releases/MP01/` com `SHA256SUMS.txt`. `tools/pcm.py` aceita até 95 MB só em `releases/` (o resto continua limitado a 20 MB). Reversível: quando houver Releases, mover o binário para lá e parar de versionar novos zips.
 - Custo: ~33 MB por versão no histórico. Versionar apenas builds de marcos entregues ao proprietário, não a cada mudança.
+
+## 2026-12-13 — AP01 V3.0: método híbrido derivado da CA01 (proposta reversível, aguarda homologação)
+- **Contexto:** o proprietário reprovou integralmente a AP01 V1 e a V2.1 (vetor programático) e pediu reavaliação do método. Ambiente sem geração de imagens, sem GPU e com hosts de modelos e vídeos bloqueados.
+- **Decisão:** produzir o herói por **construção modular a partir da ilustração homologada CA01**: recorte por segmentação local, estilização (cor chapada + tinta uniforme), reproporção modular (cabeça 1:1, corpo ×0,56/×0,68) e vetorização (vtracer). Fonte em `art/src/ap01_v3/`, saídas em `art/specs/AP01_V3/`, relatório em `reports/visual_audit/AP01_V3/AP01_V3_relatorio.md`.
+- **Justificativa:** é o único caminho disponível que traz desenho de nível profissional (anatomia, gesto, rosto) em vez de coordenadas escritas à mão. Nenhum pixel de terceiros é usado.
+- **Reversível:** sim. A V2.1 e a V1 continuam no histórico. Nada foi integrado à Godot.
+- **Limitação registrada:** animações exigem novas ilustrações-chave homologadas ou um rig de recortes. Dependências de arte ficam fora do `.venv` do jogo (`.venv-art`, versões fixadas no relatório).

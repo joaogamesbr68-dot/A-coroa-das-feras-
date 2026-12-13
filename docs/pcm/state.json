@@ -3,7 +3,7 @@
   "repository": "https://github.com/joaogamesbr68-dot/a-coroa-das-feras-",
   "dev_branch": "desenvolvimento",
   "stable_branch": "main",
-  "checkpoint_label": "AP01-V2.1-homologacao",
+  "checkpoint_label": "AP01-V3.0-homologacao",
   "updated_at": "2026-12-13",
   "updated_by": "instancia-A",
   "development_paused": null,
@@ -53,15 +53,15 @@
   ],
   "open_issues_ref": "docs/pcm/CHECKPOINT.md#5-problemas-identificados-abertos",
   "human_decisions_pending": [
-    "Homologar AP01 V2.1 (pose-base do protagonista): reports/visual_audit/AP01_V2/",
+    "Homologar AP01 V3.0 (método híbrido derivado da CA01): reports/visual_audit/AP01_V3/; decidir método das animações (ilustrações-chave por pose ou rig de recortes)",
     "G0: paleta v1.1 e escala/câmera (art/boards/G0_paleta_escala.png)",
     "G2: sensação do controle (reports/mechanics/captures/*.png, após QA-G2)"
   ],
   "next_steps": [
     {
-      "title": "ART PASS 01 — aguardar homologação do AP01 V2.1; com aprovação: animações do herói a partir de art/src/hero_v2.py, integração no MP01, depois AP02→AP06",
+      "title": "ART PASS 01 — aguardar homologação do AP01 V3.0 (V2.1 reprovada); depois decidir o método das animações e integrar no MP01; só então AP02→AP06",
       "commands": [
-        ".venv/bin/python art/src/hero_v2.py art/specs/AP01_V2",
+        ".venv-art/bin/python art/src/ap01_v3/compose.py art/specs/AP01_V3",
         "tools/godot_test.sh",
         "tests/mp01/run_playthrough.sh 1 7"
       ]
@@ -128,7 +128,8 @@
         "reports/mp01/captures/"
       ]
     },
-    "AP01_V2.1": "entregue para homologação 2026-12-13 (NEEDS_HUMAN_REVIEW); não integrado"
+    "AP01_V2.1": "REPROVADA integralmente pelo proprietário (2026-12-13)",
+    "AP01_V3.0": "entregue para homologação 2026-12-13 (NEEDS_HUMAN_REVIEW); não integrado"
   },
   "instancia_B": "commits locais não publicados (HTTP 403); não integrados; ver docs/pcm/INSTANCIA_B_RECUPERACAO.md"
 }
