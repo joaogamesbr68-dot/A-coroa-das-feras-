@@ -16,15 +16,9 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T19:52:28Z",
-  "expires_at": "2026-12-14T03:52:28Z",
+  "heartbeat_at": "2026-12-13T19:56:58Z",
+  "expires_at": "2026-12-14T03:56:58Z",
   "history": [
-    {
-      "at": "2026-12-12T22:14:32Z",
-      "event": "claim",
-      "instance": "instancia-A",
-      "note": "PCM01: correção da referência do checkpoint (tag recusada pelo proxy)"
-    },
     {
       "at": "2026-12-12T22:14:48Z",
       "event": "checkpoint",
@@ -198,9 +192,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "TESTE01 (arte gerada pelo proprietário, caminho B): originais, recortes, processamento reproduzível e integração atrás da chave --arte-teste01 (herói, grama, terra, árvores, arbustos, pedras, flores); arte do MP01/V4 intacta sem a chave"
+    },
+    {
+      "at": "2026-12-13T19:56:58Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "TESTE01: relatório, pacote Windows com a arte de teste ligada (override.cfg), somas SHA-256 e pedidos do lote 02 de animações (aguardam aprovação do teste)"
     }
   ],
-  "last_checkpoint": "TESTE01 (arte gerada pelo proprietário, caminho B): originais, recortes, processamento reproduzível e integração atrás da chave --arte-teste01 (herói, grama, terra, árvores, arbustos, pedras, flores); arte do MP01/V4 intacta sem a chave",
+  "last_checkpoint": "TESTE01: relatório, pacote Windows com a arte de teste ligada (override.cfg), somas SHA-256 e pedidos do lote 02 de animações (aguardam aprovação do teste)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
