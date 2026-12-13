@@ -65,3 +65,18 @@
   - A corrida escolhe o quadro pela distância percorrida (ciclo de 96 px): sem deslizar o pé em nenhuma velocidade.
 - **Integração:** `HeroVisual` (filho do `Player`) só lê o estado do jogador e escolhe o quadro. O arco do golpe é uma camada própria (`HeroSlashFX`). `player.gd` ganhou só o gancho visual (`attach_hero_visual` e a chamada em `sync_visual`): velocidade, colisão, alcance, janelas de dano e invulnerabilidade não mudaram. **Reversível:** `-- --hero-mp01` na linha de comando volta ao herói provisório do MP01.
 - **Ambiente de arte:** o desenho do corpo usa `cairocffi` (libcairo do sistema), fixado em `cairocffi==1.7.1` no ambiente de arte `.venv-art` (comandos no relatório `reports/visual_audit/AP01_V4/AP01_V4_relatorio.md`; o `.venv` do jogo já tinha a mesma versão).
+
+## 2026-12-13 — Guia de adoção de referência visual adotado como processo de arte (enviado pelo proprietário)
+- O proprietário enviou `docs/guia_referencia_visual.md`, que descreve como adotar uma referência e aplicá-la ao jogo inteiro. Ele passa a ser o **processo** do ART PASS 01. Não substitui as autoridades:
+  - **The Swords of Ditto** continua como referência canônica de linguagem;
+  - **CA01–CA06** continuam como identidade;
+  - a **V3.1** é a base de continuidade do protagonista.
+- **Aplicação ao AP01 V4.0 (em curso):**
+  - o protagonista é a peça-âncora;
+  - a validação é feita em captura real do jogo, com GIFs das animações e revisor independente que só reporta (até 15 itens: bloqueia / melhora / detalhe);
+  - a comparação lado a lado com imagens de Ditto é mostrada só na conversa, nunca no repositório público.
+- **Aplicação ao AP02–AP06 (depois da homologação do herói em movimento):**
+  1. decompor a referência em eixos e escrever `docs/estilo_visual.md`, com regras numéricas e paleta em tokens;
+  2. extrair do rig do herói uma biblioteca de primitivas compartilhada (contorno por peça, anel de silhueta, dois tons, paleta), usada por cenário, inimigos e interface;
+  3. propagar na ordem do guia (personagens → partes → tiles → fundo → objetos e perigos → ícones → efeitos → interface → logo e menus), cada família com comparação lado a lado, no máximo 3 rodadas e captura real.
+- Os passos 1 e 2 entram no início do AP02. Não começam antes da homologação do AP01 V4.0, para não propagar uma identidade ainda não aprovada.
