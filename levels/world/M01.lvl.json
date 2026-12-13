@@ -53,7 +53,7 @@
   },
   {
    "id": "boar_core",
-   "type": "boss",
+   "type": "enemy",
    "x": 18,
    "y": 8,
    "params": {

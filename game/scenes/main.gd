@@ -14,6 +14,7 @@ extends Node
 ##   --test                        roda testes de engine (res://tests/test_runner.gd)
 ##   --autopilot [--route R.json]  executa rota do level_lab no engine (gera replay com --record)
 ##   --playbot PLANO.json          MP01: joga a partida inteira (tests/mp01/plan_playthrough.py) e sai com PASS/FAIL
+##   --capture-ending PNG / --capture-defeat PNG   captura a tela final / "Você caiu" ~4 s depois de aparecer
 ##   --save-path P                 slot de save alternativo (testes)
 
 var args: Dictionary = {}
@@ -191,6 +192,21 @@ func _physics_process(_d: float) -> void:
 			get_tree().quit(0)
 		return
 	if world == null or finished:
+		return
+	## capturas de estados em que a simulação para (tela final / tela de derrota)
+	var hold_cap := ""
+	if args.has("capture-ending") and world.ended:
+		hold_cap = str(args["capture-ending"])
+	elif args.has("capture-defeat") and world.defeated:
+		hold_cap = str(args["capture-defeat"])
+	if hold_cap != "":
+		title_frames += 1
+		if title_frames >= 240:
+			finished = true
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(hold_cap)
+			print("CAPTURE ", hold_cap)
+			get_tree().quit(0)
 		return
 	if replay_mode and (world.input.replay_finished(world.tick_count) or world.ended):
 		_finish_replay()

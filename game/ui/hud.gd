@@ -138,7 +138,7 @@ func _draw_ending() -> void:
 	var a := minf(1.0, ending_t / 90.0)
 	draw_rect(Rect2(0, 0, 1920, 1080), Color("#1B2330", 0.85 * a))
 	var lines := ["A Cerva de Musgo está livre.", "O portão de raízes se abriu para as Gargantas de Pedra Velha...",
-		"", "Fim da demonstração VS01 — A Coroa das Feras", "",
+		"", "Fim do protótipo jogável MP01 — A Coroa das Feras", "",
 		"Tempo: %s   Quedas: %d" % [_fmt_time(GameState.play_ticks), GameState.deaths], "", "Obrigado por jogar!",
 		"" if ending_t <= 180 else "[%s] voltar ao título" % Settings.key_name("interact")]
 	for i in range(lines.size()):

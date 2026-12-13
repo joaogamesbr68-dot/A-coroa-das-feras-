@@ -32,3 +32,8 @@
 2026-12-12 | Orquestrador (G1c) | room_clear travado para clear none/flag na engine (antes só enemies/boss); portão não fecha sobre o herói; chave e porta de item implementadas na engine com a semântica do solver | D2–D4/D1/D7 da QA-G1b: rotas aprovadas pelo solver falhavam na engine (ou passavam sem chave). Alinha a engine ao solver em vez de restringir o formato; contraprova na engine antiga em reports/level_validation/engine_routes_g1c.log.
 2026-12-12 | Orquestrador (G1c) | solve_level: sala de 1 socket verifica ida e volta com softlock; zero verificações = FAIL; voador só alcançável por espaço aéreo (sem atravessar paredes) | D6 (PASS vazio) e D5 (voador emparedado suposto alcançável).
 2026-12-12 | Orquestrador (G1c) | Guarda perceptual: 8 simetrias + recortes 90/75/50% da referência + janelas 1/2 e 1/3 do candidato, com filtro de variância | D8/D9; sem falso positivo nos PNGs do projeto (teste). Recortes < 50% e restilização ficam para a auditoria humana do G5 (limitação declarada).
+
+## 2026-12-13 — MP01: executável versionado em `releases/` (instancia-A)
+- Contexto: o proprietário pediu o executável Windows do MP01 publicado. O ambiente não tem `gh` autenticado e o proxy recusa push de tags (HTTP 403), então não há GitHub Release.
+- Decisão: versionar o zip Windows em `releases/MP01/` com `SHA256SUMS.txt`. `tools/pcm.py` aceita até 95 MB só em `releases/` (o resto continua limitado a 20 MB). Reversível: quando houver Releases, mover o binário para lá e parar de versionar novos zips.
+- Custo: ~33 MB por versão no histórico. Versionar apenas builds de marcos entregues ao proprietário, não a cada mudança.

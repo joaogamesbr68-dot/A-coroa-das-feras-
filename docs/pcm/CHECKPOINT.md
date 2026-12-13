@@ -1,11 +1,16 @@
 # CHECKPOINT OPERACIONAL — A Coroa das Feras (PCM01)
 
-Checkpoint: **PCM01-migracao** · 2026-12-12 · branch `desenvolvimento` · autor: instancia-A
-Checkpoint publicado: commit **`830704c38f39aea1b3d7b43e3584061db7cbebeb`** ("PCM01: libera posse — instancia-A", posse livre). Os commits seguintes da instancia-A só corrigem esta referência: a tag `pcm01-checkpoint-1` não pôde ser publicada, porque o proxy git da sessão recusa push de tags com HTTP 403. Confira com `git merge-base --is-ancestor 830704c origin/desenvolvimento`. O relatório de integridade está em `docs/pcm/transfer_report.md`.
-O desenvolvimento foi **pausado em ponto seguro** para a migração. Nenhum trabalho foi descartado.
+Checkpoint: **MP01-entregue** · 2026-12-13 · branch `desenvolvimento` · autor: instancia-A (posse ativa enquanto desenvolve)
+Histórico: o checkpoint PCM01-migracao é o commit `830704c` (2026-12-12). A tag não foi publicada porque o proxy recusa push de tags (HTTP 403); referências são por hash.
 
 > Retomada: leia este arquivo inteiro e depois `docs/pcm/PCM01.md`. Em seguida rode `tools/setup_env.sh` e
 > `.venv/bin/python tools/pcm.py status`. O próximo procedimento executável está na seção 9.
+
+## 0. Prioridade do proprietário (2026-12-13): MP01 → VS01
+O proprietário reorientou a produção: **primeiro uma experiência jogável**, depois a vertical slice. Auditorias extensas, ferramentas auxiliares não essenciais e refinamentos que não bloqueiam a jogabilidade estão **suspensos** até nova ordem. Os gates continuam válidos e com estados honestos; nenhum foi alterado por causa do MP01.
+- **MP01 entregue** (aguarda avaliação humana): partida completa vila → bosque → Javali-Cerne → templo por seed → Cerva (libertação) → Insígnia → portão de raízes, com derrota, reinício, título e HUD. Relatório: `reports/mp01/MP01_relatorio.md`. Como jogar: `docs/MP01_COMO_JOGAR.md`. Executável Windows: `releases/MP01/`. Capturas: `reports/mp01/captures/`.
+- Evidência: `tests/mp01/run_playthrough.sh 1 3 4 5 6 7 11 13 14 18 23 32 35` → 13/13 PASS (12 ordens do templo, 0 quedas); `tools/godot_test.sh` → 12/12.
+- **instancia-B**: os commits locais dela (G2b, inimigos, LAB02, G1d, revisões QA-G2b/REV-G3b) **não chegaram ao GitHub** (HTTP 403). Nada dela foi integrado; o procedimento para integrar depois sem perda está em `docs/pcm/INSTANCIA_B_RECUPERACAO.md`. Áreas prováveis de conflito: `game/enemies/`, `data/enemies/`, `game/systems/`, `levels/`.
 
 ## 1. Estado dos gates (fonte: data/gate_status.json)
 | Gate | Status | Resumo honesto |
@@ -113,16 +118,16 @@ Fonte completa: `docs/decisions.md` (todas datadas, com autor e alternativa). As
 ## 9. PRÓXIMO PROCEDIMENTO EXECUTÁVEL
 ```bash
 git clone https://github.com/joaogamesbr68-dot/a-coroa-das-feras- acf && cd acf && git checkout desenvolvimento
-tools/setup_env.sh && .venv/bin/python tools/pcm.py verify
-.venv/bin/python tools/pcm.py status
-.venv/bin/python tools/pcm.py claim --instance instancia-B --task "QA-G1b/QA-G2 + G3 catálogo" --paths reports/qa/independent data/enemies data/challenges schemas docs levels tools tests
-tools/godot_test.sh && .venv/bin/python -m unittest discover -s tests/tools -q   # linha de base
+tools/setup_env.sh && .venv/bin/python tools/pcm.py verify && .venv/bin/python tools/pcm.py status
+.venv/bin/python tools/pcm.py claim --instance <instancia> --task "VS01 — arte e gameplay" --paths game levels data art docs reports tests
+tools/godot_test.sh                                   # linha de base: 12/12
+tests/mp01/run_playthrough.sh 1 7                     # partida completa no engine (PASS)
 ```
-Depois:
-- (a) Lançar **duas revisões independentes**, no máximo 3 subagentes: QA-G1b e QA-G2, com os contratos existentes (hoje `blocked`; voltar para `in_progress`), em cópia limpa via `git archive HEAD` **fora** de `reports/` ou em `tmp/` ignorado. Instruir cada revisor a gravar evidência parcial a cada etapa.
-- (b) Enquanto revisam, fazer o G3: catálogo de inimigos e desafios e o level_plan.
-- (c) Confirmar os achados D1–D9 (`docs/pcm/achados_G1b_parciais.md`) e abrir a remediação G1c (alinhar solver e engine em latch/room_clear/cells; adicionar à guarda perceptual a invariância a espelho vertical e a recorte, se confirmadas).
-- (d) `tools/pcm.py checkpoint` a cada etapa.
+Depois (ordem do proprietário: jogo antes de auditoria):
+- (a) **VS01 — arte**: substituir a arte provisória por arte autoral seguindo The Swords of Ditto e CA01–CA06: herói (CA01) com animações de andar/atacar/esquivar, Cerva (CA05), inimigos, tiles e props de vila/bosque/templo. Manter a leitura de gameplay das telegrafias (magenta) e da Insígnia (ciano).
+- (b) **VS01 — gameplay**: área secreta B02, sensação de combate (hitstop, partículas, tremor, sons), áudio sintetizado (G6), balanço com base no retorno do proprietário sobre o MP01.
+- (c) Rodar `tests/mp01/run_playthrough.sh` após cada mudança de nível ou inimigo; `tools/pcm.py checkpoint` a cada etapa.
+- (d) Retomar, quando o proprietário liberar, as revisões independentes pendentes (QA-G1b/G1c, QA-G2, REV-G3) e integrar a instancia-B se os commits dela forem recuperados.
 
 ## 10. Conhecimento de sessão preservado
 - **Perfil medido (G2)**:

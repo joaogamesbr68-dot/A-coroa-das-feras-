@@ -1,7 +1,8 @@
 # Handoff
 Estado detalhado e próximo procedimento: **docs/pcm/CHECKPOINT.md** (PCM01). Resumo:
+- **MP01 (mínimo protótipo jogável) entregue em 2026-12-13**, aguardando avaliação do proprietário: `reports/mp01/MP01_relatorio.md`, `docs/MP01_COMO_JOGAR.md`, executável `releases/MP01/`. Partida completa no engine: `tests/mp01/run_playthrough.sh <seeds>` (13/13 PASS). Prioridade atual do proprietário: VS01 com foco em arte e gameplay; auditorias extensas suspensas. Commits da instancia-B não recuperados (`docs/pcm/INSTANCIA_B_RECUPERACAO.md`).
 - Gates: G0 NEEDS_HUMAN_REVIEW (paleta v1.1/escala); G1 FAIL aguardando re-revisão (remediação G1b feita, QA-G1b interrompida por limite de uso); G2 técnico feito (paridade 11/11, combate 14/14), QA-G2 interrompida, falta relatório + humano; G3 WIP (T01–T08 validados no solver, 200/200 seeds com salas); G4–G7 NOT_RUN.
 - Repositório: github.com/joaogamesbr68-dot/a-coroa-das-feras-, branch `desenvolvimento` (posse em docs/pcm/lock.json via tools/pcm.py).
 - Ambiente: `tools/setup_env.sh` (Godot 4.4.1-stable oficial verificado por SHA, .venv com requirements.lock.txt); detalhes em docs/pcm/AMBIENTE.md. Capturas engine: `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path game --rendering-driver opengl3`.
 - Comandos: `.venv/bin/python tools/pcm.py verify`, `.venv/bin/python tools/kit.py validate`, `.venv/bin/python -m unittest discover -s tests/tools -v`, `tools/godot_test.sh`.
-- Próxima ação: relançar QA-G1b e QA-G2 (revisores independentes) e concluir G3 (catálogo de inimigos/desafios, level_plan, revisão fria).
+- Próxima ação: VS01 — arte autoral (Ditto + CA01–CA06) no lugar da arte provisória do MP01, depois B02, feel e áudio (CHECKPOINT §9). Revisões independentes pendentes (QA-G1b/G1c, QA-G2, REV-G3) retomam quando o proprietário liberar.

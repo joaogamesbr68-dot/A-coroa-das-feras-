@@ -57,7 +57,8 @@
     "telegraph_audio": "bufo grave crescente"
   },
   "used_in": [
-    "T03"
+    "T03",
+    "B01"
   ],
   "status": "HIPOTESE",
   "notes": [

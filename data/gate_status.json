@@ -32,7 +32,7 @@
       ],
       "approved_by": null,
       "date": "2026-12-12",
-      "notes": "Revisão independente QA-G1 (2026-12-12): FAIL. level_lab solve aprova salas impossíveis (exit.requires, door.cells, plate latch:false); assume_defeat_enemies sem guarda; godot --test trava em clone limpo; PASS vazio com 0 itens; world_validator aceita Insígnia na vila; verify não detecta re-encode de CA. Correção em andamento (remediação G1b), seguida de nova revisão independente. | 2026-12-12: remediação G1b concluída (commit 47e002a; 41 testes, 35 comandos CLI sem divergência). Re-revisão QA-G1b INTERROMPIDA por limite de uso da API antes do parecer; logs parciais em reports/qa/independent/G1b indicam novos possíveis falsos PASS (9 divergências D1–D9, triagem em docs/pcm/achados_G1b_parciais.md). Status permanece FAIL até parecer independente."
+      "notes": "Revisão independente QA-G1 (2026-12-12): FAIL. level_lab solve aprova salas impossíveis (exit.requires, door.cells, plate latch:false); assume_defeat_enemies sem guarda; godot --test trava em clone limpo; PASS vazio com 0 itens; world_validator aceita Insígnia na vila; verify não detecta re-encode de CA. Correção em andamento (remediação G1b), seguida de nova revisão independente. | 2026-12-12: remediação G1b concluída (commit 47e002a; 41 testes, 35 comandos CLI sem divergência). Re-revisão QA-G1b INTERROMPIDA por limite de uso da API antes do parecer; logs parciais em reports/qa/independent/G1b indicam novos possíveis falsos PASS (9 divergências D1–D9, triagem em docs/pcm/achados_G1b_parciais.md). Status permanece FAIL até parecer independente. | 2026-12-13: re-revisão QA-G1b interrompida por limite de uso (HTTP 429); evidência parcial versionada em reports/qa/independent/G1b (D1–D9 confirmados parcialmente). Remediação G1c em andamento (93fbea9). Ciclos extensos de auditoria suspensos pelo proprietário em favor do MP01; status mantido FAIL."
     },
     "G2": {
       "status": "NOT_RUN",
@@ -47,7 +47,7 @@
       ],
       "approved_by": null,
       "date": "2026-12-12",
-      "notes": "Trabalho técnico executado (não é aprovação): paridade engine×modelo 11/11 (max_diff 0), combat_lab 14/14, perfil medido, pranchas de captura. Revisão independente QA-G2 INTERROMPIDA por limite de uso; relatório G2 e aprovação humana do feel pendentes. Status-alvo após QA: NEEDS_HUMAN_REVIEW."
+      "notes": "Trabalho técnico executado (não é aprovação): paridade engine×modelo 11/11 (max_diff 0), combat_lab 14/14, perfil medido, pranchas de captura. Revisão independente QA-G2 (2026-12-12, reports/qa/independent/G2/review.md): FAIL técnico de cobertura — reprodução PASS, 11/21 mutações sobrevivem (A1–A9). Remediação G2b relatada pela instancia-B NÃO está disponível (commits não publicados, HTTP 403; ver docs/pcm/INSTANCIA_B_RECUPERACAO.md). 2026-12-13: MP01 usa os parâmetros-hipótese atuais; feel ainda requer aprovação humana. Status mantido NOT_RUN."
     },
     "G3": {
       "status": "NOT_RUN",
@@ -59,14 +59,17 @@
       ],
       "approved_by": null,
       "date": "2026-12-12",
-      "notes": "WIP (não é aprovação): 8 templates levels/temple/T01–T08 com check+solver PASS (pares socket, portal, objetivo), dungeon_forge 200/200 com salas verificadas, 4 negativos reprovam. Faltam catálogo de inimigos/desafios, level_plan e revisão fria independente."
+      "notes": "WIP (não é aprovação): 8 templates com check+solver PASS, dungeon_forge 200/200, catálogo de inimigos (6 fichas-hipótese) e de desafios concretos, level_plan. Revisão fria REV-G3 interrompida (HTTP 429); evidência parcial em reports/level_validation/G3_revisao_fria. 2026-12-13: níveis do mundo V01/B01/M01/P01 criados para o MP01 (levels/world). Status mantido NOT_RUN até revisão independente."
     },
     "G4": {
       "status": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "reports/mp01/playthrough_12ordens.log",
+        "reports/mp01/MP01_relatorio.md"
+      ],
       "approved_by": null,
       "date": null,
-      "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+      "notes": "2026-12-13 (MP01, não é aprovação): greybox jogável de vila, bosque, clareira e portão + templo por seed; partida completa novo jogo→final jogada por bot no engine em 13 seeds cobrindo as 12 ordens do templo (reports/mp01/playthrough_12ordens.log), 0 quedas. Falta o escopo formal do G4 (200 seeds com replay completo, validação de legibilidade, revisão independente). Status mantido NOT_RUN."
     },
     "G5": {
       "status": "NOT_RUN",
@@ -88,6 +91,20 @@
       "approved_by": null,
       "date": null,
       "notes": "Produção ainda não executada; conceito homologado não equivale a gate técnico."
+    }
+  },
+  "milestones": {
+    "MP01": {
+      "name": "Mínimo protótipo jogável",
+      "status": "ENTREGUE_AGUARDA_AVALIACAO_HUMANA",
+      "date": "2026-12-13",
+      "evidence": [
+        "reports/mp01/MP01_relatorio.md",
+        "reports/mp01/playthrough_12ordens.log",
+        "reports/mp01/captures/",
+        "releases/MP01/"
+      ],
+      "notes": "Marco intermediário pedido pelo proprietário (2026-12-13). Não altera os gates G0–G7. Arte provisória por código; valores de combate hipotéticos."
     }
   }
 }

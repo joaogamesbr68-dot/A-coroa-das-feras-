@@ -28,6 +28,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Limite de tamanho por arquivo versionado. Exceção única: builds jogáveis entregues ao
+# proprietário em releases/<marco>/ (sem GitHub Release disponível no ambiente), até 95 MB
+# (o GitHub recusa > 100 MB). Decisão registrada em docs/decisions.md (MP01).
+MAX_FILE = 20 * 1024 * 1024
+MAX_RELEASE = 95 * 1024 * 1024
+
+
+def too_big(rel: str, size: int) -> bool:
+    return size > (MAX_RELEASE if rel.startswith("releases/") else MAX_FILE)
 LOCK = ROOT / "docs/pcm/lock.json"
 STATE = ROOT / "docs/pcm/state.json"
 PROTOCOL = "PCM01/1.0"
@@ -202,9 +211,9 @@ def cmd_checkpoint(a) -> int:
     if a.add_all:
         git("add", "-A")
     staged = [l for l in git("diff", "--cached", "--name-only").stdout.splitlines() if l]
-    big = [f for f in staged if (ROOT / f).is_file() and (ROOT / f).stat().st_size > 20 * 1024 * 1024]
+    big = [f for f in staged if (ROOT / f).is_file() and too_big(f, (ROOT / f).stat().st_size)]
     if big:
-        print(f"NEGADO: arquivos > 20 MB no commit: {big}")
+        print(f"NEGADO: arquivos acima do limite (20 MB; releases/ 95 MB) no commit: {big}")
         return 1
     v = verify(quick=True, files=staged)
     if v:
@@ -290,8 +299,8 @@ def verify(quick: bool = False, files: list[str] | None = None) -> list[str]:
         p = ROOT / f
         if not p.is_file():
             continue
-        if p.stat().st_size > 20 * 1024 * 1024:
-            errs.append(f"arquivo > 20 MB: {f}")
+        if too_big(f, p.stat().st_size):
+            errs.append(f"arquivo acima do limite (20 MB; releases/ 95 MB): {f}")
         if p.suffix.lower() not in TEXT_EXT or p.stat().st_size > 2 * 1024 * 1024:
             continue
         try:

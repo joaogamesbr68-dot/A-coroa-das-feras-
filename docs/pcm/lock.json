@@ -15,8 +15,8 @@
     "build"
   ],
   "claimed_at": "2026-12-13T04:02:47Z",
-  "heartbeat_at": "2026-12-13T04:57:24Z",
-  "expires_at": "2026-12-13T12:57:24Z",
+  "heartbeat_at": "2026-12-13T05:24:37Z",
+  "expires_at": "2026-12-13T13:24:37Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -137,9 +137,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "MP01: partida completa aprovada pelo playbot no engine em 13 seeds (12 ordens do templo), 0 quedas; combate do bot com caminho BFS; testes de engine MP01 (derrota/retorno, gatilho final, trava do templo) 12/12; tela de título e arte provisória; instruções de jogo"
+    },
+    {
+      "at": "2026-12-13T05:24:37Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "MP01 entregue: partida completa jogável (vila → bosque → Javali-Cerne → templo por seed → libertação da Cerva → portão de raízes), 13/13 seeds no engine, testes de engine 12/12, executável Windows em releases/MP01, capturas reais, relatório e instruções; catálogos de inimigos/desafios coerentes com os níveis do mundo"
     }
   ],
-  "last_checkpoint": "MP01: partida completa aprovada pelo playbot no engine em 13 seeds (12 ordens do templo), 0 quedas; combate do bot com caminho BFS; testes de engine MP01 (derrota/retorno, gatilho final, trava do templo) 12/12; tela de título e arte provisória; instruções de jogo",
+  "last_checkpoint": "MP01 entregue: partida completa jogável (vila → bosque → Javali-Cerne → templo por seed → libertação da Cerva → portão de raízes), 13/13 seeds no engine, testes de engine 12/12, executável Windows em releases/MP01, capturas reais, relatório e instruções; catálogos de inimigos/desafios coerentes com os níveis do mundo",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

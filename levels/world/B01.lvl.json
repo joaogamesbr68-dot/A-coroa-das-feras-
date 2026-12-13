@@ -2,7 +2,9 @@
  "id": "B01",
  "title": "Bosque de Musgo",
  "function": "reinforce",
- "challenges": [],
+ "challenges": [
+  "root_gate"
+ ],
  "size_tiles": {
   "w": 44,
   "h": 26
