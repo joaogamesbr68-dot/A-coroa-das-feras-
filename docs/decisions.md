@@ -44,3 +44,8 @@
 - **Justificativa:** é o único caminho disponível que traz desenho de nível profissional (anatomia, gesto, rosto) em vez de coordenadas escritas à mão. Nenhum pixel de terceiros é usado.
 - **Reversível:** sim. A V2.1 e a V1 continuam no histórico. Nada foi integrado à Godot.
 - **Limitação registrada:** animações exigem novas ilustrações-chave homologadas ou um rig de recortes. Dependências de arte ficam fora do `.venv` do jogo (`.venv-art`, versões fixadas no relatório).
+
+## 2026-12-13 — AP01: V3.0 aprovada como direção base; V3.1 refina sem mudar o método
+- O proprietário aprovou parcialmente a V3.0 (direção base, não final) e pediu 7 ajustes: cabeça, olhos, mãos, espada, pernas, detalhes e leitura top-down. A V3.1 (`art/src/ap01_v3/compose_v31.py`) aplica os ajustes como etapas sobre o mesmo pipeline. A V3.0 continua reproduzível.
+- A espada foi redesenhada em vetor no mesmo ângulo da CA01: é objeto rígido e a fonte pintada não tinha a forma desejada.
+- Ordem fixada pelo proprietário: V3.1 homologada → V4.0 turnaround (frente, costas, lado, 3/4) → animação. Nada é integrado à Godot antes disso.

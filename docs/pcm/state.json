@@ -3,7 +3,7 @@
   "repository": "https://github.com/joaogamesbr68-dot/a-coroa-das-feras-",
   "dev_branch": "desenvolvimento",
   "stable_branch": "main",
-  "checkpoint_label": "AP01-V3.0-homologacao",
+  "checkpoint_label": "AP01-V3.1-homologacao",
   "updated_at": "2026-12-13",
   "updated_by": "instancia-A",
   "development_paused": null,
@@ -53,17 +53,15 @@
   ],
   "open_issues_ref": "docs/pcm/CHECKPOINT.md#5-problemas-identificados-abertos",
   "human_decisions_pending": [
-    "Homologar AP01 V3.0 (método híbrido derivado da CA01): reports/visual_audit/AP01_V3/; decidir método das animações (ilustrações-chave por pose ou rig de recortes)",
+    "Homologar AP01 V3.1 (refinamento da V3.0): reports/visual_audit/AP01_V31/",
     "G0: paleta v1.1 e escala/câmera (art/boards/G0_paleta_escala.png)",
     "G2: sensação do controle (reports/mechanics/captures/*.png, após QA-G2)"
   ],
   "next_steps": [
     {
-      "title": "ART PASS 01 — aguardar homologação do AP01 V3.0 (V2.1 reprovada); depois decidir o método das animações e integrar no MP01; só então AP02→AP06",
+      "title": "ART PASS 01 — aguardar homologação do AP01 V3.1; depois AP01 V4.0 turnaround (frente, costas, lado, 3/4); animação só após o turnaround; não integrar sem aprovação",
       "commands": [
-        ".venv-art/bin/python art/src/ap01_v3/compose.py art/specs/AP01_V3",
-        "tools/godot_test.sh",
-        "tests/mp01/run_playthrough.sh 1 7"
+        ".venv-art/bin/python art/src/ap01_v3/compose_v31.py art/specs/AP01_V31"
       ]
     },
     {
@@ -129,7 +127,8 @@
       ]
     },
     "AP01_V2.1": "REPROVADA integralmente pelo proprietário (2026-12-13)",
-    "AP01_V3.0": "entregue para homologação 2026-12-13 (NEEDS_HUMAN_REVIEW); não integrado"
+    "AP01_V3.0": "APROVADA como direção base (aprovação parcial, 2026-12-13); não final",
+    "AP01_V3.1": "entregue para homologação 2026-12-13 (NEEDS_HUMAN_REVIEW); não integrado"
   },
   "instancia_B": "commits locais não publicados (HTTP 403); não integrados; ver docs/pcm/INSTANCIA_B_RECUPERACAO.md"
 }
