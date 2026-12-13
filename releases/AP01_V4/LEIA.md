@@ -4,7 +4,7 @@ Versão para avaliação do protagonista animado (AP01 V4.0). A aventura e os si
 
 ## Como abrir
 - **Windows:** extraia `ACoroaDasFeras-AP01V4-windows.zip` e abra `ACoroaDasFeras.exe`. O executável não é assinado; se aparecer "O Windows protegeu o computador", clique em *Mais informações* → *Executar assim mesmo*. Requer OpenGL 3.3.
-- **Linux:** extraia `ACoroaDasFeras-AP01V4-linux.zip` e rode `./ACoroaDasFeras.x86_64`.
+- **Linux:** gere com `godot --headless --path game --export-release "Linux" ../build/linux/ACoroaDasFeras.x86_64` (Godot 4.4.1 + modelos de exportação) e rode o binário. O SHA-256 do binário testado está em `SHA256SUMS.txt`.
 - **Editor Godot 4.4.1:** branch `desenvolvimento`, importe `game/project.godot` e pressione F5. Para ver o herói provisório antigo, use `godot --path game -- --hero-mp01`.
 
 ## O que observar

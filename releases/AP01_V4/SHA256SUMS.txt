@@ -1,0 +1,3 @@
+5443539f64856b286515d301a76d86a6298e30fca6a78ccf8bdacaaaa169d5d3  windows/ACoroaDasFeras.exe
+24e2231ad0c770e5ac76e098a3a6d81740ac3a32df3f800cbe110150184ef875  linux/ACoroaDasFeras.x86_64
+17354bf7897e3edc10669f8ad2f6902754b82a3f28b48aee65d96e172b9695fb  ACoroaDasFeras-AP01V4-windows.zip

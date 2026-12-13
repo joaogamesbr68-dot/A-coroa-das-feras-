@@ -16,8 +16,8 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T13:08:07Z",
-  "expires_at": "2026-12-13T21:08:07Z",
+  "heartbeat_at": "2026-12-13T16:30:39Z",
+  "expires_at": "2026-12-14T00:30:39Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -192,9 +192,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "AP01 V4.0 (em andamento): roteiros de demonstração e vitrine, montagem dos vídeos a partir das gravações do jogo, decisão registrada, relatório parcial; correção: combo é de 2 golpes no guia do MP01"
+    },
+    {
+      "at": "2026-12-13T16:30:39Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V4.0 (em andamento): versão de desenvolvimento Windows com o herói animado (releases/AP01_V4), binário Linux testado com replay (REPLAY PASS); partida completa seeds 1–3 PASS, logs das seeds 1 e 3 idênticos ao MP01"
     }
   ],
-  "last_checkpoint": "AP01 V4.0 (em andamento): roteiros de demonstração e vitrine, montagem dos vídeos a partir das gravações do jogo, decisão registrada, relatório parcial; correção: combo é de 2 golpes no guia do MP01",
+  "last_checkpoint": "AP01 V4.0 (em andamento): versão de desenvolvimento Windows com o herói animado (releases/AP01_V4), binário Linux testado com replay (REPLAY PASS); partida completa seeds 1–3 PASS, logs das seeds 1 e 3 idênticos ao MP01",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
