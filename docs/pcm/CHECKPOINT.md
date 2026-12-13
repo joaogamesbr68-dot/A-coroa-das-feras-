@@ -10,6 +10,7 @@ Histórico: o checkpoint PCM01-migracao é o commit `830704c` (2026-12-12). A ta
 O proprietário reorientou a produção: **primeiro uma experiência jogável**, depois a vertical slice. Auditorias extensas, ferramentas auxiliares não essenciais e refinamentos que não bloqueiam a jogabilidade estão **suspensos** até nova ordem. Os gates continuam válidos e com estados honestos; nenhum foi alterado por causa do MP01.
 - **MP01 entregue** (aguarda avaliação humana): partida completa vila → bosque → Javali-Cerne → templo por seed → Cerva (libertação) → Insígnia → portão de raízes, com derrota, reinício, título e HUD. Relatório: `reports/mp01/MP01_relatorio.md`. Como jogar: `docs/MP01_COMO_JOGAR.md`. Executável Windows: `releases/MP01/`. Capturas: `reports/mp01/captures/`.
 - Evidência: `tests/mp01/run_playthrough.sh 1 3 4 5 6 7 11 13 14 18 23 32 35` → 13/13 PASS (12 ordens do templo, 0 quedas); `tools/godot_test.sh` → 12/12.
+- **ART PASS 01 (2026-12-13)**: o proprietário reprovou a arte do MP01 e ordenou AP01 protagonista → AP02 bosque → AP03 vila → AP04 templo → AP05 interface → AP06 inimigos. A V1 do herói foi reprovada inteira. **AP01 V2.1** (pose-base estática na linguagem de Ditto + identidade da CA01) foi entregue para homologação e está em NEEDS_HUMAN_REVIEW: `reports/visual_audit/AP01_V2/AP01_V2_relatorio.md`, fonte `art/src/hero_v2.py`, renders em `art/specs/AP01_V2/`. **Não integrar na Godot nem avançar para o AP02 sem aprovação do proprietário.** Os vídeos de referência (YouTube/GameSpot) estão bloqueados pela rede da sessão (HTTP 403).
 - **instancia-B**: os commits locais dela (G2b, inimigos, LAB02, G1d, revisões QA-G2b/REV-G3b) **não chegaram ao GitHub** (HTTP 403). Nada dela foi integrado; o procedimento para integrar depois sem perda está em `docs/pcm/INSTANCIA_B_RECUPERACAO.md`. Áreas prováveis de conflito: `game/enemies/`, `data/enemies/`, `game/systems/`, `levels/`.
 
 ## 1. Estado dos gates (fonte: data/gate_status.json)
@@ -123,6 +124,8 @@ tools/setup_env.sh && .venv/bin/python tools/pcm.py verify && .venv/bin/python t
 tools/godot_test.sh                                   # linha de base: 12/12
 tests/mp01/run_playthrough.sh 1 7                     # partida completa no engine (PASS)
 ```
+**Agora (ART PASS 01):** aguardar a homologação do AP01 V2.1 (`reports/visual_audit/AP01_V2/`). Com aprovação: animações parado/andar/ataque/esquiva/dano a partir de `art/src/hero_v2.py`, integração no MP01 (rodar `tools/godot_test.sh` e `tests/mp01/run_playthrough.sh 1 7`), depois AP02→AP06 nessa ordem. Com reprovação: refazer o AP01 conforme o parecer, sem avançar.
+
 Depois (ordem do proprietário: jogo antes de auditoria):
 - (a) **VS01 — arte**: substituir a arte provisória por arte autoral seguindo The Swords of Ditto e CA01–CA06: herói (CA01) com animações de andar/atacar/esquivar, Cerva (CA05), inimigos, tiles e props de vila/bosque/templo. Manter a leitura de gameplay das telegrafias (magenta) e da Insígnia (ciano).
 - (b) **VS01 — gameplay**: área secreta B02, sensação de combate (hitstop, partículas, tremor, sons), áudio sintetizado (G6), balanço com base no retorno do proprietário sobre o MP01.

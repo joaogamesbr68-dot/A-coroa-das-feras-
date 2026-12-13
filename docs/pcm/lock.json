@@ -16,8 +16,8 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T11:00:34Z",
-  "expires_at": "2026-12-13T19:00:34Z",
+  "heartbeat_at": "2026-12-13T11:32:14Z",
+  "expires_at": "2026-12-13T19:32:14Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -150,9 +150,15 @@
       "event": "claim",
       "instance": "instancia-A",
       "note": "ART PASS 01 — AP01 protagonista → AP06 inimigos (arte sobre o MP01)"
+    },
+    {
+      "at": "2026-12-13T11:32:14Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V2.1: pose-base do protagonista para homologação (sem integração na Godot)"
     }
   ],
-  "last_checkpoint": "MP01 entregue: partida completa jogável (vila → bosque → Javali-Cerne → templo por seed → libertação da Cerva → portão de raízes), 13/13 seeds no engine, testes de engine 12/12, executável Windows em releases/MP01, capturas reais, relatório e instruções; catálogos de inimigos/desafios coerentes com os níveis do mundo",
+  "last_checkpoint": "AP01 V2.1: pose-base do protagonista para homologação (sem integração na Godot)",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

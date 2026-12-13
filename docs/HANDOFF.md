@@ -5,4 +5,5 @@ Estado detalhado e próximo procedimento: **docs/pcm/CHECKPOINT.md** (PCM01). Re
 - Repositório: github.com/joaogamesbr68-dot/a-coroa-das-feras-, branch `desenvolvimento` (posse em docs/pcm/lock.json via tools/pcm.py).
 - Ambiente: `tools/setup_env.sh` (Godot 4.4.1-stable oficial verificado por SHA, .venv com requirements.lock.txt); detalhes em docs/pcm/AMBIENTE.md. Capturas engine: `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path game --rendering-driver opengl3`.
 - Comandos: `.venv/bin/python tools/pcm.py verify`, `.venv/bin/python tools/kit.py validate`, `.venv/bin/python -m unittest discover -s tests/tools -v`, `tools/godot_test.sh`.
-- Próxima ação: VS01 — arte autoral (Ditto + CA01–CA06) no lugar da arte provisória do MP01, depois B02, feel e áudio (CHECKPOINT §9). Revisões independentes pendentes (QA-G1b/G1c, QA-G2, REV-G3) retomam quando o proprietário liberar.
+- **ART PASS 01 em curso**: AP01 V2.1 (pose-base do protagonista) aguarda homologação do proprietário (`reports/visual_audit/AP01_V2/AP01_V2_relatorio.md`). Sem integração na Godot e sem AP02 antes da aprovação.
+- Próxima ação (após homologação): VS01 — arte autoral (Ditto + CA01–CA06) no lugar da arte provisória do MP01, depois B02, feel e áudio (CHECKPOINT §9). Revisões independentes pendentes (QA-G1b/G1c, QA-G2, REV-G3) retomam quando o proprietário liberar.
