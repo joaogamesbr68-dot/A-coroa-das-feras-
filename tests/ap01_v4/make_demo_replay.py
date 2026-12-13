@@ -46,12 +46,13 @@ go(dx=300, settle=0); go(dy=64, settle=6); face(100, 0); combo(); combo(); combo
 # 4) esquiva, broto de cima (32,11): golpe para cima e para a esquerda
 tap(D, -100, 0, 2); hold(30); go(dy=-130, settle=4); face(-100, 0); combo(); combo(); hold(10)
 face(0, -100); combo(); hold(10)
-# 5) corrida longa para a esquerda pela trilha, até os javalis
-go(dy=128, settle=0); go(dx=-700, settle=0); hold(20, -71, 71); go(dx=-500, settle=10)
+# 5) corrida longa para a esquerda pela trilha (linha 13), com duas diagonais, até os javalis
+go(dy=36, settle=0); go(dx=-600, settle=0); hold(16, -71, 71); hold(16, -71, -71); go(dx=-420, settle=6)
 face(-100, 0); combo(); hold(6); tap(D, 100, 0, 2); hold(26); face(-100, 0); combo(); hold(6)
-face(0, 100); combo(); hold(6); face(-100, 0); combo(); combo(); hold(20)
+face(0, 100); combo(); hold(6); face(-100, 0); combo(); combo(); tap(D, 0, -100, 2); hold(26)
+face(-100, 0); combo(); combo(); hold(20)
 # 6) volta correndo e para (retorno ao parado)
-go(dx=420, settle=0); go(dy=-60, settle=0); hold(160)
+go(dx=520, settle=0); hold(160)
 
 frames, t = [], 0
 for n, mx, my, bit in seg:
@@ -61,7 +62,7 @@ for n, mx, my, bit in seg:
     t += n
 frames.append([t, 0, 0, 0])
 replay = {"version": 1, "note": "AP01 V4.0 E04 — roteiro de entradas (scripted), jogo real",
-          "start": {"seed": 7, "level": "B01", "entry": "spawn", "hp_max": 5, "flags": []},
+          "start": {"seed": 7, "level": "B01", "entry": "spawn", "hp_max": 8, "flags": []},
           "frames": frames, "expect": {}}
 out = sys.argv[1] if len(sys.argv) > 1 else "tests/ap01_v4/demo_b01.replay.json"
 json.dump(replay, open(out, "w"), indent=None)

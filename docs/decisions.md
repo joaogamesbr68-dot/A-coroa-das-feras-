@@ -49,3 +49,19 @@
 - O proprietário aprovou parcialmente a V3.0 (direção base, não final) e pediu 7 ajustes: cabeça, olhos, mãos, espada, pernas, detalhes e leitura top-down. A V3.1 (`art/src/ap01_v3/compose_v31.py`) aplica os ajustes como etapas sobre o mesmo pipeline. A V3.0 continua reproduzível.
 - A espada foi redesenhada em vetor no mesmo ângulo da CA01: é objeto rígido e a fonte pintada não tinha a forma desejada.
 - Ordem fixada pelo proprietário: V3.1 homologada → V4.0 turnaround (frente, costas, lado, 3/4) → animação. Nada é integrado à Godot antes disso.
+
+## 2026-12-13 — AP01 V4.0: herói animado por rig articulado híbrido, integrado como camada visual reversível
+- **Método:** rig recortado + substituição de partes (`art/src/ap01_v4/`). A cabeça 3/4 vem do raster da V3.1 (mesma pintura). As cabeças de frente e de costas e as variantes piscando e com dor foram derivadas dela e redesenhadas. O corpo é desenhado parte a parte em vetor (cairo), com a paleta exata da V3.1 em dois tons: túnica, cinto, alça, medalhão, gola com broche, capa como vela com pontas livres, bolsa, braços (manga, antebraço, luva, punho), pernas (calça, cano da bota, pé) e espada. Cada pose é desenhada de novo, com contorno por peça e anel de silhueta. Nenhum quadro é deformação ou rotação da imagem estática.
+  - **Motivo:** é o único caminho disponível aqui (sem geração de imagem nem ilustrador) que dá pernas, braços, capa e espada articulados de verdade, com identidade da V3.1 e escala idêntica em todos os quadros.
+- **Vistas:** lado (3/4 direita), frente e costas desenhadas. A esquerda é o espelho do lado.
+  - **Motivo:** a espada fica na mão da frente e a bolsa e a capa atrás nas duas laterais. O espelho troca a mão da espada, e essa inconsistência foi aceita como hipótese, reversível com uma vista esquerda própria se a revisão humana pedir.
+  - As diagonais usam frente ou costas (`Player.facing4()`), como o MP01.
+- **Escala:** 120 px de altura (V3.1 103×120 em 1920×1080). Célula 208×176 com pivô no chão (104,156), igual em todos os quadros. Mestres em 4× (`art/specs/AP01_V4/master/`), exportação 1× (`export/`), atlas da engine em `game/assets/hero/hero_v4.png` + `.json`.
+- **Sincronia:** os ticks de cada quadro estão no JSON do atlas.
+  - Golpe 1: preparação 2 quadros = startup 5; transição, impacto e continuação = ativo 5; o resto = recuperação 12.
+  - Golpe 2: preparação = 6, ativo = 5, recuperação = 14.
+  - Esquiva = 24, dano = 14, poder = 18, queda = 90.
+  - Conferido por `tests/tools/test_ap01_v4_hero.py`.
+  - A corrida escolhe o quadro pela distância percorrida (ciclo de 96 px): sem deslizar o pé em nenhuma velocidade.
+- **Integração:** `HeroVisual` (filho do `Player`) só lê o estado do jogador e escolhe o quadro. O arco do golpe é uma camada própria (`HeroSlashFX`). `player.gd` ganhou só o gancho visual (`attach_hero_visual` e a chamada em `sync_visual`): velocidade, colisão, alcance, janelas de dano e invulnerabilidade não mudaram. **Reversível:** `-- --hero-mp01` na linha de comando volta ao herói provisório do MP01.
+- **Ambiente de arte:** o desenho do corpo usa `cairocffi` (libcairo do sistema), fixado em `cairocffi==1.7.1` no ambiente de arte `.venv-art` (comandos no relatório `reports/visual_audit/AP01_V4/AP01_V4_relatorio.md`; o `.venv` do jogo já tinha a mesma versão).

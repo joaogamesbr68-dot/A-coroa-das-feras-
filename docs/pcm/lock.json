@@ -16,8 +16,8 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T12:58:32Z",
-  "expires_at": "2026-12-13T20:58:32Z",
+  "heartbeat_at": "2026-12-13T13:08:07Z",
+  "expires_at": "2026-12-13T21:08:07Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -186,9 +186,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "AP01 V4.0 (em andamento): herói animado integrado ao jogo — atlas 3 vistas (idle, corrida, 2 golpes, esquiva, dano, poder, queda), HeroVisual + arco do golpe em camada própria, reversível com --hero-mp01; teste de sincronia quadros x janela de dano"
+    },
+    {
+      "at": "2026-12-13T13:08:07Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V4.0 (em andamento): roteiros de demonstração e vitrine, montagem dos vídeos a partir das gravações do jogo, decisão registrada, relatório parcial; correção: combo é de 2 golpes no guia do MP01"
     }
   ],
-  "last_checkpoint": "AP01 V4.0 (em andamento): herói animado integrado ao jogo — atlas 3 vistas (idle, corrida, 2 golpes, esquiva, dano, poder, queda), HeroVisual + arco do golpe em camada própria, reversível com --hero-mp01; teste de sincronia quadros x janela de dano",
+  "last_checkpoint": "AP01 V4.0 (em andamento): roteiros de demonstração e vitrine, montagem dos vídeos a partir das gravações do jogo, decisão registrada, relatório parcial; correção: combo é de 2 golpes no guia do MP01",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

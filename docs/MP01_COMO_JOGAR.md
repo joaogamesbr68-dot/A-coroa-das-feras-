@@ -24,7 +24,7 @@ Primeira experiência integrada do jogo: da vila ao portão de raízes, passando
 | Ação | Teclado | Gamepad |
 |---|---|---|
 | Mover | WASD ou setas | analógico esquerdo / D-pad |
-| Atacar (combo de 3) | J ou Z | X |
+| Atacar (combo de 2: golpe e revés) | J ou Z | X |
 | Esquivar (invulnerável no início) | K ou X | B |
 | Interagir / falar / avançar texto | E ou C | A |
 | Poder da Insígnia (depois da libertação) | L ou V | Y / RB |
