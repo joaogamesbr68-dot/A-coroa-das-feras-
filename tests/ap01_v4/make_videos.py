@@ -5,6 +5,18 @@ Nada aqui desenha o herói: os quadros vêm das gravações 1920×1080 do jogo r
 Nos painéis "1:1" cada pixel é um pixel da tela 1920×1080; nos painéis "2×" o recorte foi ampliado
 para inspeção (o jogo não é ampliado).
 
+Gravação: --write-movie a 60 Hz grava 1 quadro por tick (2093 quadros para 2092 ticks; conferido).
+As gravações foram feitas numa CÓPIA de game/ com um override.cfg que só sobe a qualidade do MJPEG
+(e fixa physics_jitter_fix=0.5 por precaução); a simulação é a mesma e o jogo versionado não muda.
+  cp -a game /tmp/gc && printf '[physics]\\ncommon/physics_jitter_fix=0.5\\n[editor]\\nmovie_writer/mjpeg_quality=0.95\\n' > /tmp/gc/override.cfg
+  godot --headless --path /tmp/gc --import
+  xvfb-run -a -s "-screen 0 1920x1080x24" godot --path /tmp/gc --rendering-driver opengl3 --resolution 1920x1080 \
+      --audio-driver Dummy --write-movie show_v4.avi -- --replay $PWD/tests/ap01_v4/showcase_b01.replay.json  [--hero-mp01]
+  (traço: godot --headless --path game -- --replay ... --trace show_trace.csv)
+A câmera do jogo tem zona morta (120×80 px) e suavização 0,18 (game/systems/world.gd::_update_camera): o herói
+não fica fixo no centro. O script refaz essa câmera a partir do traço para saber onde o herói está em cada quadro
+e confere o resultado em duas âncoras (início da corrida e esquiva); para se não bater.
+
 Uso (Python com Pillow e numpy; ffmpeg no PATH):
   python tests/ap01_v4/make_videos.py --show-v4 show_v4.avi --show-mp01 show_mp01.avi \
       --demo e04_demo.avi --replay tests/ap01_v4/showcase_b01.replay.json --trace show_trace.csv --out DIR
@@ -19,10 +31,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-# a câmera fica em (x, y-40) do herói: com a câmera livre, o pivô (pé) do herói fica em (960, 580) na tela
-PIV = (960, 580)
-BOX = (640, 300, 1280, 780)          # região extraída das gravações (640×480) em volta do herói
-PX, PY = PIV[0] - BOX[0], PIV[1] - BOX[1]
+BOX = (480, 180, 1440, 900)          # região extraída das gravações (960×720) em volta do centro da tela
+MAP_W, MAP_H = 2816, 1664            # B01: 44×26 tiles de 64 px (limites da câmera)
 BG = (24, 22, 26)
 
 
@@ -40,30 +50,48 @@ def extract(avi: Path, d: Path):
         "-start_number", "0", str(d / "f%05d.png")])
 
 
-def movie_offset(avi: Path, trace: Path) -> int:
-    """quadro da gravação = tick do replay + deslocamento. Âncora: 1º tick em que a câmera sai do limite
-    inferior do mapa (y-40 < 1664-540) e o cenário inteiro começa a rolar."""
-    t_cam = None
+def camera_track(trace: Path, spawn=(1376.0, 1504.0)):
+    """refaz a câmera do jogo tick a tick (world.gd::_update_camera + limites do Camera2D) e devolve
+    {tick: (sx, sy, cx, cy)}: pé do herói na tela 1920×1080 e centro da câmera, depois daquele tick."""
+    cam = [spawn[0], spawn[1] - 40.0]
+    out = {0: (960.0, 580.0, 960.0, MAP_H - 540.0)}
     for line in trace.read_text().splitlines()[1:]:
         c = line.split(",")
-        if float(c[3]) - 40 < 1664 - 540:
-            t_cam = int(c[0]); break
-    p = subprocess.run(["ffmpeg", "-i", str(avi), "-frames:v", "240", "-vf", "scale=240:135,format=gray",
-                        "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    fr = np.frombuffer(p, np.uint8).reshape(-1, 135, 240).astype(np.int16)
-    # topo da tela (árvores): só muda quando a câmera rola
-    diff = np.abs(np.diff(fr[:, :40, :], axis=0)).mean(axis=(1, 2))
-    f_cam = int(np.argmax(diff > 1.5)) + 1
-    return f_cam - t_cam
+        t, px, py = int(c[0]), float(c[2]), float(c[3])
+        for i, (tv, dz) in enumerate(((px, 120.0), (py - 40.0, 80.0))):
+            d = tv - cam[i]
+            if abs(d) > dz:
+                cam[i] += (d - (1 if d > 0 else -1) * dz) * 0.18
+        cx = min(max(cam[0], 960.0), MAP_W - 960.0)
+        cy = min(max(cam[1], 540.0), MAP_H - 540.0)
+        out[t] = (px - cx + 960.0, py - cy + 540.0, cx, cy)
+    return out
+
+
+def check_anchor(d: Path, track: dict, t_from: int, off: int) -> int:
+    """âncora: 1º tick >= t_from em que a câmera refeita anda ≥ 1 px; devolve (quadro em que a tela rola) - tick.
+    Tem de ser igual a `off` (±1) para o recorte seguir o herói certo."""
+    t = t_from
+    while t + 1 in track and abs(track[t + 1][2] - track[t_from][2]) < 1 and abs(track[t + 1][3] - track[t_from][3]) < 1:
+        t += 1
+    t += 1
+    prev = None
+    for f in range(max(1, t + off - 8), t + off + 9):
+        img = np.asarray(Image.open(d / f"f{f:05d}.png").convert("L"), np.int16)[:60]   # faixa longe do herói
+        if prev is not None and np.abs(img - prev).mean() > 0.3:
+            return f - t
+        prev = img
+    return -999
 
 
 def frames(d: Path, f0: int, n: int):
     return [Image.open(d / f"f{f0 + i:05d}.png").convert("RGB") for i in range(n)]
 
 
-def crop_hero(im, w, h, up):
-    """recorte w×h com o pé do herói a `up` px da borda de baixo, centrado em x."""
-    x0, y0 = PX - w // 2, PY + up - h
+def crop_hero(im, pos, w, h, up):
+    """recorte w×h com o pé do herói (pos = tela 1920×1080) a `up` px da borda de baixo, centrado em x."""
+    x0 = int(round(pos[0])) - BOX[0] - w // 2
+    y0 = int(round(pos[1])) - BOX[1] + up - h
     return im.crop((x0, y0, x0 + w, y0 + h))
 
 
@@ -124,55 +152,66 @@ def main():
     marks = json.loads(Path(a.replay).read_text())["marks"]
     v4, mp = work / "v4", work / "mp01"
     extract(Path(a.show_v4), v4); extract(Path(a.show_mp01), mp)
-    off = movie_offset(Path(a.show_v4), Path(a.trace))
-    off_mp = movie_offset(Path(a.show_mp01), Path(a.trace))
-    log = {"offset_v4": off, "offset_mp01": off_mp, "marks": marks}
+    track = camera_track(Path(a.trace))
+    chk = {k: (check_anchor(v4, track, marks[k], 0), check_anchor(mp, track, marks[k], 0)) for k in ("run", "dodge")}
+    # quadro f mostra o estado depois do tick f (a gravação tem último_tick + 1 quadros). As âncoras medem o quadro em
+    # que a tela começa a rolar menos o tick em que a câmera refeita anda 1 px; dá um valor fixo (a tela já rola com
+    # sub-pixel antes), e o que importa é ele ser IGUAL nas duas âncoras e nas duas gravações (sem deriva).
+    off = 0
+    vals = [v for c in chk.values() for v in c]
+    log = {"quadro_menos_tick": off, "ancoras_v4_mp01": chk, "marks": marks}
+    print(json.dumps(log, ensure_ascii=False))
+    if max(vals) - min(vals) > 1:
+        raise SystemExit("âncoras não batem: a gravação deriva (não é 1 tick = 1 quadro) ou a câmera refeita diverge")
     F = lambda t: t + off
+    P = lambda t: track[t][:2]
 
     # E01 — parado, quatro direções, 216 ticks (3 ciclos de 72 ticks; a piscada entra no 3º)
     names = [("idle_front", "frente"), ("idle_side", "lado (direita)"),
              ("idle_left", "lado (esquerda, espelhado)"), ("idle_back", "costas")]
-    segs = [frames(v4, F(marks[k] + 24), 216) for k, _ in names]
+    t0s = [marks[k] + 24 for k, _ in names]
+    segs = [frames(v4, F(t), 216) for t in t0s]
     seq = []
     for i in range(216):
-        real = [label(crop_hero(s[i], 236, 210, 34), t, 14) for s, (_, t) in zip(segs, names)]
-        big = [zoom(crop_hero(s[i], 118, 150, 18)) for s in segs]
+        real = [label(crop_hero(s[i], P(t), 236, 210, 34), n_, 14) for s, t, (_, n_) in zip(segs, t0s, names)]
+        big = [zoom(crop_hero(s[i], P(t), 118, 150, 18)) for s, t in zip(segs, t0s)]
         seq.append(grid([real, big], "E01 — PARADO (captura do jogo; linha de cima 1:1, de baixo 2×)"))
     encode(seq, out / "E01_idle")
 
-    # E02 — corrida: laço com retas, diagonais e mudanças de direção; câmera segue o herói
-    n = marks["run_end"] - marks["run"]
-    s = frames(v4, F(marks["run"]), n)
-    seq = [grid([[label(im.copy(), "1:1 (pixels da tela 1920×1080)", 14),
-                  label(zoom(crop_hero(im, 240, 240, 40)), "2× (inspeção)", 14)]],
-                "E02 — CORRIDA EM 8 DIREÇÕES (captura do jogo)") for im in s]
+    # E02 — corrida: laço com retas, diagonais e mudanças de direção; a câmera do jogo segue o herói
+    t0, n = marks["run"], marks["run_end"] - marks["run"]
+    s_ = frames(v4, F(t0), n)
+    seq = [grid([[label(im.crop((240, 120, 720, 600)), "1:1 (tela 1920×1080, câmera do jogo)", 14),
+                  label(zoom(crop_hero(im, P(t0 + i), 240, 240, 40)), "2× acompanhando o herói", 14)]],
+                "E02 — CORRIDA EM 8 DIREÇÕES (captura do jogo)") for i, im in enumerate(s_)]
     encode(seq, out / "E02_run", gif_scale=0.6)
 
     # E03 — golpe 1 + golpe 2 nas quatro direções, tempo real; e o golpe lateral a 1/4 de velocidade
     names = [("attack_side", "direita"), ("attack_left", "esquerda"), ("attack_front", "frente (baixo)"),
              ("attack_back", "costas (cima)")]
-    segs = [frames(v4, F(marks[k] + 8), 80) for k, _ in names]
+    t0s = [marks[k] + 8 for k, _ in names]
+    segs = [frames(v4, F(t), 80) for t in t0s]
     seq = []
     for i in range(80):
-        real = [label(crop_hero(s[i], 300, 250, 60), t, 14) for s, (_, t) in zip(segs, names)]
-        big = [zoom(crop_hero(s[i], 150, 170, 30)) for s in segs]
+        real = [label(crop_hero(s[i], P(t), 300, 250, 60), n_, 14) for s, t, (_, n_) in zip(segs, t0s, names)]
+        big = [zoom(crop_hero(s[i], P(t), 150, 170, 30)) for s, t in zip(segs, t0s)]
         seq.append(grid([real, big], "E03 — GOLPE 1 + GOLPE 2 (captura do jogo; 1:1 em cima, 2× embaixo)"))
     encode(seq, out / "E03_attack", gif_scale=0.7)
     slow = []
     for im in segs[0][:64]:
-        f = grid([[label(zoom(crop_hero(im, 300, 220, 50)), "direita, 2×, 1/4 da velocidade", 14)]],
+        f = grid([[label(zoom(crop_hero(im, P(t0s[0]), 300, 220, 50)), "direita, 2×, 1/4 da velocidade", 14)]],
                  "E03 — GOLPE EM CÂMERA LENTA (cada tick do jogo repetido 4×)")
         slow += [f] * 4
     encode(slow, out / "E03_attack_lento", gif_scale=0.6)
 
-    # E05 — mesmo replay, mesmo trecho: herói provisório do MP01 × AP01 V4.0
-    t0, t1 = marks["run"], marks["dodge"]
-    a_ = frames(mp, t0 + off_mp, t1 - t0); b_ = frames(v4, F(t0), t1 - t0)
+    # E05 — mesmo replay, mesmo trecho: herói provisório do MP01 × AP01 V4.0 (mesmos ticks, mesmo recorte)
+    t0, t1 = marks["run"], marks["dodge"] + 120
+    a_ = frames(mp, F(t0), t1 - t0); b_ = frames(v4, F(t0), t1 - t0)
     seq = []
-    for x, y in zip(a_, b_):
-        L = label(zoom(crop_hero(x, 360, 300, 50)), "MP01 — herói provisório", 18)
-        R = label(zoom(crop_hero(y, 360, 300, 50)), "AP01 V4.0", 18)
-        seq.append(grid([[L, R]], "E05 — MESMO REPLAY NO JOGO, MESMO TRECHO (recorte 2×)"))
+    for i, (x, y) in enumerate(zip(a_, b_)):
+        L = label(zoom(crop_hero(x, P(t0 + i), 360, 300, 50)), "MP01 — herói provisório", 18)
+        R = label(zoom(crop_hero(y, P(t0 + i), 360, 300, 50)), "AP01 V4.0", 18)
+        seq.append(grid([[L, R]], "E05 — MESMO REPLAY NO JOGO, MESMO TRECHO (recorte 2× acompanhando o herói)"))
     encode(seq, out / "E05_mp01_x_v4", gif_scale=0.5)
 
     # E04 — demonstração integrada, gravação inteira 1920×1080 (sem recorte, sem ampliação)

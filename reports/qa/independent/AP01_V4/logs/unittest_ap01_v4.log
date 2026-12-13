@@ -1,0 +1,14 @@
+test_all_states_and_views (tests.tools.test_ap01_v4_hero.HeroAtlas.test_all_states_and_views) ... ok
+test_atlas_size (tests.tools.test_ap01_v4_hero.HeroAtlas.test_atlas_size) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-0/s/638033642738/scratchpad/rev_ap01v4/game/assets/hero/hero_v4.png'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_attack_ticks_match_combat (tests.tools.test_ap01_v4_hero.HeroAtlas.test_attack_ticks_match_combat)
+preparação = startup, golpe (transição, impacto, continuação) = ativo, resto = recuperação. ... ok
+test_frame_counts_order (tests.tools.test_ap01_v4_hero.HeroAtlas.test_frame_counts_order) ... ok
+test_reaction_ticks (tests.tools.test_ap01_v4_hero.HeroAtlas.test_reaction_ticks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+OK

@@ -29,15 +29,29 @@ class HeroAtlas(unittest.TestCase):
             self.assertTrue(8 <= A[f"attack2_{v}"]["frames"] <= 12)
 
     def test_attack_ticks_match_combat(self):
-        """preparação = startup, golpe (transição, impacto, continuação) = ativo, resto = recuperação."""
+        """preparação (antecipação, topo, arranque) = startup; impacto + continuação = ativo; resto = recuperação.
+        O impacto começa no 1º tick ativo: o congelamento de acerto mostra o quadro de impacto."""
         for i, key in enumerate(("attack1", "attack2")):
             a = self.P["attacks"][i]
             su, ac, rc = int(a["startup"]), int(a["active"]), int(a["recovery"])
             for v in ("side", "front", "back"):
                 t = self.meta["anims"][f"{key}_{v}"]["ticks"]
                 self.assertEqual(sum(t), su + ac + rc, f"{key}_{v}")
-                self.assertEqual(sum(t[:2]), su, f"{key}_{v}: preparação")
-                self.assertEqual(sum(t[2:5]), ac, f"{key}_{v}: janela ativa")
+                self.assertEqual(sum(t[:3]), su, f"{key}_{v}: preparação")
+                self.assertEqual(sum(t[3:5]), ac, f"{key}_{v}: janela ativa")
+
+    def test_sword_sweep_direction(self):
+        """QA-AP01-V4 achado 1: a lâmina não pode girar pelo caminho longo nem inverter o sentido durante o golpe.
+        Do arranque ao fim da continuação o giro é monotônico (golpe 1 horário, revés anti-horário),
+        nenhum quadro gira mais de 110° e a recuperação inteira gira menos de 180°."""
+        for key, sgn in (("attack1", 1), ("attack2", -1)):
+            for v in ("side", "front", "back"):
+                sw = self.meta["anims"][f"{key}_{v}"]["sword_deg"]
+                steps = [b - a for a, b in zip(sw, sw[1:])]
+                self.assertTrue(all(abs(d) <= 110 for d in steps), f"{key}_{v}: {steps}")
+                swing = steps[1:4]            # topo→arranque→impacto→continuação
+                self.assertTrue(all(d * sgn >= 0 for d in swing), f"{key}_{v}: sentido {swing}")
+                self.assertLess(abs(sw[-1] - sw[5]), 180, f"{key}_{v}: recuperação {sw[5:]}")
 
     def test_reaction_ticks(self):
         A = self.meta["anims"]

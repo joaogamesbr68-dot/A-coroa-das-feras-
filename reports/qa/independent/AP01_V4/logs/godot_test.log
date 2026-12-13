@@ -1,0 +1,19 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:582)
+WARNING: save inválido em user://test_save.json: não é objeto JSON
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+PASS collision_no_tunnel: x=82.00 y=242.00
+PASS dungeon_parity_200: 0 divergentes de 200 
+PASS g1c_door_waits_for_player: abriu=true esperou=true fechou=true
+PASS g1c_key_door_two_cells: fechada=true sem_chave=true pegou=true abriu=true
+PASS g1c_room_clear_latches_flag: antes_limpa=false travou=true
+PASS g1c_room_clear_none: room_clear=true ponte=true
+PASS lever_opens_door: door.active=true
+PASS loader_fix01: w=7 h=5 player=(96.0,160.0)
+PASS mp01_defeat_screen_and_respawn: parado=true derrotado=false quedas=1 hp=5/5
+PASS mp01_ending_trigger_and_temple_gate: trava=true abre=true retorno_auto=true cena=true fim=true
+PASS prng_parity: [1359758873, 3761132862, 2075758394] vs [1359758873.0, 3761132862.0, 2075758394.0]
+PASS save_roundtrip_and_backup: err= err2=
+TESTS PASS: 12/12

@@ -1,0 +1,8 @@
+PLAN seed=1 ordem=T01-T04-T07-T02-T05-T06 trechos=11 ações=324
+PLAYBOT_REPORT [{"area":"V01","hp":5,"ticks":438},{"area":"B01","hp":4,"ticks":778},{"area":"M01","hp":4,"ticks":2305},{"area":"T01","hp":4,"ticks":673},{"area":"T04","hp":4,"ticks":1727},{"area":"T07","hp":3,"ticks":1599},{"area":"T02","hp":3,"ticks":1480},{"area":"T05","hp":5,"ticks":816},{"area":"T06","hp":5,"ticks":1747},{"area":"B01","hp":5,"ticks":212},{"area":"P01","dano_por_fonte":{"sprout@B01":1,"stone_guardian@T07":1},"end":"final alcançado (vs01_complete=true, quedas=0, dano sofrido=2)","tick":12134}]
+PLAYBOT PASS ticks=12134 area=P01 final alcançado (vs01_complete=true, quedas=0, dano sofrido=2)
+SEED 1 PASS
+PLAN seed=7 ordem=T01-T04-T02-T03-T05-T06 trechos=11 ações=332
+PLAYBOT_REPORT [{"area":"V01","hp":5,"ticks":438},{"area":"B01","hp":4,"ticks":778},{"area":"M01","hp":4,"ticks":2305},{"area":"T01","hp":4,"ticks":650},{"area":"T04","hp":4,"ticks":1750},{"area":"T02","hp":4,"ticks":1459},{"area":"T03","hp":4,"ticks":1704},{"area":"T05","hp":5,"ticks":1082},{"area":"T06","hp":4,"ticks":1684},{"area":"B01","hp":4,"ticks":212},{"area":"P01","dano_por_fonte":{"root_lines@T06":1,"sprout@B01":1},"end":"final alcançado (vs01_complete=true, quedas=0, dano sofrido=2)","tick":12421}]
+PLAYBOT PASS ticks=12421 area=P01 final alcançado (vs01_complete=true, quedas=0, dano sofrido=2)
+SEED 7 PASS

@@ -252,11 +252,12 @@ class Pose:
     view: str = "side"                       # side (3/4 direita), front (baixo), back (cima)
     body: tuple = (0.0, 0.0)                 # deslocamento da pelve (u)
     lean: float = 0.0                        # inclinação do tronco (graus, + = para a frente)
-    twist: float = 0.0                       # torção do tronco (-1..1): desloca gola/alça/cinto para simular giro
+    twist: float = 0.0                       # torção do tronco (-1..1), vistas frente/costas: ombro que lidera avança
     head: tuple = (0.0, 0.0)                 # deslocamento extra da cabeça
     head_rot: float = 0.0
     face: str = ""                           # "", "blink", "hurt"
-    # pernas: (ângulo da coxa, flexão do joelho, ângulo do pé, levantamento) — próxima (n) e distante (f)
+    # pernas: perfil (ângulo da coxa, flexão do joelho, ângulo do pé, levantamento);
+    #         frente/costas (abertura, flexão, alcance do pé, levantamento) — próxima (n) e distante (f)
     leg_n: tuple = (0.0, 0.0, 0.0, 0.0)
     leg_f: tuple = (0.0, 0.0, 0.0, 0.0)
     hip_dx: float = 1.0                      # fração do afastamento dos quadris (perfil da corrida: < 1)
@@ -560,12 +561,13 @@ def draw_boot_fb(cr, ankle, back=False, near=True, lift=0.0):
     two_tone(cr, lambda: smooth_path(cr, P, tension=0.4), base, shade, (8, -8))
 
 
-def leg_fb(fr, hip, bend, lift, back=False, near=True, splay=0.0):
-    """perna de frente/costas: 'bend' encurta a perna (joelho para a câmera), 'lift' tira o pé do chão."""
+def leg_fb(fr, hip, bend, lift, back=False, near=True, splay=0.0, reach=0.0):
+    """perna de frente/costas: 'bend' encurta a perna (joelho para a câmera), 'lift' tira o pé do chão,
+    'reach' põe o pé à frente (+, mais baixo na tela) ou atrás (−) do quadril — é o pé que acompanha o chão na corrida."""
     th, sh = FB["thigh"], FB["shin"]
     k = math.cos(math.radians(bend))
-    knee = add(hip, (splay * 0.5, th * (0.55 + 0.45 * k)))
-    ankle = add(knee, (splay * 0.5, sh * (0.6 + 0.4 * k) - lift))
+    knee = add(hip, (splay * 0.5, th * (0.55 + 0.45 * k) + reach * 0.45))
+    ankle = add(knee, (splay * 0.5, sh * (0.6 + 0.4 * k) - lift + reach * 0.55))
     pb, ps = (PANTS, PANTS_D) if near else (PANTS_D, (78, 44, 34))
     bb, bs = (BOOT, BOOT_D) if near else (BOOT_D, (96, 54, 42))
     cb = LBROWN if near else LBROWN_D
@@ -593,8 +595,13 @@ def render_fb(pose: Pose) -> Image.Image:
     pel_rest = FB["pelvis"]
     pel = add(pel_rest, pose.body)
     sq = pose.squash
+    tw = pose.twist
     def T(p):
+        """ponto do tronco: respira (squash), torce em torno do eixo vertical (twist: o ombro que lidera avança,
+        o tronco estreita e a parte de cima desliza para o lado do giro) e inclina (lean) em torno da pelve."""
         v = (p[0] - pel_rest[0], (p[1] - pel_rest[1]) * sq)
+        h = min(max(-v[1] / 300.0, 0.0), 1.0)
+        v = (v[0] * (1.0 - 0.16 * abs(tw) * h) + tw * 34.0 * h, v[1] + tw * (v[0] / 128.0) * 12.0 * h)
         return add(pel, rot(v, pose.lean))
     # lado da espada: frente → direita da imagem (mão esquerda do herói); costas → esquerda da imagem
     ss = -1 if back else 1
@@ -624,7 +631,7 @@ def render_fb(pose: Pose) -> Image.Image:
     # pernas
     for sgn, leg in ((-1, pose.leg_n), (1, pose.leg_f)):
         hip = add(pel, (sgn * FB["hip"] * pose.hip_dx, -leg[3] * 0.0))
-        leg_fb(fr, hip, leg[1], leg[3], back=back, near=True, splay=leg[0])
+        leg_fb(fr, hip, leg[1], leg[3], back=back, near=True, splay=leg[0], reach=leg[2])
 
     if back:
         # bolsa (quadril direito do herói = direita da imagem nas costas), parcialmente sob a capa

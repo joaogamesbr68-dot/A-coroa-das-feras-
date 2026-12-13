@@ -62,15 +62,21 @@ def build(only=None):
         for i, f in enumerate(game):
             sg.paste(f, (i * W1, 0))
         sg.save(SPEC / f"export/{name}_{v}.png", optimize=True)
-        sheets_1x.append((f"{name}_{v}", sg, ticks, len(game)))
+        # ângulo da lâmina por quadro (0 = cima, + = horário), contínuo: o teste confere o sentido do golpe
+        sw = [frames[0].sword]
+        for p in frames[1:]:
+            sw.append(round(anims.short_angle(sw[-1], p.sword), 1))
+        sheets_1x.append((f"{name}_{v}", sg, ticks, len(game), sw))
         print(f"{name}_{v}: {len(frames)} quadros", flush=True)
     # atlas da engine: uma linha por animação/direção
     W1, H1 = rig.CELL
-    cols = max(n for *_, n in sheets_1x)
+    cols = max(e[3] for e in sheets_1x)
     atlas = Image.new("RGBA", (W1 * cols, H1 * len(sheets_1x)), (0, 0, 0, 0))
-    for row, (key, sg, ticks, n) in enumerate(sheets_1x):
+    for row, (key, sg, ticks, n, sw) in enumerate(sheets_1x):
         atlas.paste(sg, (0, row * H1))
         meta["anims"][key] = {"row": row, "frames": n, "ticks": ticks}
+        if key.startswith("attack"):
+            meta["anims"][key]["sword_deg"] = sw
     ENGINE.mkdir(parents=True, exist_ok=True)
     if not only:
         atlas.save(ENGINE / "hero_v4.png", optimize=True)

@@ -10,7 +10,7 @@ import copy
 import math
 from dataclasses import fields
 
-from rig import Pose, rest_back, rest_front, rest_side
+from rig import K1, FB, SIDE, Pose, rest_back, rest_front, rest_side
 
 TAU = math.tau
 
@@ -24,12 +24,20 @@ def _mix(a, b, t):
     return a if t < 0.5 else b
 
 
+def short_angle(a, b):
+    """destino b reescrito para ficar a no máximo 180° de a (a espada gira pelo caminho curto)."""
+    return a + ((b - a + 180.0) % 360.0) - 180.0
+
+
 def blend(p: Pose, q: Pose, t: float) -> Pose:
     r = copy.deepcopy(p)
     for f in fields(Pose):
         if f.name in ("view", "extras"):
             continue
-        setattr(r, f.name, _mix(getattr(p, f.name), getattr(q, f.name), t))
+        a, b = getattr(p, f.name), getattr(q, f.name)
+        if f.name == "sword":
+            b = short_angle(a, b)
+        setattr(r, f.name, _mix(a, b, t))
     r.extras = dict(p.extras if t < 0.5 else q.extras)
     return r
 
@@ -83,25 +91,31 @@ def idle(view):
 
 
 # ------------------------------------------------------------------ AN02 run (10 quadros, por distância)
-RUN_CYCLE_PX = 96.0        # distância (px de jogo) de um ciclo completo = 2 passos
+# O quadro é escolhido pela distância percorrida (hero_visual.gd): um ciclo = RUN_CYCLE_PX px de jogo, então cada
+# quadro corresponde a STEP = RUN_CYCLE_PX / 10 px de chão. No contato o pé de apoio recua exatamente STEP por quadro
+# (fica parado no mundo); entre os apoios há fase aérea (os dois pés no ar, corpo mais alto).
+RUN_CYCLE_PX = 64.0
+STEP_U = RUN_CYCLE_PX / 10.0 / K1          # chão por quadro, em u
+GROUND_ANKLE_Y = -38.0                     # tornozelo apoiado (pé no chão)
+# perna de perfil por quadro: (x do tornozelo em relação ao quadril, em STEPs; altura do pé em u; ângulo do pé)
+RUN_SIDE = [(1.0, 0.0, -8.0), (0.0, 0.0, 0.0), (-1.0, 0.0, 22.0),          # contato: recua 1 STEP por quadro
+            (-1.3, 26.0, 50.0), (-1.35, 46.0, 64.0), (-0.6, 58.0, 48.0),     # impulsão, fase aérea, passagem
+            (0.3, 58.0, 24.0), (1.0, 46.0, 4.0), (1.45, 26.0, -8.0), (1.3, 8.0, -12.0)]   # joelho alto, recepção
+RUN_BODY_Y = [10.0, 16.0, 8.0, -4.0, -2.0, 10.0, 16.0, 8.0, -4.0, -2.0]      # mais baixo no meio do apoio
+# frente/costas: (alcance do pé em STEPs — + = mais perto da câmera; levantamento; flexão do joelho)
+RUN_FB = [(1.0, 0.0, 0.0), (0.0, 0.0, 6.0), (-1.0, 0.0, 12.0),
+          (-1.25, 26.0, 40.0), (-1.05, 48.0, 58.0), (-0.4, 60.0, 68.0),
+          (0.35, 56.0, 60.0), (0.95, 42.0, 42.0), (1.3, 24.0, 22.0), (1.2, 8.0, 8.0)]
 
 
-def _leg_side(phi):
-    """perna na corrida de perfil: φ=0 contato à frente, π/2 recepção, π impulsão atrás, 3π/2 passagem com joelho alto."""
-    keys = [  # (φ, coxa, joelho, pé (absoluto, + = bico para baixo), levantamento)
-        (0.00, 40.0, 10.0, -16.0, 0.0),
-        (0.25, 8.0, 34.0, 0.0, 0.0),
-        (0.50, -40.0, 16.0, 36.0, 0.0),
-        (0.75, 34.0, 112.0, 64.0, 12.0),
-    ]
-    u = (phi / TAU) % 1.0
-    for k in range(4):
-        a, b = keys[k], keys[(k + 1) % 4]
-        ua, ub = a[0], (b[0] if k < 3 else 1.0)
-        if ua <= u < ub:
-            t = ease((u - ua) / (ub - ua))
-            return tuple(a[j] + (b[j] - a[j]) * t for j in range(1, 5))
-    return keys[0][1:]
+def ik_leg(hip, target, thigh, shin):
+    """2 ossos, joelho para a frente: devolve (ângulo da coxa, flexão do joelho) no padrão do rig (0 = para baixo)."""
+    dx, dy = target[0] - hip[0], target[1] - hip[1]
+    L = min(math.hypot(dx, dy), thigh + shin - 0.5)
+    phi = math.degrees(math.atan2(dx, dy))
+    al = math.degrees(math.acos(max(-1.0, min(1.0, (thigh * thigh + L * L - shin * shin) / (2 * thigh * L)))))
+    be = math.degrees(math.acos(max(-1.0, min(1.0, (shin * shin + L * L - thigh * thigh) / (2 * shin * L)))))
+    return phi + al, al + be
 
 
 def run(view):
@@ -109,35 +123,40 @@ def run(view):
     frames = []
     for i in range(10):
         ph = TAU * i / 10
-        bob = math.cos(2 * ph - 0.6)                 # dois passos por ciclo: baixo após o contato
+        by = RUN_BODY_Y[i]
+        # perna próxima à frente no quadro ~8,5: o braço do mesmo lado vai para trás, o outro para a frente
+        c = math.cos(TAU * (i - 8.5) / 10)
         if view == "side":
-            ln, lf = _leg_side(ph), _leg_side(ph + math.pi)
-            sw = math.sin(ph)                         # braço livre vai com a perna distante
-            p = P(b, body=(6.0, 11.0 * bob + 2.0), lean=10.0, hip_dx=0.56,
-                  leg_n=ln, leg_f=lf,
-                  arm_n=(-6.0 - 36.0 * sw, 72.0 + 12.0 * max(0.0, -sw), 0.0),
-                  arm_s=(22.0 + 26.0 * sw, 48.0 + 10.0 * max(0.0, sw), 0.0),
-                  sword=116.0 + 12.0 * sw,
-                  head=(3.0, 4.0 * math.cos(2 * ph - 1.4)), head_rot=2.0 * math.sin(2 * ph),
-                  cape_wind=1.0, cape_phase=2.0 * ph, cape_lift=6.0 * bob,
-                  bag_swing=12.0 * math.sin(ph - 1.0), squash=1.0 - 0.015 * bob)
+            hx, bx = 0.56, 6.0
+            pel = (SIDE["pelvis"][0] + bx, SIDE["pelvis"][1] + by)
+            legs = []
+            for key, j in (("hip_n", i), ("hip_f", (i + 5) % 10)):
+                hip = (pel[0] + (SIDE[key][0] - SIDE["pelvis"][0]) * hx, SIDE[key][1] + by)
+                rx, up, fdeg = RUN_SIDE[j]
+                a1, a2 = ik_leg(hip, (hip[0] + rx * STEP_U, GROUND_ANKLE_Y - up), SIDE["thigh"], SIDE["shin"])
+                legs.append((a1, a2, fdeg, 0.0))
+            p = P(b, body=(bx, by), lean=9.0, hip_dx=hx, leg_n=legs[0], leg_f=legs[1],
+                  arm_n=(-10.0 - 40.0 * c, 70.0 + 16.0 * max(0.0, c), 0.0),
+                  arm_s=(22.0 + 28.0 * c, 46.0 + 12.0 * max(0.0, -c), 0.0),
+                  sword=116.0 + 14.0 * c,
+                  head=(3.0, 0.35 * by), head_rot=2.0 * math.sin(2 * ph),
+                  cape_wind=1.0, cape_phase=2.0 * ph, cape_lift=6.0 + 0.5 * by,
+                  bag_swing=12.0 * math.sin(ph - 1.0), squash=1.0 - 0.0012 * by)
         else:
             back = view == "back"
             sgn = -1 if back else 1
-            la, lb = math.sin(ph), math.sin(ph + math.pi)
-            # perna levanta na fase de balanço; joelho dobra para a câmera
-            def leg(s):
-                lift = 30.0 * max(0.0, s)
-                return (0.0, 70.0 * max(0.0, s), 0.0, lift)
-            sw = math.sin(ph)
-            p = P(b, body=(0.0, 8.0 * bob + 2.0), lean=0.0, hip_dx=0.9,
-                  leg_n=leg(la), leg_f=leg(lb),
-                  arm_n=(-14.0 * sgn * (1 if not back else -1) - 16.0 * sw * sgn, -30.0 * sgn - 25.0 * max(0.0, sw) * sgn, 0.5 * sw),
-                  arm_s=(14.0 * sgn + 16.0 * sw * sgn, 40.0 * sgn + 20.0 * max(0.0, -sw) * sgn, -0.5 * sw),
-                  sword=(150.0 if not back else 215.0) + 10.0 * sw * sgn,
-                  head=(0.0, 4.0 * math.cos(2 * ph - 1.4)), head_rot=1.5 * math.sin(ph),
-                  cape_wind=1.0, cape_phase=2.0 * ph, cape_lift=(10.0 if back else 4.0) + 5.0 * bob,
-                  bag_swing=10.0 * math.sin(ph - 1.0), squash=1.0 - 0.015 * bob)
+            def leg(j):
+                r, up, bend = RUN_FB[j]
+                # andando para baixo (frente) o chão sobe na tela; para cima (costas), desce
+                return (0.0, bend, r * STEP_U * sgn, up)
+            p = P(b, body=(0.0, by), lean=0.0, hip_dx=0.9,
+                  leg_n=leg(i), leg_f=leg((i + 5) % 10),
+                  arm_n=(-14.0 * sgn * (1 if not back else -1) - 16.0 * c * sgn, -30.0 * sgn - 25.0 * max(0.0, c) * sgn, 0.5 * c),
+                  arm_s=(14.0 * sgn + 16.0 * c * sgn, 40.0 * sgn + 20.0 * max(0.0, -c) * sgn, -0.5 * c),
+                  sword=(150.0 if not back else 215.0) + 10.0 * c * sgn,
+                  head=(0.0, 0.35 * by), head_rot=1.5 * math.sin(ph),
+                  cape_wind=1.0, cape_phase=2.0 * ph, cape_lift=(10.0 if back else 4.0) + 0.4 * by,
+                  bag_swing=10.0 * math.sin(ph - 1.0), squash=1.0 - 0.0012 * by)
         frames.append(p)
     return frames, None
 
@@ -149,66 +168,79 @@ def _seq(keys, durations):
 
 
 def attack1(view):
-    """slash1 (22 ticks): preparação 5 (q0–q1), golpe ativo 5 (q2 transição, q3 impacto, q4 continuação), recuperação 12."""
+    """slash1 (22 ticks): preparação 5 (q0 antecipação, q1 topo, q2 arranque de 1 tick), golpe ativo 5 (q3 impacto,
+    q4 continuação) e recuperação 12 (q5 sustentação, q6–q10 volta ao repouso). O impacto começa no 1º tick ativo,
+    então o congelamento de acerto (hitstop) mostra o quadro de impacto. Sentido horário na tela em todas as vistas,
+    o mesmo do arco de efeito (HeroSlashFX)."""
     b = rest(view)
     if view == "side":
-        # corte horizontal: espada recolhida para trás (sobre a capa), varre para a frente na altura da cintura
+        # corte por cima do ombro: espada recolhida atrás da cabeça, desce pela frente até a cintura
         k_ant = P(b, body=(-12.0, 8.0), lean=-8.0, leg_n=(-8.0, 22.0, 0.0, 0.0), leg_f=(12.0, 18.0, -6.0, 0.0),
-                  arm_s=(-62.0, -48.0, 0.0), sword=-96.0, arm_s_front=False, sword_back=True,
+                  arm_s=(-56.0, -74.0, 0.0), sword=-84.0, arm_s_front=True, sword_back=False,
                   arm_n=(26.0, 40.0, 0.0), head=(-4.0, 2.0), head_rot=-3.0, cape_wind=0.15, cape_phase=0.4)
-        k_top = P(k_ant, body=(-16.0, 10.0), lean=-12.0, arm_s=(-84.0, -40.0, 0.0), sword=-112.0,
+        k_top = P(k_ant, body=(-16.0, 10.0), lean=-12.0, arm_s=(-70.0, -80.0, 0.0), sword=-72.0,
                   arm_n=(34.0, 50.0, 0.0), head_rot=-4.0, cape_phase=0.9)
-        k_swing = P(b, body=(6.0, 8.0), lean=4.0, leg_n=(-14.0, 16.0, 6.0, 0.0), leg_f=(22.0, 14.0, -10.0, 0.0),
-                    arm_s=(52.0, -40.0, 0.0), sword=150.0, sword_len=0.5, arm_n=(-10.0, 30.0, 0.0), head=(4.0, 3.0),
+        k_swing = P(b, body=(6.0, 6.0), lean=4.0, leg_n=(-14.0, 16.0, 6.0, 0.0), leg_f=(22.0, 14.0, -10.0, 0.0),
+                    arm_s=(150.0, -24.0, 0.0), sword=36.0, arm_n=(-10.0, 30.0, 0.0), head=(4.0, 3.0),
                     cape_wind=0.45, cape_phase=1.6, cape_lift=10.0)
         k_hit = P(b, body=(22.0, 12.0), lean=13.0, leg_n=(-24.0, 20.0, 14.0, 0.0), leg_f=(30.0, 26.0, -16.0, 0.0),
                   arm_s=(84.0, -4.0, 0.0), sword=98.0, arm_n=(-42.0, 50.0, 0.0), head=(8.0, 6.0), head_rot=3.0,
                   cape_wind=0.75, cape_phase=2.3, cape_lift=16.0, bag_swing=-14.0, squash=0.975)
-        k_thru = P(k_hit, body=(24.0, 13.0), lean=12.0, arm_s=(56.0, 16.0, 0.0), sword=138.0, sword_len=0.8, arm_n=(-46.0, 46.0, 0.0),
-                   cape_wind=0.6, cape_phase=2.9, bag_swing=-18.0)
-        k_hold = P(k_thru, body=(22.0, 11.0), lean=10.0, arm_s=(34.0, 22.0, 0.0), sword=164.0, sword_len=1.0, cape_wind=0.4, cape_phase=3.4,
-                   bag_swing=-8.0, squash=1.0)
+        k_thru = P(k_hit, body=(24.0, 13.0), lean=12.0, arm_s=(56.0, 16.0, 0.0), sword=138.0, sword_len=0.8,
+                   arm_n=(-46.0, 46.0, 0.0), cape_wind=0.6, cape_phase=2.9, bag_swing=-18.0)
+        k_hold = P(k_thru, body=(22.0, 11.0), lean=10.0, arm_s=(34.0, 22.0, 0.0), sword=164.0, sword_len=1.0,
+                   cape_wind=0.4, cape_phase=3.4, bag_swing=-8.0, squash=1.0)
     elif view == "front":
-        k_ant = P(b, body=(0.0, 6.0), squash=0.98, leg_n=(-6.0, 20.0, 0.0, 0.0), leg_f=(6.0, 20.0, 0.0, 0.0),
-                  arm_s=(128.0, 30.0, 0.0), sword=24.0, arm_n=(-30.0, -40.0, 0.0), head=(-4.0, 2.0), head_rot=-3.0,
-                  cape_wind=0.15)
-        k_top = P(k_ant, body=(4.0, 8.0), arm_s=(166.0, 24.0, 0.0), sword=48.0, arm_n=(-36.0, -46.0, 0.0),
-                  head_rot=-5.0, cape_phase=0.6)
-        k_swing = P(b, body=(0.0, 8.0), arm_s=(100.0, 10.0, 0.5), sword=118.0, arm_n=(-20.0, -26.0, 0.0), head=(0.0, 4.0),
+        # corte diagonal diante do corpo: espada sobe à direita, cruza para baixo e sai à esquerda, fora da silhueta
+        k_ant = P(b, body=(6.0, 8.0), lean=5.0, twist=0.45, squash=0.98, leg_n=(-6.0, 20.0, -8.0, 0.0),
+                  leg_f=(8.0, 22.0, 4.0, 0.0), arm_s=(148.0, 34.0, 0.0), sword=62.0, arm_n=(-34.0, -30.0, 0.0),
+                  head=(-2.0, 2.0), head_rot=-3.0, cape_wind=0.15)
+        k_top = P(k_ant, body=(10.0, 6.0), lean=8.0, twist=0.75, arm_s=(168.0, 44.0, 0.0), sword=78.0,
+                  arm_n=(-44.0, -40.0, 0.0), head_rot=-5.0, cape_phase=0.6)
+        k_swing = P(b, body=(0.0, 12.0), lean=0.0, twist=0.15, arm_s=(92.0, 14.0, 0.3), sword=138.0,
+                    arm_n=(-26.0, -20.0, 0.0), head=(0.0, 4.0), leg_n=(-6.0, 18.0, 12.0, 0.0),
+                    leg_f=(8.0, 22.0, 0.0, 0.0), cape_wind=0.4, cape_phase=1.4)
+        k_hit = P(b, body=(-14.0, 22.0), lean=-9.0, twist=-0.7, squash=0.97, leg_n=(-8.0, 18.0, 34.0, 0.0),
+                  leg_f=(10.0, 28.0, -6.0, 0.0), arm_s=(-50.0, -20.0, 0.4), sword=240.0, sword_len=1.0,
+                  arm_n=(28.0, 36.0, 0.3), head=(-6.0, 8.0), head_rot=3.0, cape_wind=0.6, cape_phase=2.2,
+                  cape_lift=10.0, bag_swing=12.0)
+        k_thru = P(k_hit, body=(-16.0, 22.0), lean=-10.0, twist=-0.8, arm_s=(-66.0, -22.0, 0.4), sword=256.0,
+                   cape_phase=2.8)
+        k_hold = P(k_thru, body=(-12.0, 18.0), lean=-7.0, twist=-0.6, arm_s=(-72.0, -12.0, 0.3), sword=264.0,
+                   cape_wind=0.3, cape_phase=3.3, squash=1.0)
+    else:  # back: espada na mão à esquerda da imagem; o golpe varre por cima, diante do herói (para longe da câmera)
+        k_ant = P(b, body=(-6.0, 6.0), lean=-6.0, twist=-0.5, squash=0.98, arm_s=(-62.0, -30.0, 0.0), sword=232.0,
+                  arm_n=(30.0, 30.0, 0.0), leg_n=(-6.0, 20.0, 4.0, 0.0), leg_f=(6.0, 20.0, -6.0, 0.0), cape_wind=0.15)
+        k_top = P(k_ant, body=(-10.0, 6.0), lean=-8.0, twist=-0.75, arm_s=(-96.0, -30.0, 0.0), sword=250.0,
+                  arm_n=(36.0, 40.0, 0.0), cape_phase=0.6)
+        k_swing = P(b, body=(0.0, -4.0), twist=-0.1, arm_s=(-150.0, -10.0, 0.5), sword=318.0,
+                    arm_n=(20.0, 24.0, 0.0), leg_n=(-6.0, 16.0, -14.0, 0.0), leg_f=(6.0, 22.0, 0.0, 0.0),
                     cape_wind=0.4, cape_phase=1.4)
-        k_hit = P(b, body=(-6.0, 18.0), squash=0.97, leg_n=(-10.0, 30.0, 0.0, 0.0), leg_f=(10.0, 10.0, 0.0, 0.0),
-                  arm_s=(18.0, -8.0, 1.0), sword=196.0, sword_len=0.9, arm_n=(12.0, 20.0, 0.0), head=(-4.0, 8.0),
-                  head_rot=3.0, cape_wind=0.6, cape_phase=2.2, cape_lift=10.0, bag_swing=10.0)
-        k_thru = P(k_hit, body=(-8.0, 18.0), arm_s=(-16.0, -10.0, 0.8), sword=228.0, cape_phase=2.8)
-        k_hold = P(k_thru, body=(-6.0, 15.0), arm_s=(-24.0, -4.0, 0.5), sword=236.0, cape_wind=0.3, cape_phase=3.3, squash=1.0)
-    else:  # back: espada na mão à esquerda da imagem; golpe sobe para longe da câmera
-        k_ant = P(b, body=(0.0, 6.0), squash=0.98, arm_s=(-40.0, -30.0, 0.0), sword=-130.0, arm_n=(30.0, 30.0, 0.0),
-                  leg_n=(-6.0, 20.0, 0.0, 0.0), leg_f=(6.0, 20.0, 0.0, 0.0), cape_wind=0.15)
-        k_top = P(k_ant, body=(-6.0, 8.0), arm_s=(-70.0, -40.0, 0.0), sword=-160.0, arm_n=(36.0, 40.0, 0.0), cape_phase=0.6)
-        k_swing = P(b, body=(0.0, 2.0), arm_s=(-150.0, -20.0, -0.6), sword=-40.0, arm_n=(20.0, 24.0, 0.0), cape_wind=0.4,
-                    cape_phase=1.4)
-        k_hit = P(b, body=(4.0, -12.0), squash=1.02, arm_s=(-162.0, 14.0, -1.0), sword=-28.0, sword_len=1.0,
-                  arm_n=(-10.0, -20.0, 0.0), leg_n=(-8.0, 10.0, 0.0, 0.0), leg_f=(8.0, 30.0, 0.0, 0.0), head=(0.0, -4.0),
-                  cape_wind=0.7, cape_phase=2.2, cape_lift=14.0)
-        k_thru = P(k_hit, body=(6.0, -12.0), arm_s=(-128.0, 10.0, -0.8), sword=-70.0, cape_phase=2.8)
-        k_hold = P(k_thru, body=(4.0, -10.0), arm_s=(-104.0, 6.0, -0.5), sword=-96.0, cape_wind=0.3, cape_phase=3.3, squash=1.0)
+        k_hit = P(b, body=(12.0, -16.0), lean=8.0, twist=0.6, squash=1.03, arm_s=(-160.0, -6.0, 0.2), sword=345.0,
+                  sword_len=1.0, arm_n=(-10.0, -20.0, 0.0), leg_n=(-8.0, 22.0, -30.0, 0.0), leg_f=(8.0, 28.0, 6.0, 0.0),
+                  head=(4.0, -4.0), cape_wind=0.7, cape_phase=2.2, cape_lift=14.0)
+        k_thru = P(k_hit, body=(14.0, -14.0), lean=10.0, twist=0.75, arm_s=(122.0, -10.0, 0.3), sword=68.0,
+                   cape_phase=2.8)
+        k_hold = P(k_thru, body=(10.0, -10.0), lean=7.0, twist=0.55, arm_s=(104.0, -10.0, 0.3), sword=100.0,
+                   cape_wind=0.3, cape_phase=3.3, squash=1.0)
     rec = [blend(k_hold, b, ease(t)) for t in (0.18, 0.4, 0.62, 0.82, 1.0)]
     rec[-1] = P(rec[-1], cape_phase=4.2)
     frames = [k_ant, k_top, k_swing, k_hit, k_thru, k_hold] + rec
-    ticks = [2, 3, 1, 2, 2, 3, 2, 2, 2, 2, 1]
+    ticks = [2, 2, 1, 2, 3, 3, 2, 2, 2, 2, 1]
     assert sum(ticks) == 22 and len(frames) == 11
     return frames, ticks
 
 
 def attack2(view):
-    """slash2 (25 ticks): revés em sentido oposto — preparação 6 (q0–q1), ativo 5 (q2–q4), recuperação 14 (q5–q11)."""
+    """slash2 (25 ticks): revés em sentido anti-horário — preparação 6 (q0–q2), ativo 5 (q3 impacto, q4 continuação),
+    recuperação 14 (q5–q11)."""
     b = rest(view)
     if view == "side":
         k_ant = P(b, body=(8.0, 10.0), lean=6.0, leg_n=(-18.0, 18.0, 10.0, 0.0), leg_f=(24.0, 22.0, -10.0, 0.0),
                   arm_s=(18.0, 30.0, 0.0), sword=196.0, arm_n=(-20.0, -36.0, 0.0), head=(4.0, 4.0), cape_wind=0.3, cape_phase=3.6)
         k_low = P(k_ant, body=(4.0, 14.0), lean=4.0, arm_s=(-24.0, 40.0, 0.0), sword=226.0, arm_n=(-6.0, -40.0, 0.0),
                   squash=0.97, cape_phase=4.0)
-        k_swing = P(b, body=(14.0, 4.0), lean=8.0, arm_s=(70.0, -30.0, 0.0), sword=96.0, arm_n=(-30.0, -36.0, 0.0),
+        k_swing = P(b, body=(14.0, 4.0), lean=8.0, arm_s=(56.0, -24.0, 0.0), sword=140.0, arm_n=(-30.0, -36.0, 0.0),
                     leg_n=(-20.0, 16.0, 10.0, 0.0), leg_f=(26.0, 18.0, -10.0, 0.0), cape_wind=0.5, cape_phase=4.6)
         k_hit = P(b, body=(26.0, 0.0), lean=6.0, arm_s=(124.0, -36.0, 0.0), sword=40.0, arm_n=(-48.0, -40.0, 0.0),
                   leg_n=(-26.0, 22.0, 14.0, 0.0), leg_f=(30.0, 16.0, -14.0, 0.0), head=(8.0, -2.0), head_rot=-3.0,
@@ -217,30 +249,41 @@ def attack2(view):
                    cape_phase=5.8)
         k_hold = P(k_thru, body=(24.0, 0.0), arm_s=(156.0, -30.0, 0.0), sword=-14.0, cape_wind=0.5, cape_phase=6.3, squash=1.0)
     elif view == "front":
-        k_ant = P(b, body=(-6.0, 14.0), arm_s=(-20.0, -6.0, 0.6), sword=232.0, arm_n=(12.0, 20.0, 0.0), squash=0.98,
+        # revés: parte da esquerda (onde o 1º golpe terminou), varre por baixo e sai à direita
+        k_ant = P(b, body=(-12.0, 16.0), lean=-7.0, twist=-0.6, squash=0.98, arm_s=(-60.0, -16.0, 0.4), sword=248.0,
+                  arm_n=(24.0, 30.0, 0.3), leg_n=(-8.0, 18.0, 16.0, 0.0), leg_f=(10.0, 24.0, -4.0, 0.0),
                   cape_wind=0.3, cape_phase=3.6)
-        k_low = P(k_ant, body=(-10.0, 16.0), arm_s=(-36.0, -14.0, 0.6), sword=250.0, cape_phase=4.0)
-        k_swing = P(b, body=(0.0, 12.0), arm_s=(60.0, -10.0, 0.8), sword=150.0, arm_n=(-20.0, -26.0, 0.0), cape_wind=0.5,
-                    cape_phase=4.6)
-        k_hit = P(b, body=(8.0, 20.0), squash=0.97, arm_s=(118.0, -20.0, 0.6), sword=104.0, arm_n=(-36.0, -40.0, 0.0),
-                  leg_n=(-10.0, 10.0, 0.0, 0.0), leg_f=(10.0, 30.0, 0.0, 0.0), head=(4.0, 8.0), cape_wind=0.7,
-                  cape_phase=5.2, cape_lift=10.0, bag_swing=-10.0)
-        k_thru = P(k_hit, body=(10.0, 18.0), arm_s=(146.0, -10.0, 0.3), sword=60.0, cape_phase=5.8)
-        k_hold = P(k_thru, body=(8.0, 15.0), arm_s=(150.0, 0.0, 0.2), sword=40.0, cape_wind=0.4, cape_phase=6.3, squash=1.0)
-    else:
-        k_ant = P(b, body=(6.0, -10.0), arm_s=(150.0, 24.0, -0.5), sword=70.0, arm_n=(-10.0, -20.0, 0.0), cape_wind=0.3,
-                  cape_phase=3.6)
-        k_low = P(k_ant, body=(10.0, -8.0), arm_s=(130.0, 30.0, -0.4), sword=96.0, cape_phase=4.0)
-        k_swing = P(b, body=(0.0, -12.0), arm_s=(-170.0, 10.0, -0.8), sword=-10.0, sword_back=True, arm_n=(16.0, 20.0, 0.0),
+        k_low = P(k_ant, body=(-16.0, 18.0), lean=-9.0, twist=-0.8, arm_s=(-72.0, -10.0, 0.4), sword=236.0,
+                  cape_phase=4.0)
+        k_swing = P(b, body=(0.0, 16.0), twist=0.0, arm_s=(24.0, -12.0, 0.6), sword=165.0, sword_len=0.85,
+                    arm_n=(-20.0, -26.0, 0.0), leg_n=(-8.0, 20.0, 4.0, 0.0), leg_f=(10.0, 20.0, 10.0, 0.0),
                     cape_wind=0.5, cape_phase=4.6)
-        k_hit = P(b, body=(-8.0, -16.0), squash=1.02, arm_s=(-128.0, -10.0, -0.9), sword=-64.0, sword_back=True,
-                  arm_n=(30.0, 30.0, 0.0), leg_n=(-8.0, 30.0, 0.0, 0.0), leg_f=(8.0, 10.0, 0.0, 0.0), cape_wind=0.7,
-                  cape_phase=5.2, cape_lift=14.0)
-        k_thru = P(k_hit, body=(-10.0, -14.0), arm_s=(-90.0, -20.0, -0.6), sword=-110.0, sword_back=False, cape_phase=5.8)
-        k_hold = P(k_thru, body=(-8.0, -12.0), arm_s=(-70.0, -20.0, -0.4), sword=-128.0, cape_wind=0.4, cape_phase=6.3, squash=1.0)
+        k_hit = P(b, body=(14.0, 20.0), lean=8.0, twist=0.7, squash=0.97, arm_s=(92.0, -8.0, 0.2), sword=100.0,
+                  sword_len=1.0, arm_n=(-36.0, -40.0, 0.0), leg_n=(-10.0, 26.0, -6.0, 0.0), leg_f=(10.0, 18.0, 32.0, 0.0),
+                  head=(6.0, 8.0), head_rot=-3.0, cape_wind=0.7, cape_phase=5.2, cape_lift=10.0, bag_swing=-10.0)
+        k_thru = P(k_hit, body=(16.0, 20.0), lean=9.0, twist=0.8, arm_s=(112.0, -16.0, 0.2), sword=66.0,
+                   cape_phase=5.8)
+        k_hold = P(k_thru, body=(12.0, 16.0), lean=6.0, twist=0.55, arm_s=(110.0, -6.0, 0.1), sword=50.0,
+                   cape_wind=0.4, cape_phase=6.3, squash=1.0)
+    else:
+        # revés de costas: parte da direita (onde o 1º golpe terminou), passa por cima e sai à esquerda
+        k_ant = P(b, body=(10.0, -8.0), lean=6.0, twist=0.55, arm_s=(150.0, -6.0, 0.3), sword=112.0,
+                  arm_n=(-10.0, -20.0, 0.0), leg_n=(-8.0, 20.0, -8.0, 0.0), leg_f=(8.0, 22.0, 4.0, 0.0),
+                  cape_wind=0.3, cape_phase=3.6)
+        k_low = P(k_ant, body=(14.0, -6.0), lean=8.0, twist=0.75, arm_s=(140.0, -4.0, 0.3), sword=126.0,
+                  cape_phase=4.0)
+        k_swing = P(b, body=(0.0, -12.0), twist=0.1, arm_s=(-176.0, 4.0, 0.5), sword=24.0, sword_back=True,
+                    arm_n=(16.0, 20.0, 0.0), cape_wind=0.5, cape_phase=4.6)
+        k_hit = P(b, body=(-12.0, -16.0), lean=-8.0, twist=-0.65, squash=1.03, arm_s=(-140.0, -8.0, 0.3), sword=312.0,
+                  sword_len=1.0, arm_n=(30.0, 30.0, 0.0), leg_n=(-8.0, 28.0, 6.0, 0.0), leg_f=(8.0, 22.0, -30.0, 0.0),
+                  head=(-4.0, -4.0), cape_wind=0.7, cape_phase=5.2, cape_lift=14.0)
+        k_thru = P(k_hit, body=(-14.0, -14.0), lean=-10.0, twist=-0.8, arm_s=(-120.0, -10.0, 0.3), sword=278.0,
+                   cape_phase=5.8)
+        k_hold = P(k_thru, body=(-10.0, -12.0), lean=-7.0, twist=-0.55, arm_s=(-104.0, -12.0, 0.2), sword=262.0,
+                   cape_wind=0.4, cape_phase=6.3, squash=1.0)
     rec = [blend(k_hold, b, ease(t)) for t in (0.12, 0.28, 0.44, 0.6, 0.76, 0.9, 1.0)]
     frames = [k_ant, k_low, k_swing, k_hit, k_thru] + [k_hold] + rec[:6]
-    ticks = [3, 3, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+    ticks = [3, 2, 1, 2, 3, 2, 2, 2, 2, 2, 2, 2]
     assert sum(ticks) == 25 and len(frames) == 12
     return frames, ticks
 

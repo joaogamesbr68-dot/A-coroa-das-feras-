@@ -16,15 +16,9 @@
     "releases"
   ],
   "claimed_at": "2026-12-13T11:00:34Z",
-  "heartbeat_at": "2026-12-13T16:32:19Z",
-  "expires_at": "2026-12-14T00:32:19Z",
+  "heartbeat_at": "2026-12-13T16:59:05Z",
+  "expires_at": "2026-12-14T00:59:05Z",
   "history": [
-    {
-      "at": "2026-12-12T22:05:47Z",
-      "event": "checkpoint",
-      "instance": "instancia-A",
-      "note": "PCM01: README raiz, simulação do protocolo de posse (11 casos), nota de engine no CHECKPOINT"
-    },
     {
       "at": "2026-12-12T22:12:04Z",
       "event": "checkpoint",
@@ -198,9 +192,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "Processo de arte: guia de adoção de referência visual do proprietário versionado e adotado (decisão registrada); AP01 V4.0 segue em validação"
+    },
+    {
+      "at": "2026-12-13T16:59:05Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "AP01 V4.0 (EM ANDAMENTO, não aprovado): parecer independente QA-AP01-V4 (NÃO APTO) versionado; correções parciais dos bloqueios — corrida com pés plantados e fase aérea (ciclo 64 px), ataques frente/costas com torção e lâmina fora da silhueta, giro da espada pelo caminho curto, impacto no 1º tick ativo; teste do sentido do golpe. Proprietário reprovou a direção do personagem em 13/12; aguardando decisão de método."
     }
   ],
-  "last_checkpoint": "Processo de arte: guia de adoção de referência visual do proprietário versionado e adotado (decisão registrada); AP01 V4.0 segue em validação",
+  "last_checkpoint": "AP01 V4.0 (EM ANDAMENTO, não aprovado): parecer independente QA-AP01-V4 (NÃO APTO) versionado; correções parciais dos bloqueios — corrida com pés plantados e fase aérea (ciclo 64 px), ataques frente/costas com torção e lâmina fora da silhueta, giro da espada pelo caminho curto, impacto no 1º tick ativo; teste do sentido do golpe. Proprietário reprovou a direção do personagem em 13/12; aguardando decisão de método.",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }
