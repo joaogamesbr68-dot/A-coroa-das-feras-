@@ -1,0 +1,194 @@
+{
+ "cell": [
+  208,
+  176
+ ],
+ "pivot": [
+  104,
+  156
+ ],
+ "run_cycle_px": 72.0,
+ "teste01": true,
+ "faltantes": [
+  "run_front",
+  "run_back",
+  "attack*",
+  "hurt*",
+  "dodge*",
+  "cast*",
+  "dead_side"
+ ],
+ "anims": {
+  "attack1_side": {
+   "ticks": [
+    5,
+    5,
+    12
+   ],
+   "row": 6,
+   "frames": 3
+  },
+  "attack1_front": {
+   "ticks": [
+    5,
+    5,
+    12
+   ],
+   "row": 7,
+   "frames": 3
+  },
+  "attack1_back": {
+   "ticks": [
+    5,
+    5,
+    12
+   ],
+   "row": 8,
+   "frames": 3
+  },
+  "attack2_side": {
+   "ticks": [
+    6,
+    5,
+    14
+   ],
+   "row": 9,
+   "frames": 3
+  },
+  "attack2_front": {
+   "ticks": [
+    6,
+    5,
+    14
+   ],
+   "row": 10,
+   "frames": 3
+  },
+  "attack2_back": {
+   "ticks": [
+    6,
+    5,
+    14
+   ],
+   "row": 11,
+   "frames": 3
+  },
+  "hurt_side": {
+   "ticks": [
+    14
+   ],
+   "row": 12,
+   "frames": 1
+  },
+  "hurt_front": {
+   "ticks": [
+    14
+   ],
+   "row": 13,
+   "frames": 1
+  },
+  "hurt_back": {
+   "ticks": [
+    14
+   ],
+   "row": 14,
+   "frames": 1
+  },
+  "dodge_side": {
+   "ticks": [
+    24
+   ],
+   "row": 15,
+   "frames": 1
+  },
+  "dodge_front": {
+   "ticks": [
+    24
+   ],
+   "row": 16,
+   "frames": 1
+  },
+  "dodge_back": {
+   "ticks": [
+    24
+   ],
+   "row": 17,
+   "frames": 1
+  },
+  "cast_side": {
+   "ticks": [
+    18
+   ],
+   "row": 18,
+   "frames": 1
+  },
+  "cast_front": {
+   "ticks": [
+    18
+   ],
+   "row": 19,
+   "frames": 1
+  },
+  "cast_back": {
+   "ticks": [
+    18
+   ],
+   "row": 20,
+   "frames": 1
+  },
+  "dead_side": {
+   "ticks": [
+    90
+   ],
+   "row": 21,
+   "frames": 1
+  },
+  "idle_side": {
+   "row": 0,
+   "frames": 1,
+   "ticks": [
+    8
+   ]
+  },
+  "idle_front": {
+   "row": 1,
+   "frames": 1,
+   "ticks": [
+    8
+   ]
+  },
+  "idle_back": {
+   "row": 2,
+   "frames": 1,
+   "ticks": [
+    8
+   ]
+  },
+  "run_side": {
+   "row": 3,
+   "frames": 6,
+   "ticks": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "run_front": {
+   "row": 4,
+   "frames": 1,
+   "ticks": [
+    8
+   ]
+  },
+  "run_back": {
+   "row": 5,
+   "frames": 1,
+   "ticks": [
+    8
+   ]
+  }
+ }
+}

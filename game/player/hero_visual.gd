@@ -5,8 +5,11 @@ extends Node2D
 ## Direções: side (direita; esquerda = espelho), front (baixo), back (cima).
 ## Camadas: sombra (_draw deste nó) → corpo (Sprite2D) → rastro do golpe (SlashFX, camada própria).
 
-const ATLAS := "res://assets/hero/hero_v4.png"
-const META := "res://assets/hero/hero_v4.json"
+const ATLAS_V4 := "res://assets/hero/hero_v4.png"
+const META_V4 := "res://assets/hero/hero_v4.json"
+## TESTE01: com a chave de teste ligada, usa o atlas montado das imagens geradas (art/src/teste01/process.py)
+const ATLAS_T01 := "res://assets/teste01/hero_teste01.png"
+const META_T01 := "res://assets/teste01/hero_teste01.json"
 
 var meta: Dictionary = {}
 var anims: Dictionary = {}
@@ -22,18 +25,25 @@ var cur_key: String = ""
 var cur_frame: int = 0
 var flip: bool = false
 
+static func _paths() -> Array:
+	if ArtTest.on() and ResourceLoader.exists(ATLAS_T01):
+		return [ATLAS_T01, META_T01]
+	return [ATLAS_V4, META_V4]
+
 static func available() -> bool:
-	return ResourceLoader.exists(ATLAS) and FileAccess.file_exists(META)
+	var pth := _paths()
+	return ResourceLoader.exists(pth[0]) and FileAccess.file_exists(pth[1])
 
 func _init() -> void:
-	var f := FileAccess.open(META, FileAccess.READ)
+	var pth := _paths()
+	var f := FileAccess.open(pth[1], FileAccess.READ)
 	meta = JSON.parse_string(f.get_as_text())
 	anims = meta["anims"]
 	cell = Vector2i(int(meta["cell"][0]), int(meta["cell"][1]))
 	pivot = Vector2(float(meta["pivot"][0]), float(meta["pivot"][1]))
 	run_cycle_px = float(meta.get("run_cycle_px", 96.0))
 	sprite = Sprite2D.new()
-	sprite.texture = load(ATLAS)
+	sprite.texture = load(pth[0])
 	sprite.centered = false
 	sprite.region_enabled = true
 	sprite.position = -pivot
@@ -89,13 +99,14 @@ func update_from(p: Player) -> void:
 				## corrida por distância percorrida: o pé de apoio acompanha o chão em qualquer velocidade
 				run_dist += speed / 60.0
 				key = "run_" + view
-				frame = int(floor(run_dist / (run_cycle_px / 10.0))) % 10
+				var nr := int(anims[key]["frames"])
+				frame = int(floor(run_dist / (run_cycle_px / float(nr)))) % nr
 				idle_t = 0
 				idle_loops = 0
 			else:
 				key = "idle_" + view
 				var per := int(anims[key]["ticks"][0])
-				var n := 8
+				var n := mini(8, int(anims[key]["frames"]))
 				frame = (idle_t / per) % n
 				if idle_t > 0 and idle_t % (per * n) == 0:
 					idle_loops += 1

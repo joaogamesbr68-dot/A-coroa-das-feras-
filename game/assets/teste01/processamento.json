@@ -1,0 +1,52 @@
+{
+ "heroi": {
+  "escala_vistas": 0.218,
+  "escala_corrida": 0.2815,
+  "figuras_vistas": 4,
+  "quadros_corrida": 6,
+  "alturas_vistas_px": [
+   119,
+   118,
+   121,
+   121
+  ],
+  "alturas_corrida_px": [
+   114,
+   111,
+   115,
+   114,
+   111,
+   114
+  ]
+ },
+ "grama": {
+  "costura_media": 2.9,
+  "vizinhos_internos": 1.8
+ },
+ "terra": {
+  "costura_media": 1.2,
+  "vizinhos_internos": 0.1
+ },
+ "objetos": {
+  "arvore": [
+   224,
+   232
+  ],
+  "arbusto": [
+   79,
+   68
+  ],
+  "pedra_grande": [
+   78,
+   62
+  ],
+  "pedra_pequena": [
+   35,
+   26
+  ],
+  "flores": [
+   48,
+   40
+  ]
+ }
+}

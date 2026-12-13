@@ -53,8 +53,124 @@ func _floor(x: int, y: int) -> bool:
 func _draw() -> void:
 	if temple:
 		_draw_temple()
+	elif ArtTest.on():
+		_draw_world_t01()
 	else:
 		_draw_world()
+
+## ------------------------------------------------------------------ TESTE01 (arte gerada, chave --arte-teste01)
+## Chão: texturas de grama e terra repetidas no espaço do mundo. Árvores, arbustos e pedras: sprites no Y-sort
+## (o herói passa atrás da copa). Casas e água continuam as do MP01 (fora do teste).
+var _t01: Dictionary = {}
+
+func _ready() -> void:
+	if temple or not ArtTest.on():
+		return
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	for n in ["grama", "terra", "arvore", "arbusto", "pedra_grande", "pedra_pequena", "flores"]:
+		_t01[n] = ArtTest.tex(n)
+	var T := float(Room.TILE)
+	for y in range(room.h):
+		for x in range(room.w):
+			var ch := _ch(x, y)
+			var base := Vector2((x + 0.5) * T, (y + 1.0) * T)
+			if ch == "T":
+				var front := _floor(x, y + 1) or room.static_kind(x, y + 1) == Room.C_WATER
+				## árvores em quincôncio (linha sim, linha não, deslocadas) e sempre na borda da frente
+				var pick := ((x + (y % 2) * 1) % 2 == 0 and y % 2 == 0) or (front and x % 2 == 0)
+				if pick:
+					var jit := Vector2(_h(x, y, 90) - 0.5, _h(x, y, 91) - 0.5) * 20.0
+					_t01_sprite("arvore", base + jit + Vector2(0, -6), 0.9 + 0.2 * _h(x, y, 92), _h(x, y, 93) > 0.5)
+				elif front:
+					_t01_sprite("arbusto", base + Vector2(0, -2), 0.9 + 0.25 * _h(x, y, 94), _h(x, y, 95) > 0.5)
+			elif ch == "R":
+				var big := _h(x, y, 80) > 0.3
+				_t01_sprite("pedra_grande" if big else "pedra_pequena", base + Vector2(0, -8), 1.0, _h(x, y, 81) > 0.5)
+
+func _t01_sprite(n: String, at: Vector2, sc: float, flip: bool) -> void:
+	var tex: Texture2D = _t01[n]
+	var sh := Sprite2D.new()
+	sh.texture = tex
+	sh.centered = false
+	sh.offset = Vector2(-tex.get_width() * 0.5, -tex.get_height() + 4.0)
+	sh.scale = Vector2(-sc if flip else sc, sc)
+	sh.position = at
+	sh.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	room.ysort.add_child.call_deferred(sh)
+
+func _tex_poly(pts: PackedVector2Array, tex: Texture2D, scale_px: float) -> void:
+	var uv := PackedVector2Array()
+	for p in pts:
+		uv.append(p / scale_px)
+	draw_colored_polygon(pts, Color.WHITE, uv, tex)
+
+func _circle_pts(c: Vector2, r: float, n: int = 20) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for k in range(n):
+		pts.append(c + Vector2.from_angle(k * TAU / n) * r)
+	return pts
+
+func _draw_world_t01() -> void:
+	var T := float(Room.TILE)
+	var grama: Texture2D = _t01["grama"]
+	var terra: Texture2D = _t01["terra"]
+	var TS := float(grama.get_width())
+	draw_texture_rect(grama, Rect2(0, 0, room.w * T, room.h * T), true)
+	## sombra sob a mata (os vãos entre as copas ficam escuros, não grama clara)
+	for y in range(room.h):
+		for x in range(room.w):
+			if _ch(x, y) == "T":
+				## manchas redondas que se fundem: borda orgânica, sem quinas de bloco
+				var cc := Vector2((x + 0.5) * T, (y + 0.42) * T) + Vector2(_h(x, y, 96) - 0.5, _h(x, y, 97) - 0.5) * 14.0
+				draw_circle(cc, 38.0 + 8.0 * _h(x, y, 98), Color("#3E6B33"))
+	## trilhas: borda escura e miolo com a textura de terra, nas mesmas formas orgânicas do MP01
+	for pass_i in range(2):
+		for y in range(room.h):
+			for x in range(room.w):
+				if not _floor(x, y):
+					continue
+				var t := _ter(x, y)
+				if not t in ["p", "d", "c", "s"]:
+					continue
+				var c2 := Vector2((x + 0.5) * T, (y + 0.5) * T)
+				var r := 42.0 if pass_i == 0 else 37.0
+				for d: Vector2i in [Vector2i(1, 0), Vector2i(0, 1)]:
+					if _floor(x + d.x, y + d.y) and _ter(x + d.x, y + d.y) == t:
+						var mid := c2 + Vector2(d) * T * 0.5
+						var half := Vector2(T * 0.5, r) if d.x == 1 else Vector2(r, T * 0.5)
+						var q := PackedVector2Array([mid - half, mid + Vector2(half.x, -half.y), mid + half, mid + Vector2(-half.x, half.y)])
+						if pass_i == 0:
+							draw_colored_polygon(q, Color("#B08254"))
+						else:
+							_tex_poly(q, terra, TS)
+				if pass_i == 0:
+					draw_colored_polygon(_circle_pts(c2, r), Color("#B08254"))
+				else:
+					_tex_poly(_circle_pts(c2, r), terra, TS)
+	## flores soltas na grama (planas, no chão)
+	var fl: Texture2D = _t01["flores"]
+	for y in range(room.h):
+		for x in range(room.w):
+			if not _floor(x, y) or _ter(x, y) in ["p", "d", "c", "s"] or _ch(x, y) != ".":
+				continue
+			if _h(x, y, 60) > 0.955:
+				var fp := Vector2(x * T, y * T) + Vector2(_h(x, y, 61), _h(x, y, 62)) * (T - 40.0)
+				draw_texture(fl, fp)
+	## água e casas: as do MP01 (fora do teste)
+	for y in range(room.h):
+		for x in range(room.w):
+			if room.static_kind(x, y) != Room.C_WATER:
+				continue
+			var rw := Rect2(x * T, y * T, T, T)
+			draw_rect(rw, WATER)
+			for d: Vector2i in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+				if room.static_kind(x + d.x, y + d.y) != Room.C_WATER:
+					var c3 := rw.get_center()
+					var a := c3 + Vector2(d) * 30 - Vector2(d.y, d.x) * 32
+					var b := c3 + Vector2(d) * 30 + Vector2(d.y, d.x) * 32
+					draw_line(a, b, FOAM, 6)
+					draw_line(a + Vector2(d) * 4, b + Vector2(d) * 4, INK, 3)
+	_draw_houses()
 
 ## ------------------------------------------------------------------ mundo (vila, bosque)
 func _draw_world() -> void:
