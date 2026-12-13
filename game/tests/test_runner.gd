@@ -225,3 +225,45 @@ func test_save_roundtrip_and_backup() -> void:
 	var ok3 := err2 == "" and GameState.has_flag("insignia") and GameState.temple_seed == 777
 	check("save_roundtrip_and_backup", ok1 and ok2 and ok3, "err=%s err2=%s" % [err, err2])
 	GameState.delete_save()
+
+## ------------------------------------------------------------------ MP01 (derrota, retorno, gatilho de final)
+func test_mp01_defeat_screen_and_respawn() -> void:
+	var w := World.new()
+	add_child(w)
+	GameState.reset_new_game(1)
+	w.start_at("B01", "from_v01")
+	GameState.checkpoint = {"level": "B01", "entry": "from_v01"}
+	w.input.mode = InputSource.Mode.LIVE
+	var d0 := GameState.deaths
+	w.player.hp = 0
+	w.on_player_dead()
+	var t0 := w.tick_count
+	w.step()
+	var frozen := w.defeated and w.tick_count == t0  ## tela "Você caiu": simulação parada aguardando escolha
+	w.respawn_at_checkpoint()
+	var ok := frozen and not w.defeated and GameState.deaths == d0 + 1 and w.player.hp == w.player.max_hp
+	check("mp01_defeat_screen_and_respawn", ok, "parado=%s derrotado=%s quedas=%d hp=%d/%d" % [frozen, w.defeated, GameState.deaths - d0, w.player.hp, w.player.max_hp])
+	w.queue_free()
+
+func test_mp01_ending_trigger_and_temple_gate() -> void:
+	var w := World.new()
+	add_child(w)
+	GameState.reset_new_game(1)
+	w.start_at("M01", "from_b01")
+	var exit_locked := not w.room.has_flag("@miniboss_clear")
+	var auto_cp := str(GameState.checkpoint.get("level", "")) == "M01"
+	GameState.set_flag("miniboss_clear")
+	var exit_open := w.room.has_flag("@miniboss_clear")
+	w.queue_free()
+	var w2 := World.new()
+	add_child(w2)
+	w2.start_at("P01", "from_b01")
+	_put_player(w2, Vector2i(14, 4))
+	var trig: WorldObject = w2.room.by_id["ending_trigger"]
+	trig.tick()
+	var started := str(w2.cutscene.get("name", "")) == "ending"
+	for i in range(200):
+		w2.step()
+	var ok := exit_locked and exit_open and auto_cp and started and w2.ended and GameState.has_flag("vs01_complete")
+	check("mp01_ending_trigger_and_temple_gate", ok, "trava=%s abre=%s retorno_auto=%s cena=%s fim=%s" % [exit_locked, exit_open, auto_cp, started, w2.ended])
+	w2.queue_free()

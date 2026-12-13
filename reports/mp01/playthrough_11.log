@@ -1,0 +1,4 @@
+PLAN seed=11 ordem=T01-T02-T07-T04-T05-T06 trechos=11 ações=334
+PLAYBOT_REPORT [{"area":"V01","hp":5,"ticks":438},{"area":"B01","hp":4,"ticks":778},{"area":"M01","hp":4,"ticks":2305},{"area":"T01","hp":4,"ticks":673},{"area":"T02","hp":4,"ticks":1904},{"area":"T07","hp":3,"ticks":1602},{"area":"T04","hp":3,"ticks":1699},{"area":"T05","hp":5,"ticks":1128},{"area":"T06","hp":4,"ticks":1617},{"area":"B01","hp":4,"ticks":212},{"area":"P01","dano_por_fonte":{"root_lines@T06":1,"sprout@B01":1,"stone_guardian@T07":1},"end":"final alcançado (vs01_complete=true, quedas=0, dano sofrido=3)","tick":12715}]
+PLAYBOT PASS ticks=12715 area=P01 final alcançado (vs01_complete=true, quedas=0, dano sofrido=3)
+SEED 11 PASS

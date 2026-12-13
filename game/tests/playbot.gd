@@ -128,7 +128,10 @@ func drive(w: World) -> void:
 	t += 1
 	var limit := FIGHT_TIMEOUT if act == "fight" or act == "wait_end" or act == "rest" else ACTION_TIMEOUT
 	if t > limit:
-		_finish(w, false, "ação %d '%s' em %s não concluiu (jogador em %s)" % [i, act, area, w.room.cell_at(Vector2(p.px, p.py))])
+		var left: Array = []
+		for e: Entity in _foes(w):
+			left.append("%s@%s:%s hp=%d" % [(e as Enemy).kind_name(), w.room.cell_at(Vector2(e.px, e.py)), Enemy.E.keys()[(e as Enemy).est], e.hp])
+		_finish(w, false, "ação %d '%s' em %s não concluiu (jogador em %s; restam %s)" % [i, act, area, w.room.cell_at(Vector2(p.px, p.py)), left])
 		return
 	if act.begins_with("move_") or act.begins_with("push_"):
 		if _danger_cell(w, target, 40) and w.room.cell_at(Vector2(p.px, p.py)) != target:
@@ -395,7 +398,7 @@ func _combat(w: World, foes: Array) -> void:
 	if en2.kind_name() == "cerva" and en2.est in [Enemy.E.IDLE, Enemy.E.CHASE]:
 		reach = 90.0 + best.hurt_r
 	if to.length() > reach - 20.0 or (en2.kind_name() == "stone_guardian" and to.length() > 30.0 and not bool(en2.get("vulnerable"))):
-		var v2 := _safe_dir(w, _unstick(w, to.normalized()))
+		var v2 := _safe_dir(w, _unstick(w, _chase_dir(w, tgt, best)))
 		w.input.scripted_mx = v2.x
 		w.input.scripted_my = v2.y
 	else:
@@ -405,6 +408,24 @@ func _combat(w: World, foes: Array) -> void:
 			w.input.scripted_my = face.y * 0.3
 		elif w.tick_count % 12 == 3:
 			w.input.scripted_bits = InputSource.B_ATTACK
+
+## direção de perseguição: reta se o caminho em grade é curto; senão segue o BFS (contorna raízes e paredes)
+var chase_path: Array = []
+func _chase_dir(w: World, tgt: Vector2, foe: Entity) -> Vector2:
+	var pp := Vector2(w.player.px, w.player.py)
+	var pc := w.room.cell_at(pp)
+	var tc := w.room.cell_at(tgt)
+	if not w.room.in_bounds(tc.x, tc.y) or w.room.blocked(tc.x, tc.y, false, w.player):
+		tc = w.room.cell_at(Vector2(foe.px, foe.py))
+	if w.tick_count % 15 == 0 or chase_path.is_empty():
+		chase_path = _bfs(w, pc, tc)
+	while not chase_path.is_empty() and chase_path[0] == pc:
+		chase_path.pop_front()
+	if chase_path.size() <= 1:
+		return (tgt - pp).normalized()
+	var nc: Vector2i = chase_path[0]
+	var d := Vector2((nc.x + 0.5) * T, (nc.y + 0.5) * T) - pp
+	return d.normalized() if d.length() > 1.0 else (tgt - pp).normalized()
 
 ## direção mais próxima de v que não leva a espinho nem parede nos próximos ~40 px
 func _safe_dir(w: World, v: Vector2) -> Vector2:

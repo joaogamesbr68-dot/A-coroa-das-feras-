@@ -1,0 +1,4 @@
+PLAN seed=13 ordem=T01-T02-T04-T07-T05-T06 trechos=11 ações=331
+PLAYBOT_REPORT [{"area":"V01","hp":5,"ticks":438},{"area":"B01","hp":4,"ticks":778},{"area":"M01","hp":4,"ticks":2305},{"area":"T01","hp":4,"ticks":450},{"area":"T02","hp":4,"ticks":1328},{"area":"T04","hp":4,"ticks":1727},{"area":"T07","hp":4,"ticks":1910},{"area":"T05","hp":5,"ticks":1281},{"area":"T06","hp":5,"ticks":1705},{"area":"B01","hp":5,"ticks":212},{"area":"P01","dano_por_fonte":{"sprout@B01":1},"end":"final alcançado (vs01_complete=true, quedas=0, dano sofrido=1)","tick":12493}]
+PLAYBOT PASS ticks=12493 area=P01 final alcançado (vs01_complete=true, quedas=0, dano sofrido=1)
+SEED 13 PASS

@@ -507,6 +507,9 @@ func _draw() -> void:
 			for k in range(5):
 				draw_circle(Vector2(-60 + k * 46, -232 + abs(k - 2) * 18), 7, COL.safe)
 		"portal":
+			if not room.is_clear():
+				draw_arc(Vector2(0, -10), 34, 0, TAU, 32, Color(COL.stone_dark, 0.6), 3)
+				return
 			var pul := 0.5 + 0.5 * sin(anim * 0.1)
 			draw_circle(Vector2(0, -10), 34, Color(COL.safe, 0.35 + 0.3 * pul))
 			draw_arc(Vector2(0, -10), 34, 0, TAU, 32, COL.safe, 4)

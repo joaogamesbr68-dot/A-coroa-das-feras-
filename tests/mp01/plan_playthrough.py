@@ -41,8 +41,11 @@ def leg(lv: Level, start, goal, pre=(), post=(), **kw) -> dict:
     r = level_lab.solve(lv, 60.0, start=start, goal_cells=goal, **kw)
     if r["status"] != "PASS":
         raise SystemExit(f"solver {r['status']} em {lv.id} {start}->{sorted(goal)}: {r.get('reason')}")
-    route = ["fight" if a.startswith("assume") else a for a in r["route"]]
-    return {"area": lv.id, "start": list(start), "route": list(pre) + route + list(post)}
+    route = [a for a in r["route"] if not a.startswith("assume")]
+    ## combate primeiro: no engine os sockets trancados só abrem com a sala limpa, e o solver
+    ## registra a suposição de combate no fim da rota (ao cumprir o objetivo)
+    fight = ["fight"] if any(a.startswith("assume") for a in r["route"]) and "fight" not in pre else []
+    return {"area": lv.id, "start": list(start), "route": fight + list(pre) + route + list(post)}
 
 
 def temple_room(rid: str, flip: int, doors: dict) -> Level:

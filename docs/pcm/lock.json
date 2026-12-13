@@ -15,8 +15,8 @@
     "build"
   ],
   "claimed_at": "2026-12-13T04:02:47Z",
-  "heartbeat_at": "2026-12-13T04:41:11Z",
-  "expires_at": "2026-12-13T12:41:11Z",
+  "heartbeat_at": "2026-12-13T04:57:24Z",
+  "expires_at": "2026-12-13T12:57:24Z",
   "history": [
     {
       "at": "2026-12-12T21:55:00Z",
@@ -131,9 +131,15 @@
       "event": "checkpoint",
       "instance": "instancia-A",
       "note": "MP01 (em andamento): 6 inimigos jogáveis (javali, broto, mariposa, guardião, Javali-Cerne, Cerva com libertação), níveis V01/B01/M01/P01, derrota com escolha e retorno ao título, final, arte provisória por código (terreno, herói, NPCs, objetos), presets de exportação Windows/Linux, playbot de partida completa (em validação)"
+    },
+    {
+      "at": "2026-12-13T04:57:24Z",
+      "event": "checkpoint",
+      "instance": "instancia-A",
+      "note": "MP01: partida completa aprovada pelo playbot no engine em 13 seeds (12 ordens do templo), 0 quedas; combate do bot com caminho BFS; testes de engine MP01 (derrota/retorno, gatilho final, trava do templo) 12/12; tela de título e arte provisória; instruções de jogo"
     }
   ],
-  "last_checkpoint": "MP01 (em andamento): 6 inimigos jogáveis (javali, broto, mariposa, guardião, Javali-Cerne, Cerva com libertação), níveis V01/B01/M01/P01, derrota com escolha e retorno ao título, final, arte provisória por código (terreno, herói, NPCs, objetos), presets de exportação Windows/Linux, playbot de partida completa (em validação)",
+  "last_checkpoint": "MP01: partida completa aprovada pelo playbot no engine em 13 seeds (12 ordens do templo), 0 quedas; combate do bot com caminho BFS; testes de engine MP01 (derrota/retorno, gatilho final, trava do templo) 12/12; tela de título e arte provisória; instruções de jogo",
   "released_at": "2026-12-12T22:14:59Z",
   "note": "PCM01 concluído: checkpoint 830704c (referência por hash, tag recusada pelo proxy); próximo: relançar QA-G1b/QA-G2 e concluir G3 (CHECKPOINT §9)"
 }

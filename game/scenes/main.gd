@@ -177,11 +177,25 @@ func _start_replay(path: String) -> void:
 	world.input.load_replay(d)
 	replay_expect = d.get("expect", {})
 
+var title_frames: int = 0
+
 func _physics_process(_d: float) -> void:
+	if world == null and capture_at >= 0 and not finished:
+		## captura da tela de título (sem mundo carregado)
+		title_frames += 1
+		if title_frames >= capture_at:
+			finished = true
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(str(args["capture"]))
+			print("CAPTURE ", args["capture"])
+			get_tree().quit(0)
+		return
 	if world == null or finished:
 		return
 	if replay_mode and (world.input.replay_finished(world.tick_count) or world.ended):
 		_finish_replay()
+	if world.autopilot != null and world.ended and not bool(world.autopilot.get("done")):
+		world.autopilot.call("drive", world)  ## o mundo para no final: o piloto ainda precisa registrar o resultado
 	if world.autopilot != null and bool(world.autopilot.get("done")):
 		print("%s %s ticks=%d area=%s %s" % ["PLAYBOT" if args.has("playbot") else "AUTOPILOT", "PASS" if world.autopilot.get("ok") else "FAIL", world.tick_count,
 			world.current_area, world.autopilot.get("result")])
