@@ -80,3 +80,13 @@
   2. extrair do rig do herói uma biblioteca de primitivas compartilhada (contorno por peça, anel de silhueta, dois tons, paleta), usada por cenário, inimigos e interface;
   3. propagar na ordem do guia (personagens → partes → tiles → fundo → objetos e perigos → ícones → efeitos → interface → logo e menus), cada família com comparação lado a lado, no máximo 3 rodadas e captura real.
 - Os passos 1 e 2 entram no início do AP02. Não começam antes da homologação do AP01 V4.0, para não propagar uma identidade ainda não aprovada.
+
+## 2026-12-13 — Arte por geração de imagens: caminho B (manual, pelo proprietário)
+- **Contexto:** o proprietário reprovou o herói V4.0 (aparência e movimento distantes da referência). Diagnóstico registrado: o teto é o método (imagem montada por código e recortes da CA01), não o número de agentes.
+- **Decisão do proprietário:** usar geração de imagens. Primeiro escolheu a forma automática (chave da API do Google); depois recusou o formulário da chave e escolheu a **forma manual (B)**: ele gera as imagens numa ferramenta que já assina, a partir dos pedidos escritos pela instância, e as envia na conversa. Isso flexibiliza, só para a arte, a regra inicial de não depender de ferramentas externas.
+- **Primeiro passo:** teste de viabilidade antes de qualquer produção em escala: herói em quatro vistas, corrida de lado com 6 quadros e um trecho do Bosque (grama, caminho, árvore, arbusto, pedras, flores). Pedidos em `docs/art_prompts/AP01_teste_geracao.md`.
+- **Regras:**
+  - só imagens do projeto (CA01 e V3.1) vão para a ferramenta; nada do Ditto, nem "estilo Ditto" no pedido, para não copiar a arte de terceiros;
+  - toda imagem recebida tem a origem registrada em `reports/visual_audit/`;
+  - nada é homologado sem o proprietário ver o resultado dentro do jogo.
+- **V4.0:** o rig por código (`art/src/ap01_v4/`) fica preservado e integrado no commit `948501e`, como reserva. Não recebe mais correções enquanto o teste não termina.
